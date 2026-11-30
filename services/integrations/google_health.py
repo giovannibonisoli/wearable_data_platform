@@ -101,6 +101,34 @@ def exchange_google_code(code: str, code_verifier: str = "") -> tuple[str | None
     return tokens.get("access_token"), tokens.get("refresh_token")
 
 
+GOOGLE_REVOKE_URL = "https://oauth2.googleapis.com/revoke"
+
+
+def revoke_google_token(token: str) -> bool:
+    """Revoke a Google OAuth token (and the whole grant it belongs to).
+
+    Returns True when Google confirms the revocation or the token was already
+    invalid; False on any other failure.
+    """
+    try:
+        resp = requests.post(
+            GOOGLE_REVOKE_URL,
+            data={"token": token},
+            headers={"Content-Type": "application/x-www-form-urlencoded"},
+            timeout=REQUEST_TIMEOUT,
+        )
+    except requests.RequestException as e:
+        logger.error(f"Google token revocation failed: {e}")
+        return False
+    if resp.status_code == 200:
+        return True
+    # 400 invalid_token: already revoked or expired, nothing left to revoke.
+    if resp.status_code == 400 and "invalid_token" in resp.text:
+        return True
+    logger.error(f"Google token revocation failed: {resp.status_code} {resp.text}")
+    return False
+
+
 def refresh_google_tokens(refresh_token: str) -> tuple[str | None, str | None]:
     """Refresh an expired Google access token."""
     payload = {

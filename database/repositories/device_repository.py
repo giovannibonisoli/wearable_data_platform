@@ -1,7 +1,30 @@
 from typing import Optional, List, Tuple, Dict, Any
 from datetime import datetime, date
 from database.connection import SqlalchemyConnection
-from database.orm_models import DeviceModel, StatusType
+from database.orm_models import (
+    DeviceModel,
+    StatusType,
+    PendingAuthorizationModel,
+    DailySummaryModel,
+    IntradayMetricModel,
+    SleepSessionModel,
+    SleepLogModel,
+    SleepLevelModel,
+    SleepShortLevelModel,
+    BreathingRateIntradayModel,
+    SpO2IntradayModel,
+    HRVIntradayModel,
+)
+
+# Tables keyed by sleep_session_id, deleted before their parent sleep sessions.
+_SLEEP_CHILD_MODELS = (
+    SleepLogModel,
+    SleepLevelModel,
+    SleepShortLevelModel,
+    BreathingRateIntradayModel,
+    SpO2IntradayModel,
+    HRVIntradayModel,
+)
 from utils.encryption import encrypt_token, decrypt_token
 
 
@@ -172,6 +195,37 @@ class DeviceRepository:
     def get_sleep_checkpoint(self, device_id: int) -> Optional[date]:
         device = self.db.session.query(DeviceModel).get(device_id)
         return device.sleep_checkpoint if device else None
+
+    def delete_with_data(self, device_id: int) -> bool:
+        """Permanently delete a device and every row of data collected for it.
+
+        Runs in a single transaction: either everything is removed or nothing is.
+        """
+        session = self.db.session
+        try:
+            device = session.query(DeviceModel).get(device_id)
+            if device is None:
+                return False
+
+            sleep_session_ids = session.query(SleepSessionModel.id).filter(
+                SleepSessionModel.device_id == device_id
+            )
+            for model in _SLEEP_CHILD_MODELS:
+                session.query(model).filter(
+                    model.sleep_session_id.in_(sleep_session_ids.scalar_subquery())
+                ).delete(synchronize_session=False)
+
+            for model in (SleepSessionModel, IntradayMetricModel, DailySummaryModel, PendingAuthorizationModel):
+                session.query(model).filter(
+                    model.device_id == device_id
+                ).delete(synchronize_session=False)
+
+            session.delete(device)
+            session.commit()
+            return True
+        except Exception:
+            session.rollback()
+            raise
 
     def update_email_address(self, device_id: int, new_email: str) -> bool:
         device = self.db.session.query(DeviceModel).get(device_id)

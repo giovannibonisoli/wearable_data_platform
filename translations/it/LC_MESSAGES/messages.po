@@ -691,8 +691,8 @@ msgid "View detailed device information"
 msgstr "Visualizza informazioni dettagliate sul dispositivo"
 
 #: templates/device_list.html:312
-msgid "Disable"
-msgstr "Disabilita"
+msgid "Delete"
+msgstr "Elimina"
 
 #: templates/device_list.html:327
 msgid "No action allowed"
@@ -719,22 +719,20 @@ msgstr ""
 " monitoraggio del wearable associato."
 
 #: templates/device_list.html:365
-msgid "Confirm Deactivation"
-msgstr "Conferma disattivazione"
+msgid "Confirm Deletion"
+msgstr "Conferma eliminazione"
 
 #: templates/device_list.html:379
-msgid "Are you sure you want to disable this device?"
-msgstr "Sei sicuro di voler disabilitare questo dispositivo?"
+msgid "Are you sure you want to delete this device?"
+msgstr "Sei sicuro di voler eliminare questo dispositivo?"
 
 #: templates/device_list.html:383
 msgid "Email Address:"
 msgstr "Indirizzo email:"
 
 #: templates/device_list.html:388
-msgid "This action will make the email address no longer usable in this service"
-msgstr ""
-"Questa azione renderà l'indirizzo email non più utilizzabile in questo "
-"servizio"
+msgid "The device and all the data collected from it will be permanently deleted. This action cannot be undone."
+msgstr "Il dispositivo e tutti i dati raccolti verranno eliminati definitivamente. Questa azione non può essere annullata."
 
 #: templates/device_list.html:400
 msgid "confirm"
@@ -2104,3 +2102,11 @@ msgstr "Massimo"
 #: templates/device_detail/vitals.html:260
 msgid "Range"
 msgstr "Lasso di tempo"
+
+#: app.py
+msgid "Device and all its data deleted."
+msgstr "Dispositivo e tutti i suoi dati eliminati."
+
+#: app.py
+msgid "Error while deleting the device."
+msgstr "Errore durante l'eliminazione del dispositivo."

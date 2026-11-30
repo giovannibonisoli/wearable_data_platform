@@ -15,6 +15,7 @@ from services.integrations.google_health import (
     RefreshTokenRevokedError,
     exchange_google_code,
     generate_google_auth_url,
+    revoke_google_token,
 )
 
 
@@ -43,6 +44,11 @@ def generate_auth_url(state: str, code_challenge: str) -> str:
 def exchange_code(code: str, code_verifier: str = "") -> tuple[str | None, str | None]:
     """Exchange an authorization code for Google access/refresh tokens."""
     return exchange_google_code(code, code_verifier)
+
+
+def revoke_token(token: str) -> bool:
+    """Revoke an OAuth token at the provider, ending the participant's grant."""
+    return revoke_google_token(token)
 
 
 def generate_state(length: int = 16) -> str:

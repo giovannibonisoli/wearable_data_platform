@@ -17,6 +17,7 @@ from flask_login import current_user, login_user, logout_user, login_required
 from flask_login import LoginManager, UserMixin
 from datetime import datetime, timedelta
 from flask_babel import Babel, get_locale, gettext
+from werkzeug.exceptions import HTTPException
 
 from database import ConnectionManager
 from extensions import db, migrate
@@ -856,18 +857,28 @@ def callback():
                                     link_date=datetime.now().strftime('%d/%m/%Y %H:%M'))
 
 
-@app.route('/deactivate_device', methods=['POST'])
+@app.route('/delete_device/<int:device_id>', methods=['POST'])
 @login_required
 @staff_user_required
-@audit_log('DEACTIVATE', 'device')
-def deactivate_device():
-    """ Deactivate authorized device"""
-    device_id = request.form.get('DeactivateId')
+@audit_log('DELETE', 'device')
+def delete_device(device_id):
+    """Permanently delete a device and all of its collected data."""
+    try:
+        with ConnectionManager() as conn:
+            staff_user_service = StaffUserService(conn)
+            device_service = DeviceService(conn)
 
-    with ConnectionManager() as conn:
-        device_service = DeviceService(conn)
-        device_service.deactivate_device(device_id)
-        app.logger.info(f"Device {device_id} deactivated.")
+            user_info = staff_user_service.get_user_info(int(current_user.id))
+            if not device_service.delete_device(device_id, user_info['care_provider_id']):
+                abort(404)
+
+        app.logger.info(f"Device {device_id} and its data deleted.")
+        flash(gettext('Device and all its data deleted.'), 'success')
+    except HTTPException:
+        raise
+    except Exception as e:
+        app.logger.error(f"Error deleting device {device_id}: {e}")
+        flash(gettext('Error while deleting the device.'), 'danger')
 
     return redirect(url_for('device_list'))
 

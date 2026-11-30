@@ -698,8 +698,8 @@ msgid "View detailed device information"
 msgstr "Ver información detallada del dispositivo"
 
 #: templates/device_list.html:312
-msgid "Disable"
-msgstr "Deshabilitar"
+msgid "Delete"
+msgstr "Eliminar"
 
 #: templates/device_list.html:327
 msgid "No action allowed"
@@ -726,22 +726,20 @@ msgstr ""
 "comenzar a monitorear el wearable asociado."
 
 #: templates/device_list.html:365
-msgid "Confirm Deactivation"
-msgstr "Confirmar desactivación"
+msgid "Confirm Deletion"
+msgstr "Confirmar eliminación"
 
 #: templates/device_list.html:379
-msgid "Are you sure you want to disable this device?"
-msgstr "¿Estás seguro de que deseas deshabilitar este dispositivo?"
+msgid "Are you sure you want to delete this device?"
+msgstr "¿Está seguro de que desea eliminar este dispositivo?"
 
 #: templates/device_list.html:383
 msgid "Email Address:"
 msgstr "Dirección de correo electrónico:"
 
 #: templates/device_list.html:388
-msgid "This action will make the email address no longer usable in this service"
-msgstr ""
-"Esta acción hará que la dirección de correo electrónico deje de ser "
-"utilizable en este servicio"
+msgid "The device and all the data collected from it will be permanently deleted. This action cannot be undone."
+msgstr "El dispositivo y todos los datos recopilados se eliminarán de forma permanente. Esta acción no se puede deshacer."
 
 #: templates/device_list.html:400
 msgid "confirm"
@@ -2097,3 +2095,12 @@ msgstr "Uso"
 #~ msgid "Line: daily average. Shaded area: daily minimum and maximum."
 #~ msgstr ""
 
+
+
+#: app.py
+msgid "Device and all its data deleted."
+msgstr "Dispositivo y todos sus datos eliminados."
+
+#: app.py
+msgid "Error while deleting the device."
+msgstr "Error al eliminar el dispositivo."

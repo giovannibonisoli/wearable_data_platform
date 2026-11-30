@@ -8,6 +8,7 @@ from services.integrations.oauth_provider import (
     generate_auth_url,
     generate_pkce_pair,
     generate_state,
+    revoke_token,
 )
 from services.integrations.emails import send_email
 from services.result_enums import AddDeviceResult, SendAuthEmailResult, AuthGrantResult
@@ -204,8 +205,22 @@ class DeviceService:
             "sleep_checkpoint": device.sleep_checkpoint,
         }
 
-    def deactivate_device(self, device_id: int) -> None:
-        self.device_repo.update_status(device_id, "NON_ACTIVE")
+    def delete_device(self, device_id: int, care_provider_id: int) -> bool:
+        """Permanently delete a device and all of its collected data.
+
+        Returns False when the device does not exist or belongs to another
+        care provider. The OAuth grant is revoked at the provider first (best
+        effort), so the participant's account no longer lists the app.
+        """
+        device = self.device_repo.get_by_id(device_id)
+        if device is None or device.care_provider_id != care_provider_id:
+            return False
+
+        _, refresh_token = self.device_repo.get_tokens(device_id)
+        if refresh_token and not revoke_token(refresh_token):
+            print(f"Could not revoke OAuth grant for device {device_id}; deleting it anyway.")
+
+        return self.device_repo.delete_with_data(device_id)
 
     def rename_device_email(self, device_id: int, new_email: str) -> bool:
         """Rename device email when status is still 'inserted'."""
