@@ -631,6 +631,10 @@ def _render_device_detail(device_id, section):
                 days = HEATMAP_RANGE_DAYS[0]
             stats_service = DeviceStatisticsService(conn)
             context['coverage'] = stats_service.get_hourly_coverage(device_id, days)
+            # Same alerts as the device list badges; only meaningful for authorized devices
+            context['collection_alerts'] = (
+                stats_service.get_collection_alerts(device_id) if device['auth_status'] == 'AUTHORIZED' else None
+            )
             context['coverage_days'] = days
             context['coverage_range_options'] = HEATMAP_RANGE_DAYS
 

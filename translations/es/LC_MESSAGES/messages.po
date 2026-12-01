@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-25 16:48+0100\n"
+"POT-Creation-Date: 2026-11-30 15:31+0100\n"
 "PO-Revision-Date: 2026-02-21 16:35+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -16,186 +16,194 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: app.py:148
+#: app.py:149
 msgid "Access denied."
 msgstr "Acceso denegado."
 
-#: app.py:160
+#: app.py:161
 msgid "This area is only available to staff user accounts."
 msgstr "Esta área solo está disponible para cuentas de usuario de personal."
 
-#: app.py:245 templates/home.html:195
+#: app.py:246 templates/home.html:195
 #, python-format
 msgid "Welcome, %(name)s!"
 msgstr "¡Bienvenido, %(name)s!"
 
-#: app.py:262
+#: app.py:263
 msgid "Incorrect username or password."
 msgstr "Nombre de usuario o contraseña incorrectos."
 
-#: app.py:383
+#: app.py:384
 msgid "Password changed successfully."
 msgstr "Contraseña cambiada correctamente."
 
-#: app.py:386
+#: app.py:387
 msgid "The current password is wrong."
 msgstr "La contraseña actual es incorrecta."
 
-#: app.py:389
+#: app.py:390
 msgid "Password change failed."
 msgstr "El cambio de contraseña ha fallado."
 
-#: app.py:404
+#: app.py:405
 msgid "The new password must be at least 8 characters."
 msgstr "La nueva contraseña debe tener al menos 8 caracteres."
 
-#: app.py:406 app.py:989 app.py:1018
+#: app.py:407 app.py:1004 app.py:1033
 msgid "Passwords do not match."
 msgstr "Las contraseñas no coinciden."
 
-#: app.py:438
+#: app.py:439
 msgid "Error loading the home page."
 msgstr "Error al cargar la página de inicio."
 
-#: app.py:506
+#: app.py:507
 #, fuzzy
 msgid "Video not found."
 msgstr "Usuario no encontrado."
 
-#: app.py:729
+#: app.py:734
 msgid "This device is already registered."
 msgstr "Este dispositivo ya está registrado."
 
-#: app.py:731
+#: app.py:736
 msgid "Device added successfully."
 msgstr "Dispositivo añadido correctamente."
 
-#: app.py:733
+#: app.py:738
 msgid "Error adding device."
 msgstr "Error al añadir el dispositivo."
 
-#: app.py:737 app.py:901
+#: app.py:742 app.py:916
 msgid "An error occurred."
 msgstr "Se ha producido un error."
 
-#: app.py:763
+#: app.py:768
 #, python-format
 msgid "Error updating device info for: %(devices)s"
 msgstr "Error al actualizar la información del dispositivo para: %(devices)s"
 
-#: app.py:766
+#: app.py:771
 msgid "Device information updated successfully for all devices."
 msgstr ""
 "Información del dispositivo actualizada correctamente para todos los "
 "dispositivos."
 
-#: app.py:789
+#: app.py:794
 msgid "Error sending device. Please try again."
 msgstr "Error al enviar el dispositivo. Por favor, inténtelo de nuevo."
 
-#: app.py:792
+#: app.py:797
 msgid "Error storing authorization request."
 msgstr "Error al almacenar la solicitud de autorización."
 
-#: app.py:811 app.py:821
+#: app.py:816 app.py:826
 msgid "Error: Missing authorization information."
 msgstr "Error: Falta información de autorización."
 
-#: app.py:826
+#: app.py:831
 msgid "Email not found."
 msgstr "Correo electrónico no encontrado."
 
-#: app.py:831 app.py:836 app.py:841
+#: app.py:836 app.py:841 app.py:846
 msgid "Error: Authorization link expired. Please request a new one."
 msgstr ""
 "Error: El enlace de autorización ha caducado. Por favor, solicite uno "
 "nuevo."
 
-#: app.py:884
+#: app.py:880
+msgid "Device and all its data deleted."
+msgstr "Dispositivo y todos sus datos eliminados."
+
+#: app.py:885
+msgid "Error while deleting the device."
+msgstr "Error al eliminar el dispositivo."
+
+#: app.py:899
 msgid "Email address is required."
 msgstr "La dirección de correo electrónico es obligatoria."
 
-#: app.py:894
+#: app.py:909
 msgid "Email address updated successfully."
 msgstr "Dirección de correo electrónico actualizada correctamente."
 
-#: app.py:897
+#: app.py:912
 msgid "Error updating email address."
 msgstr "Error al actualizar la dirección de correo electrónico."
 
-#: app.py:929
+#: app.py:944
 msgid "Care provider created."
 msgstr "Proveedor de atención creado."
 
-#: app.py:931
+#: app.py:946
 msgid "Could not create care provider."
 msgstr "No se pudo crear el proveedor de atención."
 
-#: app.py:944
+#: app.py:959
 msgid "Full name is required."
 msgstr "El nombre completo es obligatorio."
 
-#: app.py:952
+#: app.py:967
 msgid "Care provider renamed."
 msgstr "Proveedor de atención renombrado."
 
-#: app.py:954
+#: app.py:969
 msgid "A care provider with that name already exists."
 msgstr "Ya existe un proveedor de atención con ese nombre."
 
-#: app.py:956
+#: app.py:971
 msgid "Could not rename care provider."
 msgstr "No se pudo renombrar el proveedor de atención."
 
-#: app.py:986
+#: app.py:1001
 msgid "Username is required."
 msgstr "El nombre de usuario es obligatorio."
 
-#: app.py:992 app.py:1021
+#: app.py:1007 app.py:1036
 msgid "The password must be at least 8 characters."
 msgstr "La contraseña debe tener al menos 8 caracteres."
 
-#: app.py:1000
+#: app.py:1015
 msgid "Staff user created."
 msgstr "Usuario de personal creado."
 
-#: app.py:1002
+#: app.py:1017
 msgid "That username is already taken."
 msgstr "Ese nombre de usuario ya está en uso."
 
-#: app.py:1004
+#: app.py:1019
 msgid "Could not create staff user."
 msgstr "No se pudo crear el usuario de personal."
 
-#: app.py:1030
+#: app.py:1045
 msgid "Password updated."
 msgstr "Contraseña actualizada."
 
-#: app.py:1032
+#: app.py:1047
 msgid "User not found."
 msgstr "Usuario no encontrado."
 
-#: app.py:1034
+#: app.py:1049
 msgid "You cannot change that password."
 msgstr "No puedes cambiar esa contraseña."
 
-#: app.py:1036
+#: app.py:1051
 msgid "Password update failed."
 msgstr "Error al actualizar la contraseña."
 
-#: app.py:1052
+#: app.py:1067
 msgid "Staff user deactivated."
 msgstr "Usuario de personal desactivado."
 
-#: app.py:1054
+#: app.py:1069
 msgid "Staff user not found."
 msgstr "Usuario de personal no encontrado."
 
-#: app.py:1056
+#: app.py:1071
 msgid "You cannot deactivate this staff user."
 msgstr "No puedes desactivar este usuario de personal."
 
-#: app.py:1058
+#: app.py:1073
 msgid "Deactivation failed."
 msgstr "Error al desactivar."
 
@@ -256,7 +264,7 @@ msgstr "Cerrar"
 #: templates/admin_care_providers.html:83
 #: templates/admin_care_providers.html:115 templates/admin_staff_users.html:128
 #: templates/admin_staff_users.html:171 templates/device_list.html:67
-#: templates/device_list.html:395 templates/device_list.html:442
+#: templates/device_list.html:401 templates/device_list.html:447
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -268,7 +276,7 @@ msgstr "Crear proveedor de atención"
 msgid "Rename care provider"
 msgstr "Renombrar proveedor de atención"
 
-#: templates/admin_care_providers.html:117 templates/device_list.html:445
+#: templates/admin_care_providers.html:117 templates/device_list.html:450
 msgid "Save"
 msgstr "Guardar"
 
@@ -487,7 +495,7 @@ msgid "Sign In"
 msgstr "Iniciar sesión"
 
 #: templates/device_detail/_layout.html:3 templates/device_details.html:4
-#: templates/device_list.html:307
+#: templates/device_list.html:312
 msgid "Device Details"
 msgstr "Detalles del dispositivo"
 
@@ -629,6 +637,7 @@ msgstr "hace minutos"
 msgid "Checking..."
 msgstr "Comprobando..."
 
+#: templates/device_detail/data_collection.html:68
 #: templates/device_list.html:210
 msgid "Resync with the cloud to avoid data loss"
 msgstr "Vuelve a sincronizar con la nube para evitar pérdida de datos"
@@ -693,31 +702,28 @@ msgstr "Renombrar la dirección de correo electrónico asociada a este dispositi
 msgid "Rename Email"
 msgstr "Renombrar correo"
 
-#: templates/device_list.html:306
-msgid "View detailed device information"
-msgstr "Ver información detallada del dispositivo"
-
-#: templates/device_list.html:312
+#: templates/device_list.html:295 templates/device_list.html:317
+#: templates/device_list.html:333
 msgid "Delete"
 msgstr "Eliminar"
 
-#: templates/device_list.html:327
-msgid "No action allowed"
-msgstr "No se permite ninguna acción"
+#: templates/device_list.html:311
+msgid "View detailed device information"
+msgstr "Ver información detallada del dispositivo"
 
-#: templates/device_list.html:345
+#: templates/device_list.html:351
 msgid "No devices inserted"
 msgstr "No se han insertado dispositivos"
 
-#: templates/device_list.html:346
+#: templates/device_list.html:352
 msgid "Add devices and start monitoring"
 msgstr "Añade dispositivos y comienza el monitoreo"
 
-#: templates/device_list.html:349
+#: templates/device_list.html:355
 msgid "Getting Started:"
 msgstr "Para empezar:"
 
-#: templates/device_list.html:349
+#: templates/device_list.html:355
 msgid ""
 "Use the form above to add a new email address and begin monitoring the "
 "associated wearable."
@@ -725,39 +731,43 @@ msgstr ""
 "Usa el formulario anterior para añadir una nueva dirección de correo y "
 "comenzar a monitorear el wearable asociado."
 
-#: templates/device_list.html:365
+#: templates/device_list.html:371
 msgid "Confirm Deletion"
 msgstr "Confirmar eliminación"
 
-#: templates/device_list.html:379
+#: templates/device_list.html:385
 msgid "Are you sure you want to delete this device?"
 msgstr "¿Está seguro de que desea eliminar este dispositivo?"
 
-#: templates/device_list.html:383
+#: templates/device_list.html:389
 msgid "Email Address:"
 msgstr "Dirección de correo electrónico:"
 
-#: templates/device_list.html:388
-msgid "The device and all the data collected from it will be permanently deleted. This action cannot be undone."
-msgstr "El dispositivo y todos los datos recopilados se eliminarán de forma permanente. Esta acción no se puede deshacer."
+#: templates/device_list.html:394
+msgid ""
+"The device and all the data collected from it will be permanently "
+"deleted. This action cannot be undone."
+msgstr ""
+"El dispositivo y todos los datos recopilados se eliminarán de forma "
+"permanente. Esta acción no se puede deshacer."
 
-#: templates/device_list.html:400
+#: templates/device_list.html:405
 msgid "confirm"
 msgstr "confirmar"
 
-#: templates/device_list.html:418
+#: templates/device_list.html:423
 msgid "Rename Email Address"
 msgstr "Renombrar dirección de correo electrónico"
 
-#: templates/device_list.html:428
+#: templates/device_list.html:433
 msgid "New Email Address"
 msgstr "Nueva dirección de correo electrónico"
 
-#: templates/device_list.html:431
+#: templates/device_list.html:436
 msgid "Enter new email address"
 msgstr "Introduce la nueva dirección de correo electrónico"
 
-#: templates/device_list.html:433
+#: templates/device_list.html:438
 msgid "Enter a valid email address to replace the current one"
 msgstr ""
 "Introduce una dirección de correo electrónico válida para reemplazar la "
@@ -1597,48 +1607,79 @@ msgstr ""
 msgid "Alerts"
 msgstr ""
 
-#: templates/device_detail/data_collection.html:47
-#: templates/device_detail/sleep.html:259
-#: templates/device_detail/vitals.html:181
-msgid "Coming soon"
+#: templates/device_detail/data_collection.html:49
+msgid "Alerts are available once the device is authorized."
 msgstr ""
 
+#: templates/device_detail/data_collection.html:55
+#, fuzzy
+msgid "No alerts"
+msgstr "Sin datos todavía"
+
 #: templates/device_detail/data_collection.html:56
+msgid "The device syncs regularly and is worn more than 8 hours a day."
+msgstr ""
+
+#: templates/device_detail/data_collection.html:67
+#, fuzzy, python-format
+msgid "No synchronization for %(n)s days"
+msgstr "Sincronización en la nube"
+
+#: templates/device_detail/data_collection.html:70
+#, fuzzy, python-format
+msgid "Last synchronization %(n)s days ago"
+msgstr "Sincronización en la nube"
+
+#: templates/device_detail/data_collection.html:71
+msgid "Remember to open the app and sync the device."
+msgstr ""
+
+#: templates/device_detail/data_collection.html:73
+#, fuzzy
+msgid "Worn less than 8 hours a day"
+msgstr "8 horas al día"
+
+#: templates/device_detail/data_collection.html:74
+#, python-format
+msgid "Average over the last 7 days: %(h)s h a day"
+msgstr ""
+
+#: templates/device_detail/data_collection.html:89
 msgid "Data collection heatmap"
 msgstr ""
 
-#: templates/device_detail/data_collection.html:57
+#: templates/device_detail/data_collection.html:90
 msgid "Time range"
 msgstr ""
 
-#: templates/device_detail/data_collection.html:62
+#: templates/device_detail/data_collection.html:95
 #, python-format
 msgid "%(n)s days"
 msgstr ""
 
-#: templates/device_detail/data_collection.html:76
+#: templates/device_detail/data_collection.html:109
 msgid "Minutes of data received in each hour (out of 60)."
 msgstr ""
 
-#: templates/device_detail/data_collection.html:84
+#: templates/device_detail/data_collection.html:117
 #: templates/device_detail/sleep.html:228
 #, fuzzy
 msgid "Day"
 msgstr "días"
 
-#: templates/device_detail/data_collection.html:90
+#: templates/device_detail/data_collection.html:123
 #: templates/device_detail/vitals.html:75
 msgid "Total"
 msgstr ""
 
-#: templates/device_detail/data_collection.html:102
-#: templates/device_detail/data_collection.html:103
+#: templates/device_detail/data_collection.html:135
+#: templates/device_detail/data_collection.html:136
 #, fuzzy
 msgid "Not yet"
 msgstr "Sin datos todavía"
 
-#: templates/device_detail/data_collection.html:108
-#: templates/device_detail/data_collection.html:124
+#: templates/device_detail/data_collection.html:141
+#: templates/device_detail/data_collection.html:157
 #: templates/device_detail/sleep.html:187
 #: templates/device_detail/sleep.html:233
 #: templates/device_detail/vitals.html:158
@@ -1802,6 +1843,11 @@ msgstr ""
 
 #: templates/device_detail/sleep.html:241
 msgid "No sleep recorded in this period."
+msgstr ""
+
+#: templates/device_detail/sleep.html:259
+#: templates/device_detail/vitals.html:181
+msgid "Coming soon"
 msgstr ""
 
 #: templates/device_detail/vitals.html:6
@@ -2095,12 +2141,9 @@ msgstr "Uso"
 #~ msgid "Line: daily average. Shaded area: daily minimum and maximum."
 #~ msgstr ""
 
+#~ msgid "No action allowed"
+#~ msgstr "No se permite ninguna acción"
 
+#~ msgid "Remind the patient to open the app and sync the device."
+#~ msgstr ""
 
-#: app.py
-msgid "Device and all its data deleted."
-msgstr "Dispositivo y todos sus datos eliminados."
-
-#: app.py
-msgid "Error while deleting the device."
-msgstr "Error al eliminar el dispositivo."

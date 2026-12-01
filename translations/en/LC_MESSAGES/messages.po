@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-25 16:48+0100\n"
+"POT-Creation-Date: 2026-11-30 15:31+0100\n"
 "PO-Revision-Date: 2026-02-21 16:35+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -16,187 +16,195 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: app.py:148
+#: app.py:149
 msgid "Access denied."
 msgstr ""
 
-#: app.py:160
+#: app.py:161
 msgid "This area is only available to staff user accounts."
 msgstr ""
 
-#: app.py:245 templates/home.html:195
+#: app.py:246 templates/home.html:195
 #, python-format
 msgid "Welcome, %(name)s!"
 msgstr "Welcome, %(name)s!"
 
-#: app.py:262
+#: app.py:263
 msgid "Incorrect username or password."
 msgstr "Incorrect username or password."
 
-#: app.py:383
+#: app.py:384
 msgid "Password changed successfully."
 msgstr "Password changed successfully."
 
-#: app.py:386
+#: app.py:387
 msgid "The current password is wrong."
 msgstr "The current password is wrong."
 
-#: app.py:389
+#: app.py:390
 msgid "Password change failed."
 msgstr "Password change failed."
 
-#: app.py:404
+#: app.py:405
 msgid "The new password must be at least 8 characters."
 msgstr "The new password must be at least 8 characters."
 
-#: app.py:406 app.py:989 app.py:1018
+#: app.py:407 app.py:1004 app.py:1033
 msgid "Passwords do not match."
 msgstr "Passwords do not match."
 
-#: app.py:438
+#: app.py:439
 #, fuzzy
 msgid "Error loading the home page."
 msgstr "Error adding device."
 
-#: app.py:506
+#: app.py:507
 #, fuzzy
 msgid "Video not found."
 msgstr "Email not found."
 
-#: app.py:729
+#: app.py:734
 msgid "This device is already registered."
 msgstr "This device is already registered."
 
-#: app.py:731
+#: app.py:736
 msgid "Device added successfully."
 msgstr "Device added successfully."
 
-#: app.py:733
+#: app.py:738
 msgid "Error adding device."
 msgstr "Error adding device."
 
-#: app.py:737 app.py:901
+#: app.py:742 app.py:916
 msgid "An error occurred."
 msgstr "An error occurred."
 
-#: app.py:763
+#: app.py:768
 #, python-format
 msgid "Error updating device info for: %(devices)s"
 msgstr "Error updating device info for: %(devices)s"
 
-#: app.py:766
+#: app.py:771
 msgid "Device information updated successfully for all devices."
 msgstr "Device information updated successfully for all devices."
 
-#: app.py:789
+#: app.py:794
 msgid "Error sending device. Please try again."
 msgstr "Error sending device. Please try again."
 
-#: app.py:792
+#: app.py:797
 msgid "Error storing authorization request."
 msgstr "Error storing authorization request."
 
-#: app.py:811 app.py:821
+#: app.py:816 app.py:826
 msgid "Error: Missing authorization information."
 msgstr "Error: Missing authorization information."
 
-#: app.py:826
+#: app.py:831
 msgid "Email not found."
 msgstr "Email not found."
 
-#: app.py:831 app.py:836 app.py:841
+#: app.py:836 app.py:841 app.py:846
 msgid "Error: Authorization link expired. Please request a new one."
 msgstr "Error: Authorization link expired. Please request a new one."
 
-#: app.py:884
+#: app.py:880
+msgid "Device and all its data deleted."
+msgstr "Device and all its data deleted."
+
+#: app.py:885
+msgid "Error while deleting the device."
+msgstr "Error while deleting the device."
+
+#: app.py:899
 #, fuzzy
 msgid "Email address is required."
 msgstr "Email Address"
 
-#: app.py:894
+#: app.py:909
 #, fuzzy
 msgid "Email address updated successfully."
 msgstr "Device added successfully."
 
-#: app.py:897
+#: app.py:912
 #, fuzzy
 msgid "Error updating email address."
 msgstr "Enter email address"
 
-#: app.py:929
+#: app.py:944
 msgid "Care provider created."
 msgstr ""
 
-#: app.py:931
+#: app.py:946
 msgid "Could not create care provider."
 msgstr ""
 
-#: app.py:944
+#: app.py:959
 msgid "Full name is required."
 msgstr ""
 
-#: app.py:952
+#: app.py:967
 msgid "Care provider renamed."
 msgstr ""
 
-#: app.py:954
+#: app.py:969
 msgid "A care provider with that name already exists."
 msgstr ""
 
-#: app.py:956
+#: app.py:971
 msgid "Could not rename care provider."
 msgstr ""
 
-#: app.py:986
+#: app.py:1001
 msgid "Username is required."
 msgstr ""
 
-#: app.py:992 app.py:1021
+#: app.py:1007 app.py:1036
 #, fuzzy
 msgid "The password must be at least 8 characters."
 msgstr "The new password must be at least 8 characters."
 
-#: app.py:1000
+#: app.py:1015
 msgid "Staff user created."
 msgstr ""
 
-#: app.py:1002
+#: app.py:1017
 msgid "That username is already taken."
 msgstr ""
 
-#: app.py:1004
+#: app.py:1019
 msgid "Could not create staff user."
 msgstr ""
 
-#: app.py:1030
+#: app.py:1045
 msgid "Password updated."
 msgstr "Password updated."
 
-#: app.py:1032
+#: app.py:1047
 msgid "User not found."
 msgstr "User not found."
 
-#: app.py:1034
+#: app.py:1049
 msgid "You cannot change that password."
 msgstr "You cannot change that password."
 
-#: app.py:1036
+#: app.py:1051
 msgid "Password update failed."
 msgstr "Password update failed."
 
-#: app.py:1052
+#: app.py:1067
 msgid "Staff user deactivated."
 msgstr ""
 
-#: app.py:1054
+#: app.py:1069
 msgid "Staff user not found."
 msgstr "Staff user not found."
 
-#: app.py:1056
+#: app.py:1071
 msgid "You cannot deactivate this staff user."
 msgstr "You cannot deactivate this staff user."
 
-#: app.py:1058
+#: app.py:1073
 msgid "Deactivation failed."
 msgstr "Deactivation failed."
 
@@ -258,7 +266,7 @@ msgstr "Close"
 #: templates/admin_care_providers.html:83
 #: templates/admin_care_providers.html:115 templates/admin_staff_users.html:128
 #: templates/admin_staff_users.html:171 templates/device_list.html:67
-#: templates/device_list.html:395 templates/device_list.html:442
+#: templates/device_list.html:401 templates/device_list.html:447
 msgid "Cancel"
 msgstr "Cancel"
 
@@ -270,7 +278,7 @@ msgstr ""
 msgid "Rename care provider"
 msgstr ""
 
-#: templates/admin_care_providers.html:117 templates/device_list.html:445
+#: templates/admin_care_providers.html:117 templates/device_list.html:450
 #, fuzzy
 msgid "Save"
 msgstr "Usage"
@@ -498,7 +506,7 @@ msgid "Sign In"
 msgstr "Sign In"
 
 #: templates/device_detail/_layout.html:3 templates/device_details.html:4
-#: templates/device_list.html:307
+#: templates/device_list.html:312
 msgid "Device Details"
 msgstr "Device Details"
 
@@ -634,6 +642,7 @@ msgstr "minutes ago"
 msgid "Checking..."
 msgstr "Checking..."
 
+#: templates/device_detail/data_collection.html:68
 #: templates/device_list.html:210
 msgid "Resync with the cloud to avoid data loss"
 msgstr "Resync with the cloud to avoid data loss"
@@ -700,31 +709,28 @@ msgstr "Enter a valid email address linked to a device"
 msgid "Rename Email"
 msgstr "Username"
 
-#: templates/device_list.html:306
-msgid "View detailed device information"
-msgstr "View detailed device information"
-
-#: templates/device_list.html:312
+#: templates/device_list.html:295 templates/device_list.html:317
+#: templates/device_list.html:333
 msgid "Delete"
 msgstr "Delete"
 
-#: templates/device_list.html:327
-msgid "No action allowed"
-msgstr "No action allowed"
+#: templates/device_list.html:311
+msgid "View detailed device information"
+msgstr "View detailed device information"
 
-#: templates/device_list.html:345
+#: templates/device_list.html:351
 msgid "No devices inserted"
 msgstr "No devices inserted"
 
-#: templates/device_list.html:346
+#: templates/device_list.html:352
 msgid "Add devices and start monitoring"
 msgstr "Add devices and start monitoring"
 
-#: templates/device_list.html:349
+#: templates/device_list.html:355
 msgid "Getting Started:"
 msgstr "Getting Started:"
 
-#: templates/device_list.html:349
+#: templates/device_list.html:355
 msgid ""
 "Use the form above to add a new email address and begin monitoring the "
 "associated wearable."
@@ -732,42 +738,46 @@ msgstr ""
 "Use the form above to add a new email address and begin monitoring the "
 "associated wearable."
 
-#: templates/device_list.html:365
+#: templates/device_list.html:371
 msgid "Confirm Deletion"
 msgstr "Confirm Deletion"
 
-#: templates/device_list.html:379
+#: templates/device_list.html:385
 msgid "Are you sure you want to delete this device?"
 msgstr "Are you sure you want to delete this device?"
 
-#: templates/device_list.html:383
+#: templates/device_list.html:389
 msgid "Email Address:"
 msgstr "Email Address:"
 
-#: templates/device_list.html:388
-msgid "The device and all the data collected from it will be permanently deleted. This action cannot be undone."
-msgstr "The device and all the data collected from it will be permanently deleted. This action cannot be undone."
+#: templates/device_list.html:394
+msgid ""
+"The device and all the data collected from it will be permanently "
+"deleted. This action cannot be undone."
+msgstr ""
+"The device and all the data collected from it will be permanently "
+"deleted. This action cannot be undone."
 
-#: templates/device_list.html:400
+#: templates/device_list.html:405
 msgid "confirm"
 msgstr "Confirm"
 
-#: templates/device_list.html:418
+#: templates/device_list.html:423
 #, fuzzy
 msgid "Rename Email Address"
 msgstr "Enter email address"
 
-#: templates/device_list.html:428
+#: templates/device_list.html:433
 #, fuzzy
 msgid "New Email Address"
 msgstr "Email Address"
 
-#: templates/device_list.html:431
+#: templates/device_list.html:436
 #, fuzzy
 msgid "Enter new email address"
 msgstr "Enter email address"
 
-#: templates/device_list.html:433
+#: templates/device_list.html:438
 #, fuzzy
 msgid "Enter a valid email address to replace the current one"
 msgstr "Enter a valid email address linked to a device"
@@ -1606,48 +1616,79 @@ msgstr ""
 msgid "Alerts"
 msgstr ""
 
-#: templates/device_detail/data_collection.html:47
-#: templates/device_detail/sleep.html:259
-#: templates/device_detail/vitals.html:181
-msgid "Coming soon"
+#: templates/device_detail/data_collection.html:49
+msgid "Alerts are available once the device is authorized."
 msgstr ""
 
+#: templates/device_detail/data_collection.html:55
+#, fuzzy
+msgid "No alerts"
+msgstr "No data yet"
+
 #: templates/device_detail/data_collection.html:56
+msgid "The device syncs regularly and is worn more than 8 hours a day."
+msgstr ""
+
+#: templates/device_detail/data_collection.html:67
+#, fuzzy, python-format
+msgid "No synchronization for %(n)s days"
+msgstr "Cloud Synchronization"
+
+#: templates/device_detail/data_collection.html:70
+#, fuzzy, python-format
+msgid "Last synchronization %(n)s days ago"
+msgstr "Cloud Synchronization"
+
+#: templates/device_detail/data_collection.html:71
+msgid "Remember to open the app and sync the device."
+msgstr ""
+
+#: templates/device_detail/data_collection.html:73
+#, fuzzy
+msgid "Worn less than 8 hours a day"
+msgstr "8 hours a day"
+
+#: templates/device_detail/data_collection.html:74
+#, python-format
+msgid "Average over the last 7 days: %(h)s h a day"
+msgstr ""
+
+#: templates/device_detail/data_collection.html:89
 msgid "Data collection heatmap"
 msgstr ""
 
-#: templates/device_detail/data_collection.html:57
+#: templates/device_detail/data_collection.html:90
 msgid "Time range"
 msgstr ""
 
-#: templates/device_detail/data_collection.html:62
+#: templates/device_detail/data_collection.html:95
 #, python-format
 msgid "%(n)s days"
 msgstr ""
 
-#: templates/device_detail/data_collection.html:76
+#: templates/device_detail/data_collection.html:109
 msgid "Minutes of data received in each hour (out of 60)."
 msgstr ""
 
-#: templates/device_detail/data_collection.html:84
+#: templates/device_detail/data_collection.html:117
 #: templates/device_detail/sleep.html:228
 #, fuzzy
 msgid "Day"
 msgstr "days"
 
-#: templates/device_detail/data_collection.html:90
+#: templates/device_detail/data_collection.html:123
 #: templates/device_detail/vitals.html:75
 msgid "Total"
 msgstr ""
 
-#: templates/device_detail/data_collection.html:102
-#: templates/device_detail/data_collection.html:103
+#: templates/device_detail/data_collection.html:135
+#: templates/device_detail/data_collection.html:136
 #, fuzzy
 msgid "Not yet"
 msgstr "No data yet"
 
-#: templates/device_detail/data_collection.html:108
-#: templates/device_detail/data_collection.html:124
+#: templates/device_detail/data_collection.html:141
+#: templates/device_detail/data_collection.html:157
 #: templates/device_detail/sleep.html:187
 #: templates/device_detail/sleep.html:233
 #: templates/device_detail/vitals.html:158
@@ -1811,6 +1852,11 @@ msgstr ""
 
 #: templates/device_detail/sleep.html:241
 msgid "No sleep recorded in this period."
+msgstr ""
+
+#: templates/device_detail/sleep.html:259
+#: templates/device_detail/vitals.html:181
+msgid "Coming soon"
 msgstr ""
 
 #: templates/device_detail/vitals.html:6
@@ -2103,12 +2149,9 @@ msgstr "Usage"
 #~ msgid "Line: daily average. Shaded area: daily minimum and maximum."
 #~ msgstr ""
 
+#~ msgid "No action allowed"
+#~ msgstr "No action allowed"
 
+#~ msgid "Remind the patient to open the app and sync the device."
+#~ msgstr ""
 
-#: app.py
-msgid "Device and all its data deleted."
-msgstr "Device and all its data deleted."
-
-#: app.py
-msgid "Error while deleting the device."
-msgstr "Error while deleting the device."

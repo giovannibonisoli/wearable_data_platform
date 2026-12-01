@@ -260,6 +260,40 @@ class DeviceStatisticsService:
 
         return rows
 
+    # Data collection alerts: same thresholds as the device list badges
+    SYNC_ALERT_DAYS = 3            # yellow: last sync more than 3 days ago
+    SYNC_CRITICAL_DAYS = 7         # red: last sync more than 7 days ago
+    USAGE_ALERT_HOURS = 8          # yellow: 7-day average usage not above 8 h/day
+
+    def get_collection_alerts(self, device_id: int) -> List[Dict[str, Any]]:
+        """
+        Alerts for the data collection page, consistent with the badges of the
+        device list (same functions and thresholds):
+        - last sync more than SYNC_CRITICAL_DAYS days ago  -> 'danger'
+        - last sync more than SYNC_ALERT_DAYS days ago     -> 'warning'
+        - average usage over the last 7 days not above
+          USAGE_ALERT_HOURS hours a day                    -> 'warning'
+
+        Returns a list of {'kind': 'sync' | 'usage', 'level': 'danger' | 'warning',
+        'days' | 'hours': number}, most severe first. Empty when all is fine.
+        """
+        alerts = []
+
+        status, details = self.get_device_sync_data(device_id)
+        sync_days = details.get('sync_days')
+        if status != 'no_data' and sync_days is not None:
+            if sync_days > self.SYNC_CRITICAL_DAYS:
+                alerts.append({'kind': 'sync', 'level': 'danger', 'days': sync_days})
+            elif sync_days > self.SYNC_ALERT_DAYS:
+                alerts.append({'kind': 'sync', 'level': 'warning', 'days': sync_days})
+
+        usage = self.get_last_device_usage_statistics(device_id, timedelta(days=7))
+        average = usage.get('average_hours_per_day') or 0
+        if average <= self.USAGE_ALERT_HOURS:
+            alerts.append({'kind': 'usage', 'level': 'warning', 'hours': round(average, 1)})
+
+        return alerts
+
     def get_device_sync_data(self, device_id: int) -> tuple:
         """
         Get device synchronization status and data gap information.
