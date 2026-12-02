@@ -20,6 +20,8 @@ class StaffUserRepository:
         )
         if not user or user.role not in (UserRole.ADMIN, UserRole.STAFF):
             return None
+        if not user.password_hash:  # utente SPID/CIE: nessuna password
+            return None
         if bcrypt.checkpw(password.encode('utf-8'), user.password_hash.encode('utf-8')):
             user.last_login = datetime.utcnow()
             self.db.session.commit()
@@ -37,7 +39,7 @@ class StaffUserRepository:
             .filter(UserModel.id == user_id, UserModel.is_active == True)
             .first()
         )
-        if user and bcrypt.checkpw(password.encode('utf-8'), user.password_hash.encode('utf-8')):
+        if user and user.password_hash and bcrypt.checkpw(password.encode('utf-8'), user.password_hash.encode('utf-8')):
             return True
         return False
 

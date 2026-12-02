@@ -26,10 +26,21 @@ class UserRole(PyEnum):
 
 class UserModel(db.Model):
     __tablename__ = "users"
+    __table_args__ = (
+        # Ogni utente ha o credenziali interne (username + password)
+        # o un codice fiscale (accesso SPID/CIE tramite Shibboleth).
+        db.CheckConstraint(
+            "(username IS NOT NULL AND password_hash IS NOT NULL) OR fiscal_code IS NOT NULL",
+            name="ck_users_has_login_method",
+        ),
+    )
 
     id = db.Column(db.Integer, primary_key=True)
-    username = db.Column(db.String(255), unique=True, nullable=False)
-    password_hash = db.Column(db.Text, nullable=False)
+    # Credenziali interne (AUTH_METHOD=local)
+    username = db.Column(db.String(255), unique=True, nullable=True)
+    password_hash = db.Column(db.Text, nullable=True)
+    # Codice fiscale normalizzato: maiuscolo, senza spazi né prefisso TINIT- (AUTH_METHOD=shibboleth)
+    fiscal_code = db.Column(db.String(16), unique=True, nullable=True)
     full_name = db.Column(db.String(255), nullable=True)
     role = db.Column(
         db.Enum(UserRole, name='user_role'),
