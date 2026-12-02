@@ -22,7 +22,7 @@
                 <table class="table table-hover mb-0 align-middle">
                     <thead class="table-light">
                         <tr>
-                            <th>{{ _('Username') }}</th>
+                            <th>{% if auth_method == 'shibboleth' %}{{ _('Fiscal code') }}{% else %}{{ _('Username') }}{% endif %}</th>
                             <th>{{ _('Full name') }}</th>
                             <th>{{ _('Status') }}</th>
                             <th class="text-end">{{ _('Actions') }}</th>
@@ -31,7 +31,13 @@
                     <tbody>
                         {% for row in staff_users %}
                         <tr>
-                            <td>{{ row.username }}</td>
+                            <td>
+                                {% if auth_method == 'shibboleth' %}
+                                <span class="font-monospace">{{ row.fiscal_code_masked or '—' }}</span>
+                                {% else %}
+                                {{ row.username or '—' }}
+                                {% endif %}
+                            </td>
                             <td>{{ row.full_name or '—' }}</td>
                             <td>
                                 {% if row.is_active %}
@@ -41,7 +47,8 @@
                                 {% endif %}
                             </td>
                             <td class="text-end text-nowrap">
-                                {# Reset password button — opens modal #}
+                                {# Reset password button — opens modal (local login only) #}
+                                {% if auth_method == 'local' %}
                                 <button type="button"
                                     class="btn btn-sm btn-outline-primary reset-pw-btn"
                                     data-bs-toggle="modal"
@@ -52,6 +59,7 @@
                                     {% if not row.is_active %}disabled{% endif %}>
                                     <i class="fas fa-key me-1"></i>{{ _('Change password') }}
                                 </button>
+                                {% endif %}
 
                                 {# Deactivate form — confirmation handled via JS #}
                                 <form method="post"
@@ -102,6 +110,21 @@
                         aria-label="{{ _('Close') }}"></button>
                 </div>
                 <div class="modal-body">
+                    {% if auth_method == 'shibboleth' %}
+                    <div class="mb-3">
+                        <label class="form-label" for="add_fiscal_code">{{ _('Fiscal code') }}</label>
+                        <input type="text" class="form-control font-monospace text-uppercase" id="add_fiscal_code"
+                            name="fiscal_code" required minlength="16" maxlength="16" autocomplete="off"
+                            spellcheck="false">
+                        <div class="form-text">{{ _('The user will sign in with SPID or CIE.') }}</div>
+                    </div>
+                    <div class="mb-0">
+                        <label class="form-label" for="add_full_name">{{ _('Full name') }}</label>
+                        <input type="text" class="form-control" id="add_full_name" name="full_name"
+                            autocomplete="off">
+                        <div class="form-text">{{ _('Optional: replaced by the name from SPID/CIE at the first login.') }}</div>
+                    </div>
+                    {% else %}
                     <div class="mb-3">
                         <label class="form-label" for="add_username">{{ _('Username') }}</label>
                         <input type="text" class="form-control" id="add_username" name="username"
@@ -122,6 +145,7 @@
                         <input type="password" class="form-control" id="add_confirm_password"
                             name="confirm_password" required minlength="8" autocomplete="new-password">
                     </div>
+                    {% endif %}
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">

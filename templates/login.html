@@ -43,6 +43,16 @@
             </div>
             
             <div class="login-body">
+                {% if auth_method == 'shibboleth' %}
+                <p class="text-muted text-center mb-4">
+                    {{ _('Sign in with your SPID or CIE digital identity through the University of Modena and Reggio Emilia.') }}
+                </p>
+                <div class="d-grid mb-4">
+                    <a href="{{ url_for('shib_login') }}" class="btn btn-primary login-btn">
+                        <i class="fas fa-id-card me-2"></i>{{ _('Sign in with SPID / CIE') }}
+                    </a>
+                </div>
+                {% else %}
                 <form method="POST" class="login-form">
                     <div class="mb-4">
                         <label for="username" class="form-label form-label">
@@ -71,6 +81,7 @@
                         </button>
                     </div>
                 </form>
+                {% endif %}
 
 
                 <!-- Flash Messages -->
@@ -130,6 +141,7 @@
         // Add form validation feedback
         document.addEventListener('DOMContentLoaded', function() {
             const form = document.querySelector('.login-form');
+            if (!form) return;  // SPID/CIE login: no form
             const inputs = form.querySelectorAll('.form-control');
             
             inputs.forEach(input => {
