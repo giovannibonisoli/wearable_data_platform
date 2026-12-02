@@ -1,13 +1,22 @@
 from config import (
     APP_PREFIX,
+    AUTH_METHOD,
     DEBUG,
     HOST,
     PORT,
     SECRET_KEY,
+    SESSION_LIFETIME_HOURS,
+    SHIB_FISCAL_CODE_HEADERS,
+    SHIB_GIVEN_NAME_HEADERS,
+    SHIB_HANDLER_URL,
+    SHIB_SESSION_HEADER,
+    SHIB_SURNAME_HEADERS,
     SQLALCHEMY_DATABASE_URI,
     SQLALCHEMY_ENGINE_OPTIONS,
     SQLALCHEMY_TRACK_MODIFICATIONS,
 )
+from urllib.parse import quote
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 from logging.handlers import RotatingFileHandler
 from functools import wraps
@@ -61,7 +70,13 @@ if APP_PREFIX:
     app.wsgi_app = PrefixMiddleware(app.wsgi_app, prefix=APP_PREFIX)
     app.config['SESSION_COOKIE_PATH'] = APP_PREFIX
 
+if AUTH_METHOD == 'shibboleth':
+    # Behind Apache: trust its X-Forwarded-Proto/For so that external URLs
+    # (the Shibboleth login target) are https and audit logs get the client IP.
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1, x_for=1)
+
 app.secret_key = SECRET_KEY
+app.config['PERMANENT_SESSION_LIFETIME'] = timedelta(hours=SESSION_LIFETIME_HOURS)
 
 app.config["SQLALCHEMY_DATABASE_URI"] = SQLALCHEMY_DATABASE_URI
 app.config["SQLALCHEMY_ENGINE_OPTIONS"] = SQLALCHEMY_ENGINE_OPTIONS
@@ -121,6 +136,7 @@ def inject_globals():
         'get_locale': lambda: str(get_locale()),
         'current_language': lambda: session.get('language', DEFAULT_LANGUAGE),
         'home_url': home_url,
+        'auth_method': AUTH_METHOD,
     }
 
 # Configurar Flask-Login
@@ -137,6 +153,15 @@ class User(UserMixin):
 # Load user
 @login_manager.user_loader
 def load_user(user_id):
+    # Checked on every request: a user deactivated by the admin loses access
+    # immediately, not only when the session expires.
+    try:
+        uid = int(user_id)
+    except (TypeError, ValueError):
+        return None
+    with ConnectionManager() as conn:
+        if not StaffUserService(conn).is_active_user(uid):
+            return None
     return User(user_id)
 
 
@@ -213,6 +238,9 @@ def login():
         return redirect(url_for('home'))
 
     if request.method == 'POST':
+        # Password login exists only where AUTH_METHOD=local.
+        if AUTH_METHOD != 'local':
+            abort(404)
         username = request.form['username']
         password = request.form['password']
         
@@ -265,6 +293,106 @@ def login():
     return render_template('login.html')
 
 
+def _shib_header(names):
+    """
+    First non-empty attribute among the given header names.
+    Werkzeug decodes headers as latin-1, while mod_shib sends UTF-8: re-decode.
+    Multi-valued attributes are separated by ';': keep the first value.
+    """
+    for name in names:
+        value = request.headers.get(name)
+        if not value:
+            continue
+        try:
+            value = value.encode('latin-1').decode('utf-8')
+        except UnicodeError:
+            pass
+        value = value.split(';')[0].strip()
+        if value:
+            return value
+    return None
+
+
+def _shib_logout_url():
+    """Ends the local Shibboleth SP session, then comes back to the login page."""
+    target = url_for('login', _external=True)
+    return f"{SHIB_HANDLER_URL}/Logout?return={quote(target, safe='')}"
+
+
+def _log_login_event(user_id, role, outcome, details):
+    with ConnectionManager() as conn:
+        AuditService(conn).log_event(
+            actor_id=user_id or 0,
+            actor_role=role or 'UNKNOWN',
+            action='LOGIN',
+            resource_type='session',
+            resource_id=user_id,
+            outcome=outcome,
+            details=details,
+            ip_address=request.remote_addr,
+            user_agent=request.headers.get('User-Agent')
+        )
+
+
+@app.route('/auth/shibboleth')
+def shib_login():
+    """
+    SPID/CIE login. Apache (mod_shib) authenticates the user with the UNIMORE
+    IdP and passes the attributes as headers; Flask only decides whether that
+    person is authorized (pre-registered fiscal code) and opens its own session.
+    """
+    # Without mod_shib in front, these headers could be forged by anyone.
+    if AUTH_METHOD != 'shibboleth':
+        abort(404)
+
+    if current_user.is_authenticated:
+        return redirect(url_for('root'))
+
+    # No Shibboleth session yet: send the user to the IdP, then back here.
+    if not request.headers.get(SHIB_SESSION_HEADER):
+        target = url_for('shib_login', _external=True)
+        return redirect(f"{SHIB_HANDLER_URL}/Login?target={quote(target, safe='')}")
+
+    fiscal_code = _shib_header(SHIB_FISCAL_CODE_HEADERS)
+    given_name = _shib_header(SHIB_GIVEN_NAME_HEADERS)
+    surname = _shib_header(SHIB_SURNAME_HEADERS)
+    full_name = ' '.join(p for p in (given_name, surname) if p) or None
+
+    user_data = None
+    if fiscal_code:
+        with ConnectionManager() as conn:
+            user_data = StaffUserService(conn).check_fiscal_code(fiscal_code, full_name)
+
+    if not user_data:
+        # The fiscal code is not logged on purpose (personal data).
+        reason = 'not_authorized' if fiscal_code else 'missing_fiscal_code'
+        _log_login_event(None, None, 'failure', {'method': 'shibboleth', 'reason': reason})
+        if fiscal_code:
+            flash(gettext('Your account is not authorized to access this platform.'), 'danger')
+        else:
+            flash(gettext('The identity provider did not send your fiscal code.'), 'danger')
+        # Drop the SP session so the user can retry with another identity.
+        return redirect(_shib_logout_url())
+
+    # New Flask session (avoid session fixation), keeping the chosen language.
+    language = session.get('language')
+    session.clear()
+    if language:
+        session['language'] = language
+
+    login_user(User(user_data['id']))
+    session.permanent = True  # expires after SESSION_LIFETIME_HOURS
+    session['user_id'] = user_data['id']
+    session['username'] = user_data['full_name'] or user_data['username'] or ''
+    session['role'] = user_data['role']
+
+    _log_login_event(user_data['id'], user_data['role'], 'success', {'method': 'shibboleth'})
+
+    flash(gettext('Welcome, %(name)s!', name=session['username']), 'success')
+    if user_data['role'] == 'ADMIN':
+        return redirect(url_for('admin_care_providers'))
+    return redirect(url_for('home'))
+
 
 # Logout path
 @app.route('/logout')
@@ -290,6 +418,10 @@ def logout():
     logout_user()
     for k in ('user_id', 'username', 'role'):
         session.pop(k, None)
+    if AUTH_METHOD == 'shibboleth':
+        # Also end the Shibboleth SP session, otherwise the next click on
+        # "login" would silently reopen the app with the same identity.
+        return redirect(_shib_logout_url())
     return redirect(url_for('login'))
 
 
@@ -300,6 +432,7 @@ def require_login():
         'privacy_policy',
         'terms_of_service',
         'login',
+        'shib_login',
         'callback',
         'change_language',
         'static'
@@ -363,6 +496,9 @@ def user_profile_info():
 @app.route('/change_password', methods=['POST'])
 @login_required
 def change_password():
+    # SPID/CIE users have no password.
+    if AUTH_METHOD != 'local':
+        abort(404)
 
     current_password = request.form['current_password']
     new_password = request.form['new_password']
