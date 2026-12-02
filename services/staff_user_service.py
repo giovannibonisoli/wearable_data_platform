@@ -3,7 +3,7 @@ from typing import Dict, Any, Optional, List
 from database import StaffUserRepository, DeviceRepository
 from database.orm_models import UserModel, StaffProfileModel, UserRole
 from database.connection import SqlalchemyConnection
-from services.fiscal_code import normalize_fiscal_code
+from services.fiscal_code import normalize_fiscal_code, is_valid_fiscal_code, mask_fiscal_code
 from services.result_enums import (
     ChangePasswordResult,
     AdminCreateStaffUserResult,
@@ -61,6 +61,7 @@ class StaffUserService:
         return [{
             "id": u.id,
             "username": u.username,
+            "fiscal_code_masked": mask_fiscal_code(u.fiscal_code) if u.fiscal_code else None,
             "full_name": u.full_name,
             "role": u.role.value,
             "created_at": u.created_at,
@@ -86,6 +87,20 @@ class StaffUserService:
             return AdminCreateStaffUserResult.USERNAME_EXISTS
 
         user_id = self.staff_user_repo.create(username.strip(), password, full_name.strip() or username.strip(), care_provider_id)
+        if user_id:
+            return AdminCreateStaffUserResult.SUCCESS
+        return AdminCreateStaffUserResult.ERROR
+
+    def create_staff_user_with_fiscal_code(self, raw_fiscal_code: str, full_name: str, care_provider_id: int) -> AdminCreateStaffUserResult:
+        fiscal_code = normalize_fiscal_code(raw_fiscal_code)
+        if not is_valid_fiscal_code(fiscal_code):
+            return AdminCreateStaffUserResult.INVALID_FISCAL_CODE
+        if self.staff_user_repo.fiscal_code_exists(fiscal_code):
+            return AdminCreateStaffUserResult.FISCAL_CODE_EXISTS
+
+        user_id = self.staff_user_repo.create_with_fiscal_code(
+            fiscal_code, (full_name or '').strip() or None, care_provider_id
+        )
         if user_id:
             return AdminCreateStaffUserResult.SUCCESS
         return AdminCreateStaffUserResult.ERROR

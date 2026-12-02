@@ -53,6 +53,8 @@ class AdminRenameCareProviderResult(Enum):
 class AdminCreateStaffUserResult(Enum):
     SUCCESS = "success"
     USERNAME_EXISTS = "username_exists"
+    FISCAL_CODE_EXISTS = "fiscal_code_exists"
+    INVALID_FISCAL_CODE = "invalid_fiscal_code"
     ERROR = "error"
 
 

@@ -1128,6 +1128,9 @@ def admin_staff_users(care_provider_id):
 @admin_required
 @audit_log('CREATE', 'staff_user')
 def admin_add_staff_user(care_provider_id):
+    if AUTH_METHOD == 'shibboleth':
+        return _admin_add_staff_user_by_fiscal_code(care_provider_id)
+
     username = (request.form.get('username') or '').strip()
     full_name = (request.form.get('full_name') or '').strip()
     password = request.form.get('password') or ''
@@ -1157,11 +1160,40 @@ def admin_add_staff_user(care_provider_id):
     return redirect(url_for('admin_staff_users', care_provider_id=care_provider_id))
 
 
+def _admin_add_staff_user_by_fiscal_code(care_provider_id):
+    """
+    SPID/CIE environment: the admin pre-registers the fiscal code; the user
+    signs in later through the IdP. The full name is optional and is
+    overwritten with the IdP value at the first login.
+    """
+    fiscal_code = request.form.get('fiscal_code') or ''
+    full_name = request.form.get('full_name') or ''
+
+    with ConnectionManager() as conn:
+        staff_user_service = StaffUserService(conn)
+        result = staff_user_service.create_staff_user_with_fiscal_code(fiscal_code, full_name, care_provider_id)
+
+    if result == AdminCreateStaffUserResult.SUCCESS:
+        flash(gettext('Staff user created.'), 'success')
+    elif result == AdminCreateStaffUserResult.INVALID_FISCAL_CODE:
+        flash(gettext('The fiscal code is not valid.'), 'danger')
+    elif result == AdminCreateStaffUserResult.FISCAL_CODE_EXISTS:
+        flash(gettext('A user with that fiscal code already exists.'), 'warning')
+    else:
+        flash(gettext('Could not create staff user.'), 'danger')
+
+    return redirect(url_for('admin_staff_users', care_provider_id=care_provider_id))
+
+
 @app.route('/admin/<int:care_provider_id>/staff_users/<int:user_id>/reset_password', methods=['POST'])
 @login_required
 @admin_required
 @audit_log('PASSWORD_RESET', 'staff_user')
 def admin_reset_staff_user_password(care_provider_id, user_id):
+    # SPID/CIE users have no password.
+    if AUTH_METHOD != 'local':
+        abort(404)
+
     new_password = request.form.get('new_password') or ''
     confirm = request.form.get('confirm_password') or ''
  

@@ -73,6 +73,24 @@ class StaffUserRepository:
         user = self.db.session.query(UserModel).get(user_id)
         return bool(user and user.is_active)
 
+    def fiscal_code_exists(self, fiscal_code: str) -> bool:
+        return self.db.session.query(UserModel).filter(UserModel.fiscal_code == fiscal_code).first() is not None
+
+    def create_with_fiscal_code(self, fiscal_code: str, full_name: Optional[str], care_provider_id: int) -> Optional[int]:
+        """Pre-register a SPID/CIE staff user: no username, no password."""
+        user = UserModel(
+            fiscal_code=fiscal_code,
+            full_name=full_name,
+            role=UserRole.STAFF,
+        )
+        self.db.session.add(user)
+        self.db.session.flush()
+
+        profile = StaffProfileModel(user_id=user.id, care_provider_id=care_provider_id)
+        self.db.session.add(profile)
+        self.db.session.commit()
+        return user.id
+
     def get_by_id(self, user_id: int) -> Optional[UserModel]:
         return self.db.session.query(UserModel).get(user_id)
 
