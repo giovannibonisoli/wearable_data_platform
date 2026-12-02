@@ -151,6 +151,43 @@ APP_PREFIX = get_optional_env("APP_PREFIX", "").rstrip("/")
 if APP_PREFIX and not APP_PREFIX.startswith("/"):
     APP_PREFIX = f"/{APP_PREFIX}"
 
+# Lifetime of the Flask session. Users logged in through SPID/CIE are not
+# logged out when the IdP session ends (no Single Logout), so keep it short.
+SESSION_LIFETIME_HOURS = int(get_optional_env("SESSION_LIFETIME_HOURS", "8"))
+
+
+# =============================================================================
+# Authentication
+# AUTH_METHOD selects the only login path that is active in this environment:
+#   local       username + password stored in the database (test server)
+#   shibboleth  SPID/CIE through the UNIMORE IdP, via Apache mod_shib (production)
+# The other path is disabled in code, not just hidden: with "local" the
+# Shibboleth route returns 404, because without mod_shib anyone could forge
+# the attribute headers.
+# =============================================================================
+AUTH_METHOD = get_optional_env("AUTH_METHOD", "local").strip().lower()
+if AUTH_METHOD not in ("local", "shibboleth"):
+    raise ConfigurationError(
+        f"AUTH_METHOD must be 'local' or 'shibboleth', got '{AUTH_METHOD}'"
+    )
+
+# Path of the Shibboleth handler served by Apache (not by Flask).
+SHIB_HANDLER_URL = get_optional_env("SHIB_HANDLER_URL", "/Shibboleth.sso").rstrip("/")
+
+
+def _header_list(var_name: str, default: str) -> list:
+    return [h.strip() for h in get_optional_env(var_name, default).split(",") if h.strip()]
+
+
+# Names of the HTTP headers carrying the attributes (ShibUseHeaders On).
+# They are the attribute ids of /etc/shibboleth/attribute-map.xml; the first
+# one that is present wins. Comma-separated.
+SHIB_FISCAL_CODE_HEADERS = _header_list("SHIB_FISCAL_CODE_HEADERS", "unimore_taxpayer_number,fiscalNumber")
+SHIB_GIVEN_NAME_HEADERS = _header_list("SHIB_GIVEN_NAME_HEADERS", "givenName,dollyGivenName,name")
+SHIB_SURNAME_HEADERS = _header_list("SHIB_SURNAME_HEADERS", "sn,familyName")
+# Header set by mod_shib only when a real Shibboleth session exists.
+SHIB_SESSION_HEADER = get_optional_env("SHIB_SESSION_HEADER", "Shib-Session-ID")
+
 # =============================================================================
 # Data Collection
 # First date the collectors fetch for a device that has no checkpoint yet.
