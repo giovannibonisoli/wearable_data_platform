@@ -1,5 +1,5 @@
 import bcrypt
-from datetime import datetime
+from datetime import datetime, UTC
 from typing import Optional, List
 from database.connection import SqlalchemyConnection
 from database.orm_models import UserModel, StaffProfileModel, UserRole
@@ -23,7 +23,7 @@ class StaffUserRepository:
         if not user.password_hash:  # utente SPID/CIE: nessuna password
             return None
         if bcrypt.checkpw(password.encode('utf-8'), user.password_hash.encode('utf-8')):
-            user.last_login = datetime.utcnow()
+            user.last_login = datetime.now(UTC).replace(tzinfo=None)
             self.db.session.commit()
             return {
                 'id': user.id,
@@ -42,6 +42,36 @@ class StaffUserRepository:
         if user and user.password_hash and bcrypt.checkpw(password.encode('utf-8'), user.password_hash.encode('utf-8')):
             return True
         return False
+
+    def login_with_fiscal_code(self, fiscal_code: str, full_name: Optional[str]) -> Optional[dict]:
+        """
+        Look up an active, pre-registered user by fiscal code (SPID/CIE login).
+        Updates last_login and, when the IdP provides it, the full name.
+        """
+        user = (
+            self.db.session.query(UserModel)
+            .filter(
+                UserModel.fiscal_code == fiscal_code,
+                UserModel.is_active == True
+            )
+            .first()
+        )
+        if not user or user.role not in (UserRole.ADMIN, UserRole.STAFF):
+            return None
+        if full_name:
+            user.full_name = full_name
+        user.last_login = datetime.utcnow()
+        self.db.session.commit()
+        return {
+            'id': user.id,
+            'username': user.username,
+            'full_name': user.full_name,
+            'role': user.role.value,
+        }
+
+    def is_active_user(self, user_id: int) -> bool:
+        user = self.db.session.query(UserModel).get(user_id)
+        return bool(user and user.is_active)
 
     def get_by_id(self, user_id: int) -> Optional[UserModel]:
         return self.db.session.query(UserModel).get(user_id)

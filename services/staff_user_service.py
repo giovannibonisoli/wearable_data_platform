@@ -3,6 +3,7 @@ from typing import Dict, Any, Optional, List
 from database import StaffUserRepository, DeviceRepository
 from database.orm_models import UserModel, StaffProfileModel, UserRole
 from database.connection import SqlalchemyConnection
+from services.fiscal_code import normalize_fiscal_code
 from services.result_enums import (
     ChangePasswordResult,
     AdminCreateStaffUserResult,
@@ -31,6 +32,16 @@ class StaffUserService:
 
     def check_user(self, username: str, password: str):
         return self.staff_user_repo.verify_credentials(username, password)
+
+    def check_fiscal_code(self, raw_fiscal_code: Optional[str], full_name: Optional[str]) -> Optional[dict]:
+        """SPID/CIE login: the fiscal code must belong to a pre-registered active user."""
+        fiscal_code = normalize_fiscal_code(raw_fiscal_code)
+        if not fiscal_code:
+            return None
+        return self.staff_user_repo.login_with_fiscal_code(fiscal_code, (full_name or '').strip() or None)
+
+    def is_active_user(self, user_id: int) -> bool:
+        return self.staff_user_repo.is_active_user(user_id)
 
     def get_user_info(self, user_id: int) -> Dict[str, Any]:
         user = self.staff_user_repo.get_by_id(user_id)
