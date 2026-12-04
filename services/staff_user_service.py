@@ -1,7 +1,7 @@
 from typing import Dict, Any, Optional, List
 
 from database import StaffUserRepository, DeviceRepository
-from database.orm_models import UserModel, StaffProfileModel, UserRole
+from database.orm_models import UserModel, StaffProfileModel, CareProviderModel, UserRole
 from database.connection import SqlalchemyConnection
 from services.fiscal_code import normalize_fiscal_code, is_valid_fiscal_code, mask_fiscal_code
 from services.result_enums import (
@@ -46,6 +46,10 @@ class StaffUserService:
     def get_user_info(self, user_id: int) -> Dict[str, Any]:
         user = self.staff_user_repo.get_by_id(user_id)
         profile = self.conn.session.query(StaffProfileModel).get(user_id)
+        care_provider = (
+            self.conn.session.query(CareProviderModel).get(profile.care_provider_id)
+            if profile else None
+        )
         return {
             'id': user_id,
             'username': user.username,
@@ -53,7 +57,8 @@ class StaffUserService:
             'role': user.role.value,
             'created_at': user.created_at,
             'last_login': user.last_login,
-            'care_provider_id': profile.care_provider_id if profile else None
+            'care_provider_id': profile.care_provider_id if profile else None,
+            'care_provider_name': care_provider.full_name if care_provider else None,
         }
 
     def get_staff_users_by_care_provider(self, care_provider_id: int) -> List[Dict]:

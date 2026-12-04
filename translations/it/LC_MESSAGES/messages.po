@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-04 16:22+0100\n"
+"POT-Creation-Date: 2026-12-04 17:19+0100\n"
 "PO-Revision-Date: 2026-02-21 16:35+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: it\n"
@@ -16,206 +16,206 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: app.py:174
+#: app.py:176
 msgid "Access denied."
 msgstr "Accesso negato."
 
-#: app.py:186
+#: app.py:188
 msgid "This area is only available to staff user accounts."
 msgstr "Quest'area è disponibile solo per gli account degli operatori sanitari."
 
-#: app.py:274 app.py:391 templates/home.html:195
+#: app.py:276 app.py:393 templates/home.html:195
 #, python-format
 msgid "Welcome, %(name)s!"
 msgstr "Benvenuto, %(name)s!"
 
-#: app.py:291
+#: app.py:293
 msgid "Incorrect username or password."
 msgstr "Nome utente o password errati."
 
-#: app.py:371
+#: app.py:373
 msgid "Your account is not authorized to access this platform."
 msgstr "Il tuo profilo non è autorizzato ad accedere a questa piattaforma."
 
-#: app.py:373
+#: app.py:375
 msgid "The identity provider did not send your fiscal code."
 msgstr "L'identity provider non ha inviato il tuo codice fiscale."
 
-#: app.py:520
+#: app.py:531
 msgid "Password changed successfully."
 msgstr "Password modificata con successo."
 
-#: app.py:523
+#: app.py:534
 msgid "The current password is wrong."
 msgstr "La password attuale non è corretta."
 
-#: app.py:526
+#: app.py:537
 msgid "Password change failed."
 msgstr "Modifica della password non riuscita."
 
-#: app.py:541
+#: app.py:552
 msgid "The new password must be at least 8 characters."
 msgstr "La nuova password deve contenere almeno 8 caratteri."
 
-#: app.py:543 app.py:1143 app.py:1201
+#: app.py:554 app.py:1154 app.py:1212
 msgid "Passwords do not match."
 msgstr "Le password non corrispondono."
 
-#: app.py:575
+#: app.py:586
 msgid "Error loading the home page."
 msgstr "Errore durante l'aggiunta del dispositivo."
 
-#: app.py:643
+#: app.py:654
 msgid "Video not found."
 msgstr "Video non trovato."
 
-#: app.py:870
+#: app.py:881
 msgid "This device is already registered."
 msgstr "Questo dispositivo è già registrato."
 
-#: app.py:872
+#: app.py:883
 msgid "Device added successfully."
 msgstr "Dispositivo aggiunto con successo."
 
-#: app.py:874
+#: app.py:885
 msgid "Error adding device."
 msgstr "Errore durante l'aggiunta del dispositivo."
 
-#: app.py:878 app.py:1052
+#: app.py:889 app.py:1063
 msgid "An error occurred."
 msgstr "Si è verificato un errore."
 
-#: app.py:904
+#: app.py:915
 #, python-format
 msgid "Error updating device info for: %(devices)s"
 msgstr "Errore nell'aggiornamento delle informazioni per: %(devices)s"
 
-#: app.py:907
+#: app.py:918
 msgid "Device information updated successfully for all devices."
 msgstr "Informazioni dispositivo aggiornate con successo per tutti i dispositivi."
 
-#: app.py:930
+#: app.py:941
 msgid "Error sending device. Please try again."
 msgstr "Errore nell'invio del dispositivo. Riprova."
 
-#: app.py:933
+#: app.py:944
 msgid "Error storing authorization request."
 msgstr "Errore nel salvataggio della richiesta di autorizzazione."
 
-#: app.py:952 app.py:962
+#: app.py:963 app.py:973
 msgid "Error: Missing authorization information."
 msgstr "Errore: Informazioni di autorizzazione mancanti."
 
-#: app.py:967
+#: app.py:978
 msgid "Email not found."
 msgstr "Email non trovata."
 
-#: app.py:972 app.py:977 app.py:982
+#: app.py:983 app.py:988 app.py:993
 msgid "Error: Authorization link expired. Please request a new one."
 msgstr "Errore: Il link di autorizzazione è scaduto. Richiedine uno nuovo."
 
-#: app.py:1016
+#: app.py:1027
 msgid "Device and all its data deleted."
 msgstr "Dispositivo e tutti i suoi dati eliminati."
 
-#: app.py:1021
+#: app.py:1032
 msgid "Error while deleting the device."
 msgstr "Errore durante l'eliminazione del dispositivo."
 
-#: app.py:1035
+#: app.py:1046
 msgid "Email address is required."
 msgstr "Indirizzo mail richiesto."
 
-#: app.py:1045
+#: app.py:1056
 msgid "Email address updated successfully."
 msgstr "Dispositivo aggiunto con successo."
 
-#: app.py:1048
+#: app.py:1059
 msgid "Error updating email address."
 msgstr "Errore nella modifica dell'indirizzo mail."
 
-#: app.py:1080
+#: app.py:1091
 msgid "Care provider created."
 msgstr "ASP creata."
 
-#: app.py:1082
+#: app.py:1093
 msgid "Could not create care provider."
 msgstr "Non è stato possibile creare questa ASP."
 
-#: app.py:1095
+#: app.py:1106
 msgid "Full name is required."
 msgstr "Username richiesto."
 
-#: app.py:1103
+#: app.py:1114
 msgid "Care provider renamed."
 msgstr "ASP rinominata."
 
-#: app.py:1105
+#: app.py:1116
 msgid "A care provider with that name already exists."
 msgstr "Esiste già una ASP con questo nome."
 
-#: app.py:1107
+#: app.py:1118
 msgid "Could not rename care provider."
 msgstr "Non è stato possibile rinominare l'ASP'."
 
-#: app.py:1140
+#: app.py:1151
 msgid "Username is required."
 msgstr "Username richiesto."
 
-#: app.py:1146 app.py:1204
+#: app.py:1157 app.py:1215
 msgid "The password must be at least 8 characters."
 msgstr "La nuova password deve contenere almeno 8 caratteri."
 
-#: app.py:1154 app.py:1177
+#: app.py:1165 app.py:1188
 msgid "Staff user created."
 msgstr "Utente staff creato"
 
-#: app.py:1156
+#: app.py:1167
 msgid "That username is already taken."
 msgstr "Questo username è già stato preso"
 
-#: app.py:1158 app.py:1183
+#: app.py:1169 app.py:1194
 msgid "Could not create staff user."
 msgstr "Non è stato possibile creare l'utente staff."
 
-#: app.py:1179
+#: app.py:1190
 msgid "The fiscal code is not valid."
 msgstr ""
 
-#: app.py:1181
+#: app.py:1192
 #, fuzzy
 msgid "A user with that fiscal code already exists."
 msgstr "Esiste già una ASP con questo nome."
 
-#: app.py:1213
+#: app.py:1224
 msgid "Password updated."
 msgstr "Password aggiornata."
 
-#: app.py:1215
+#: app.py:1226
 msgid "User not found."
 msgstr "Utente non trovato."
 
-#: app.py:1217
+#: app.py:1228
 msgid "You cannot change that password."
 msgstr "Non puoi modificare quella password."
 
-#: app.py:1219
+#: app.py:1230
 msgid "Password update failed."
 msgstr "Modifica della password non riuscita."
 
-#: app.py:1235
+#: app.py:1246
 msgid "Staff user deactivated."
 msgstr "Utente staff disattivato."
 
-#: app.py:1237
+#: app.py:1248
 msgid "Staff user not found."
 msgstr "Utente staff non trovato."
 
-#: app.py:1239
+#: app.py:1250
 msgid "You cannot deactivate this staff user."
 msgstr "Non puoi disattivare questo utente staff."
 
-#: app.py:1241
+#: app.py:1252
 msgid "Deactivation failed."
 msgstr "Disattivazione non riuscita."
 
@@ -269,7 +269,7 @@ msgstr "Nessun utente staff presente."
 
 #: templates/admin_care_providers.html:74
 #: templates/admin_care_providers.html:105 templates/admin_staff_users.html:110
-#: templates/admin_staff_users.html:178 templates/base.html:163
+#: templates/admin_staff_users.html:178 templates/base.html:165
 msgid "Close"
 msgstr "Chiudi"
 
@@ -472,41 +472,42 @@ msgstr "Account"
 msgid "User Menu"
 msgstr "Menu utente"
 
-#: templates/base.html:106 templates/user_profile_info.html:3
+#: templates/base.html:106
 msgid "Profile"
 msgstr "Profilo"
 
-#: templates/base.html:111
+#: templates/base.html:112 templates/user_settings.html:3
+#: templates/user_settings.html:9
 msgid "Settings"
 msgstr "Impostazioni"
 
-#: templates/base.html:117
+#: templates/base.html:119
 msgid "Logout"
 msgstr "Esci"
 
-#: templates/base.html:133 templates/base_public.html:46
+#: templates/base.html:135 templates/base_public.html:46
 msgid "Italian"
 msgstr "Italiano"
 
-#: templates/base.html:139 templates/base_public.html:52
+#: templates/base.html:141 templates/base_public.html:52
 msgid "English"
 msgstr "Inglese"
 
-#: templates/base.html:145 templates/base_public.html:58
+#: templates/base.html:147 templates/base_public.html:58
 msgid "Spanish"
 msgstr "Spagnolo"
 
-#: templates/base.html:176 templates/base_public.html:82
+#: templates/base.html:178 templates/base_public.html:82
 msgid "All rights reserved"
 msgstr "Tutti i diritti riservati"
 
-#: templates/base.html:179 templates/base_public.html:85
+#: templates/base.html:181 templates/base_public.html:85
 #: templates/login.html:107 templates/privacy_policy.html:3
 #: templates/privacy_policy.html:53
 msgid "Privacy Policy"
 msgstr "Informativa sulla Privacy"
 
-#: templates/base.html:182 templates/base_public.html:88
+#: templates/base.html:184 templates/base_public.html:88
 #: templates/login.html:110 templates/terms_of_service.html:3
 #: templates/terms_of_service.html:32
 msgid "Terms of Service"
@@ -1706,43 +1707,43 @@ msgstr ""
 "dispositivi), rientrano nella normale dinamica di sperimentazione e non "
 "costituiscono un disservizio."
 
-#: templates/user_profile_info.html:18
-msgid "Change Avatar"
-msgstr "Cambia avatar"
+#: templates/user_profile_info.html:3 templates/user_profile_info.html:9
+msgid "Profile details"
+msgstr "Dettagli profilo"
 
 #: templates/user_profile_info.html:29
 msgid "Account Status"
 msgstr "Stato account"
 
-#: templates/user_profile_info.html:35
+#: templates/user_profile_info.html:34
 msgid "Member Since"
 msgstr "Membro dal"
 
-#: templates/user_profile_info.html:41
+#: templates/user_profile_info.html:42
 msgid "Last Login"
 msgstr "Ultimo accesso"
 
-#: templates/user_profile_info.html:55
+#: templates/user_settings.html:17
 msgid "Change Password"
 msgstr "Cambia password"
 
-#: templates/user_profile_info.html:63
+#: templates/user_settings.html:24
 msgid "Current Password"
 msgstr "Password attuale"
 
-#: templates/user_profile_info.html:75
+#: templates/user_settings.html:36
 msgid "New Password"
 msgstr "Nuova password"
 
-#: templates/user_profile_info.html:84
+#: templates/user_settings.html:45
 msgid "Minimum 8 characters"
 msgstr "Minimo 8 caratteri"
 
-#: templates/user_profile_info.html:88
+#: templates/user_settings.html:49
 msgid "Confirm New Password"
 msgstr "Conferma nuova password"
 
-#: templates/user_profile_info.html:101
+#: templates/user_settings.html:62
 msgid ""
 "Password must contain at least 8 characters, including uppercase, "
 "lowercase, and numbers"
@@ -1750,7 +1751,7 @@ msgstr ""
 "La password deve contenere almeno 8 caratteri, incluse lettere maiuscole,"
 " minuscole e numeri"
 
-#: templates/user_profile_info.html:107
+#: templates/user_settings.html:68
 msgid "Update Password"
 msgstr "Aggiorna password"
 
@@ -2189,4 +2190,7 @@ msgstr "Massimo"
 #: templates/device_detail/vitals.html:260
 msgid "Range"
 msgstr "Lasso di tempo"
+
+#~ msgid "Change Avatar"
+#~ msgstr "Cambia avatar"
 

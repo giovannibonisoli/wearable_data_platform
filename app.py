@@ -11,6 +11,7 @@ from config import (
     SHIB_HANDLER_URL,
     SHIB_SESSION_HEADER,
     SHIB_SURNAME_HEADERS,
+    DISPLAY_TIMEZONE,
     SQLALCHEMY_DATABASE_URI,
     SQLALCHEMY_ENGINE_OPTIONS,
     SQLALCHEMY_TRACK_MODIFICATIONS,
@@ -24,7 +25,8 @@ from flask import Flask, abort, logging, render_template, request, redirect, ses
 
 from flask_login import current_user, login_user, logout_user, login_required
 from flask_login import LoginManager, UserMixin
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from flask_babel import Babel, get_locale, gettext
 from werkzeug.exceptions import HTTPException
 
@@ -493,6 +495,15 @@ def user_profile_info():
         return jsonify({'error': str(e)}), 500
 
 
+@app.route('/settings')
+@login_required
+def user_settings():
+    # Only password change for now: SPID/CIE users have no password.
+    if AUTH_METHOD != 'local':
+        abort(404)
+    return render_template('user_settings.html')
+
+
 @app.route('/change_password', methods=['POST'])
 @login_required
 def change_password():
@@ -542,7 +553,7 @@ def change_password():
     else:
         flash(gettext('Passwords do not match.'), 'danger')
 
-    return redirect(url_for('user_profile_info'))
+    return redirect(url_for('user_settings'))
 
 
 @app.route('/home')
@@ -1244,6 +1255,22 @@ def admin_deactivate_staff_user(care_provider_id, user_id):
 
 
 # Template filters
+try:
+    _DISPLAY_TZ = ZoneInfo(DISPLAY_TIMEZONE)
+except (ZoneInfoNotFoundError, ValueError):
+    _DISPLAY_TZ = timezone.utc
+
+
+@app.template_filter('local_datetime')
+def local_datetime(value, fmt='%d/%m/%Y %H:%M'):
+    """Naive UTC (as stored, e.g. last_login) -> date and time in DISPLAY_TIMEZONE."""
+    if not value:
+        return '—'
+    if value.tzinfo is None:
+        value = value.replace(tzinfo=timezone.utc)
+    return value.astimezone(_DISPLAY_TZ).strftime(fmt)
+
+
 @app.template_filter('number')
 def format_number(value):
     """Format a number with thousands separator."""
