@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 15:31+0100\n"
+"POT-Creation-Date: 2026-12-04 16:22+0100\n"
 "PO-Revision-Date: 2026-02-21 16:35+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -16,200 +16,216 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: app.py:149
+#: app.py:174
 msgid "Access denied."
 msgstr ""
 
-#: app.py:161
+#: app.py:186
 msgid "This area is only available to staff user accounts."
 msgstr ""
 
-#: app.py:246 templates/home.html:195
+#: app.py:274 app.py:391 templates/home.html:195
 #, python-format
 msgid "Welcome, %(name)s!"
 msgstr "Welcome, %(name)s!"
 
-#: app.py:263
+#: app.py:291
 msgid "Incorrect username or password."
 msgstr "Incorrect username or password."
 
-#: app.py:384
+#: app.py:371
+msgid "Your account is not authorized to access this platform."
+msgstr ""
+
+#: app.py:373
+msgid "The identity provider did not send your fiscal code."
+msgstr ""
+
+#: app.py:520
 msgid "Password changed successfully."
 msgstr "Password changed successfully."
 
-#: app.py:387
+#: app.py:523
 msgid "The current password is wrong."
 msgstr "The current password is wrong."
 
-#: app.py:390
+#: app.py:526
 msgid "Password change failed."
 msgstr "Password change failed."
 
-#: app.py:405
+#: app.py:541
 msgid "The new password must be at least 8 characters."
 msgstr "The new password must be at least 8 characters."
 
-#: app.py:407 app.py:1004 app.py:1033
+#: app.py:543 app.py:1143 app.py:1201
 msgid "Passwords do not match."
 msgstr "Passwords do not match."
 
-#: app.py:439
+#: app.py:575
 #, fuzzy
 msgid "Error loading the home page."
 msgstr "Error adding device."
 
-#: app.py:507
+#: app.py:643
 #, fuzzy
 msgid "Video not found."
 msgstr "Email not found."
 
-#: app.py:734
+#: app.py:870
 msgid "This device is already registered."
 msgstr "This device is already registered."
 
-#: app.py:736
+#: app.py:872
 msgid "Device added successfully."
 msgstr "Device added successfully."
 
-#: app.py:738
+#: app.py:874
 msgid "Error adding device."
 msgstr "Error adding device."
 
-#: app.py:742 app.py:916
+#: app.py:878 app.py:1052
 msgid "An error occurred."
 msgstr "An error occurred."
 
-#: app.py:768
+#: app.py:904
 #, python-format
 msgid "Error updating device info for: %(devices)s"
 msgstr "Error updating device info for: %(devices)s"
 
-#: app.py:771
+#: app.py:907
 msgid "Device information updated successfully for all devices."
 msgstr "Device information updated successfully for all devices."
 
-#: app.py:794
+#: app.py:930
 msgid "Error sending device. Please try again."
 msgstr "Error sending device. Please try again."
 
-#: app.py:797
+#: app.py:933
 msgid "Error storing authorization request."
 msgstr "Error storing authorization request."
 
-#: app.py:816 app.py:826
+#: app.py:952 app.py:962
 msgid "Error: Missing authorization information."
 msgstr "Error: Missing authorization information."
 
-#: app.py:831
+#: app.py:967
 msgid "Email not found."
 msgstr "Email not found."
 
-#: app.py:836 app.py:841 app.py:846
+#: app.py:972 app.py:977 app.py:982
 msgid "Error: Authorization link expired. Please request a new one."
 msgstr "Error: Authorization link expired. Please request a new one."
 
-#: app.py:880
+#: app.py:1016
 msgid "Device and all its data deleted."
 msgstr "Device and all its data deleted."
 
-#: app.py:885
+#: app.py:1021
 msgid "Error while deleting the device."
 msgstr "Error while deleting the device."
 
-#: app.py:899
+#: app.py:1035
 #, fuzzy
 msgid "Email address is required."
 msgstr "Email Address"
 
-#: app.py:909
+#: app.py:1045
 #, fuzzy
 msgid "Email address updated successfully."
 msgstr "Device added successfully."
 
-#: app.py:912
+#: app.py:1048
 #, fuzzy
 msgid "Error updating email address."
 msgstr "Enter email address"
 
-#: app.py:944
+#: app.py:1080
 msgid "Care provider created."
 msgstr ""
 
-#: app.py:946
+#: app.py:1082
 msgid "Could not create care provider."
 msgstr ""
 
-#: app.py:959
+#: app.py:1095
 msgid "Full name is required."
 msgstr ""
 
-#: app.py:967
+#: app.py:1103
 msgid "Care provider renamed."
 msgstr ""
 
-#: app.py:969
+#: app.py:1105
 msgid "A care provider with that name already exists."
 msgstr ""
 
-#: app.py:971
+#: app.py:1107
 msgid "Could not rename care provider."
 msgstr ""
 
-#: app.py:1001
+#: app.py:1140
 msgid "Username is required."
 msgstr ""
 
-#: app.py:1007 app.py:1036
+#: app.py:1146 app.py:1204
 #, fuzzy
 msgid "The password must be at least 8 characters."
 msgstr "The new password must be at least 8 characters."
 
-#: app.py:1015
+#: app.py:1154 app.py:1177
 msgid "Staff user created."
 msgstr ""
 
-#: app.py:1017
+#: app.py:1156
 msgid "That username is already taken."
 msgstr ""
 
-#: app.py:1019
+#: app.py:1158 app.py:1183
 msgid "Could not create staff user."
 msgstr ""
 
-#: app.py:1045
+#: app.py:1179
+msgid "The fiscal code is not valid."
+msgstr ""
+
+#: app.py:1181
+msgid "A user with that fiscal code already exists."
+msgstr ""
+
+#: app.py:1213
 msgid "Password updated."
 msgstr "Password updated."
 
-#: app.py:1047
+#: app.py:1215
 msgid "User not found."
 msgstr "User not found."
 
-#: app.py:1049
+#: app.py:1217
 msgid "You cannot change that password."
 msgstr "You cannot change that password."
 
-#: app.py:1051
+#: app.py:1219
 msgid "Password update failed."
 msgstr "Password update failed."
 
-#: app.py:1067
+#: app.py:1235
 msgid "Staff user deactivated."
 msgstr ""
 
-#: app.py:1069
+#: app.py:1237
 msgid "Staff user not found."
 msgstr "Staff user not found."
 
-#: app.py:1071
+#: app.py:1239
 msgid "You cannot deactivate this staff user."
 msgstr "You cannot deactivate this staff user."
 
-#: app.py:1073
+#: app.py:1241
 msgid "Deactivation failed."
 msgstr "Deactivation failed."
 
 #: templates/admin_care_providers.html:3 templates/admin_care_providers.html:9
-#: templates/admin_staff_users.html:82 templates/base.html:87
+#: templates/admin_staff_users.html:90 templates/base.html:87
 msgid "Care providers"
 msgstr ""
 
@@ -221,7 +237,7 @@ msgstr ""
 #: templates/admin_care_providers.html:22
 #: templates/admin_care_providers.html:78
 #: templates/admin_care_providers.html:109 templates/admin_staff_users.html:26
-#: templates/admin_staff_users.html:111
+#: templates/admin_staff_users.html:122 templates/admin_staff_users.html:134
 msgid "Full name"
 msgstr ""
 
@@ -258,14 +274,14 @@ msgid "No care providers yet."
 msgstr ""
 
 #: templates/admin_care_providers.html:74
-#: templates/admin_care_providers.html:105 templates/admin_staff_users.html:102
-#: templates/admin_staff_users.html:154 templates/base.html:163
+#: templates/admin_care_providers.html:105 templates/admin_staff_users.html:110
+#: templates/admin_staff_users.html:178 templates/base.html:163
 msgid "Close"
 msgstr "Close"
 
 #: templates/admin_care_providers.html:83
-#: templates/admin_care_providers.html:115 templates/admin_staff_users.html:128
-#: templates/admin_staff_users.html:171 templates/device_list.html:67
+#: templates/admin_care_providers.html:115 templates/admin_staff_users.html:152
+#: templates/admin_staff_users.html:195 templates/device_list.html:67
 #: templates/device_list.html:401 templates/device_list.html:447
 msgid "Cancel"
 msgstr "Cancel"
@@ -283,12 +299,16 @@ msgstr ""
 msgid "Save"
 msgstr "Usage"
 
-#: templates/admin_staff_users.html:14 templates/admin_staff_users.html:99
+#: templates/admin_staff_users.html:14 templates/admin_staff_users.html:107
 msgid "Add staff user"
 msgstr ""
 
-#: templates/admin_staff_users.html:25 templates/admin_staff_users.html:106
-#: templates/login.html:49
+#: templates/admin_staff_users.html:25 templates/admin_staff_users.html:115
+msgid "Fiscal code"
+msgstr ""
+
+#: templates/admin_staff_users.html:25 templates/admin_staff_users.html:129
+#: templates/login.html:59
 msgid "Username"
 msgstr "Username"
 
@@ -296,64 +316,72 @@ msgstr "Username"
 msgid "Status"
 msgstr "Status"
 
-#: templates/admin_staff_users.html:38
+#: templates/admin_staff_users.html:44
 #, fuzzy
 msgid "Active"
 msgstr "Not Active"
 
-#: templates/admin_staff_users.html:40
+#: templates/admin_staff_users.html:46
 #, fuzzy
 msgid "Inactive"
 msgstr "Not Active"
 
-#: templates/admin_staff_users.html:53
+#: templates/admin_staff_users.html:60
 #, fuzzy
 msgid "Change password"
 msgstr "Change Password"
 
-#: templates/admin_staff_users.html:60
+#: templates/admin_staff_users.html:68
 msgid "Deactivate this user? They will no longer be able to sign in."
 msgstr ""
 
-#: templates/admin_staff_users.html:63
+#: templates/admin_staff_users.html:71
 #, fuzzy
 msgid "Deactivate"
 msgstr "Activity"
 
-#: templates/admin_staff_users.html:70
+#: templates/admin_staff_users.html:78
 #, fuzzy
 msgid "No staff users yet."
 msgstr "No data yet"
 
-#: templates/admin_staff_users.html:116 templates/login.html:57
+#: templates/admin_staff_users.html:119
+msgid "The user will sign in with SPID or CIE."
+msgstr ""
+
+#: templates/admin_staff_users.html:125
+msgid "Optional: replaced by the name from SPID/CIE at the first login."
+msgstr ""
+
+#: templates/admin_staff_users.html:139 templates/login.html:67
 msgid "Password"
 msgstr "Password"
 
-#: templates/admin_staff_users.html:121 templates/admin_staff_users.html:164
+#: templates/admin_staff_users.html:144 templates/admin_staff_users.html:188
 #, fuzzy
 msgid "Confirm password"
 msgstr "Confirm New Password"
 
-#: templates/admin_staff_users.html:131
+#: templates/admin_staff_users.html:155
 msgid "Create user"
 msgstr ""
 
-#: templates/admin_staff_users.html:151
+#: templates/admin_staff_users.html:175
 #, fuzzy
 msgid "Reset password"
 msgstr "Current Password"
 
-#: templates/admin_staff_users.html:159
+#: templates/admin_staff_users.html:183
 #, fuzzy
 msgid "New password"
 msgstr "New Password"
 
-#: templates/admin_staff_users.html:174
+#: templates/admin_staff_users.html:198
 #, fuzzy
 msgid "Save password"
 msgstr "New Password"
 
-#: templates/admin_staff_users.html:199
+#: templates/admin_staff_users.html:223
 #, fuzzy
 msgid "Reset password for"
 msgstr "Current Password"
@@ -490,18 +518,18 @@ msgid "All rights reserved"
 msgstr "All rights reserved"
 
 #: templates/base.html:179 templates/base_public.html:85
-#: templates/login.html:96 templates/privacy_policy.html:3
+#: templates/login.html:107 templates/privacy_policy.html:3
 #: templates/privacy_policy.html:53
 msgid "Privacy Policy"
 msgstr "Privacy Policy"
 
 #: templates/base.html:182 templates/base_public.html:88
-#: templates/login.html:99 templates/terms_of_service.html:3
+#: templates/login.html:110 templates/terms_of_service.html:3
 #: templates/terms_of_service.html:32
 msgid "Terms of Service"
 msgstr "Terms of Service"
 
-#: templates/base_public.html:67 templates/login.html:70
+#: templates/base_public.html:67 templates/login.html:80
 msgid "Sign In"
 msgstr "Sign In"
 
@@ -858,15 +886,25 @@ msgstr ""
 msgid "Login"
 msgstr "Last Login"
 
+#: templates/login.html:48
+msgid ""
+"Sign in with your SPID or CIE digital identity through the University of "
+"Modena and Reggio Emilia."
+msgstr ""
+
 #: templates/login.html:52
+msgid "Sign in with SPID / CIE"
+msgstr ""
+
+#: templates/login.html:62
 msgid "Enter your username"
 msgstr "Enter your username"
 
-#: templates/login.html:61
+#: templates/login.html:71
 msgid "Enter your password"
 msgstr "Enter your password"
 
-#: templates/login.html:93
+#: templates/login.html:104
 msgid "Overview"
 msgstr "Overview"
 
@@ -1512,27 +1550,27 @@ msgstr "Member Since"
 msgid "Last Login"
 msgstr "Last Login"
 
-#: templates/user_profile_info.html:54
+#: templates/user_profile_info.html:55
 msgid "Change Password"
 msgstr "Change Password"
 
-#: templates/user_profile_info.html:62
+#: templates/user_profile_info.html:63
 msgid "Current Password"
 msgstr "Current Password"
 
-#: templates/user_profile_info.html:74
+#: templates/user_profile_info.html:75
 msgid "New Password"
 msgstr "New Password"
 
-#: templates/user_profile_info.html:83
+#: templates/user_profile_info.html:84
 msgid "Minimum 8 characters"
 msgstr "Minimum 8 characters"
 
-#: templates/user_profile_info.html:87
+#: templates/user_profile_info.html:88
 msgid "Confirm New Password"
 msgstr "Confirm New Password"
 
-#: templates/user_profile_info.html:100
+#: templates/user_profile_info.html:101
 msgid ""
 "Password must contain at least 8 characters, including uppercase, "
 "lowercase, and numbers"
@@ -1540,7 +1578,7 @@ msgstr ""
 "Password must contain at least 8 characters, including uppercase, "
 "lowercase, and numbers"
 
-#: templates/user_profile_info.html:106
+#: templates/user_profile_info.html:107
 msgid "Update Password"
 msgstr "Update Password"
 

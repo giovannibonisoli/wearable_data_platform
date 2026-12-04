@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 15:31+0100\n"
+"POT-Creation-Date: 2026-12-04 16:22+0100\n"
 "PO-Revision-Date: 2026-02-21 16:35+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -14,201 +14,216 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.17.0\n"
 
-#: app.py:149
+#: app.py:174
 msgid "Access denied."
 msgstr "Acceso denegado."
 
-#: app.py:161
+#: app.py:186
 msgid "This area is only available to staff user accounts."
 msgstr "Esta área solo está disponible para cuentas de usuario de personal."
 
-#: app.py:246 templates/home.html:195
+#: app.py:274 app.py:391 templates/home.html:195
 #, python-format
 msgid "Welcome, %(name)s!"
 msgstr "¡Bienvenido, %(name)s!"
 
-#: app.py:263
+#: app.py:291
 msgid "Incorrect username or password."
 msgstr "Nombre de usuario o contraseña incorrectos."
 
-#: app.py:384
+#: app.py:371
+msgid "Your account is not authorized to access this platform."
+msgstr "Tu cuenta no está autorizada para acceder a esta plataforma."
+
+#: app.py:373
+msgid "The identity provider did not send your fiscal code."
+msgstr "El proveedor de identidad no ha enviado tu código fiscal."
+
+#: app.py:520
 msgid "Password changed successfully."
 msgstr "Contraseña cambiada correctamente."
 
-#: app.py:387
+#: app.py:523
 msgid "The current password is wrong."
 msgstr "La contraseña actual es incorrecta."
 
-#: app.py:390
+#: app.py:526
 msgid "Password change failed."
 msgstr "El cambio de contraseña ha fallado."
 
-#: app.py:405
+#: app.py:541
 msgid "The new password must be at least 8 characters."
 msgstr "La nueva contraseña debe tener al menos 8 caracteres."
 
-#: app.py:407 app.py:1004 app.py:1033
+#: app.py:543 app.py:1143 app.py:1201
 msgid "Passwords do not match."
 msgstr "Las contraseñas no coinciden."
 
-#: app.py:439
+#: app.py:575
 msgid "Error loading the home page."
 msgstr "Error al cargar la página de inicio."
 
-#: app.py:507
-#, fuzzy
+#: app.py:643
 msgid "Video not found."
-msgstr "Usuario no encontrado."
+msgstr "Vídeo no encontrado."
 
-#: app.py:734
+#: app.py:870
 msgid "This device is already registered."
 msgstr "Este dispositivo ya está registrado."
 
-#: app.py:736
+#: app.py:872
 msgid "Device added successfully."
 msgstr "Dispositivo añadido correctamente."
 
-#: app.py:738
+#: app.py:874
 msgid "Error adding device."
 msgstr "Error al añadir el dispositivo."
 
-#: app.py:742 app.py:916
+#: app.py:878 app.py:1052
 msgid "An error occurred."
 msgstr "Se ha producido un error."
 
-#: app.py:768
+#: app.py:904
 #, python-format
 msgid "Error updating device info for: %(devices)s"
 msgstr "Error al actualizar la información del dispositivo para: %(devices)s"
 
-#: app.py:771
+#: app.py:907
 msgid "Device information updated successfully for all devices."
 msgstr ""
 "Información del dispositivo actualizada correctamente para todos los "
 "dispositivos."
 
-#: app.py:794
+#: app.py:930
 msgid "Error sending device. Please try again."
 msgstr "Error al enviar el dispositivo. Por favor, inténtelo de nuevo."
 
-#: app.py:797
+#: app.py:933
 msgid "Error storing authorization request."
 msgstr "Error al almacenar la solicitud de autorización."
 
-#: app.py:816 app.py:826
+#: app.py:952 app.py:962
 msgid "Error: Missing authorization information."
 msgstr "Error: Falta información de autorización."
 
-#: app.py:831
+#: app.py:967
 msgid "Email not found."
 msgstr "Correo electrónico no encontrado."
 
-#: app.py:836 app.py:841 app.py:846
+#: app.py:972 app.py:977 app.py:982
 msgid "Error: Authorization link expired. Please request a new one."
 msgstr ""
 "Error: El enlace de autorización ha caducado. Por favor, solicite uno "
 "nuevo."
 
-#: app.py:880
+#: app.py:1016
 msgid "Device and all its data deleted."
 msgstr "Dispositivo y todos sus datos eliminados."
 
-#: app.py:885
+#: app.py:1021
 msgid "Error while deleting the device."
 msgstr "Error al eliminar el dispositivo."
 
-#: app.py:899
+#: app.py:1035
 msgid "Email address is required."
 msgstr "La dirección de correo electrónico es obligatoria."
 
-#: app.py:909
+#: app.py:1045
 msgid "Email address updated successfully."
 msgstr "Dirección de correo electrónico actualizada correctamente."
 
-#: app.py:912
+#: app.py:1048
 msgid "Error updating email address."
 msgstr "Error al actualizar la dirección de correo electrónico."
 
-#: app.py:944
+#: app.py:1080
 msgid "Care provider created."
 msgstr "Proveedor de atención creado."
 
-#: app.py:946
+#: app.py:1082
 msgid "Could not create care provider."
 msgstr "No se pudo crear el proveedor de atención."
 
-#: app.py:959
+#: app.py:1095
 msgid "Full name is required."
 msgstr "El nombre completo es obligatorio."
 
-#: app.py:967
+#: app.py:1103
 msgid "Care provider renamed."
 msgstr "Proveedor de atención renombrado."
 
-#: app.py:969
+#: app.py:1105
 msgid "A care provider with that name already exists."
 msgstr "Ya existe un proveedor de atención con ese nombre."
 
-#: app.py:971
+#: app.py:1107
 msgid "Could not rename care provider."
 msgstr "No se pudo renombrar el proveedor de atención."
 
-#: app.py:1001
+#: app.py:1140
 msgid "Username is required."
 msgstr "El nombre de usuario es obligatorio."
 
-#: app.py:1007 app.py:1036
+#: app.py:1146 app.py:1204
 msgid "The password must be at least 8 characters."
 msgstr "La contraseña debe tener al menos 8 caracteres."
 
-#: app.py:1015
+#: app.py:1154 app.py:1177
 msgid "Staff user created."
 msgstr "Usuario de personal creado."
 
-#: app.py:1017
+#: app.py:1156
 msgid "That username is already taken."
 msgstr "Ese nombre de usuario ya está en uso."
 
-#: app.py:1019
+#: app.py:1158 app.py:1183
 msgid "Could not create staff user."
 msgstr "No se pudo crear el usuario de personal."
 
-#: app.py:1045
+#: app.py:1179
+msgid "The fiscal code is not valid."
+msgstr "El código fiscal no es válido."
+
+#: app.py:1181
+msgid "A user with that fiscal code already exists."
+msgstr "Ya existe un usuario con ese código fiscal."
+
+#: app.py:1213
 msgid "Password updated."
 msgstr "Contraseña actualizada."
 
-#: app.py:1047
+#: app.py:1215
 msgid "User not found."
 msgstr "Usuario no encontrado."
 
-#: app.py:1049
+#: app.py:1217
 msgid "You cannot change that password."
 msgstr "No puedes cambiar esa contraseña."
 
-#: app.py:1051
+#: app.py:1219
 msgid "Password update failed."
 msgstr "Error al actualizar la contraseña."
 
-#: app.py:1067
+#: app.py:1235
 msgid "Staff user deactivated."
 msgstr "Usuario de personal desactivado."
 
-#: app.py:1069
+#: app.py:1237
 msgid "Staff user not found."
 msgstr "Usuario de personal no encontrado."
 
-#: app.py:1071
+#: app.py:1239
 msgid "You cannot deactivate this staff user."
 msgstr "No puedes desactivar este usuario de personal."
 
-#: app.py:1073
+#: app.py:1241
 msgid "Deactivation failed."
 msgstr "Error al desactivar."
 
 #: templates/admin_care_providers.html:3 templates/admin_care_providers.html:9
-#: templates/admin_staff_users.html:82 templates/base.html:87
+#: templates/admin_staff_users.html:90 templates/base.html:87
 msgid "Care providers"
 msgstr "Proveedores de atención"
 
@@ -220,7 +235,7 @@ msgstr "Añadir proveedor de atención"
 #: templates/admin_care_providers.html:22
 #: templates/admin_care_providers.html:78
 #: templates/admin_care_providers.html:109 templates/admin_staff_users.html:26
-#: templates/admin_staff_users.html:111
+#: templates/admin_staff_users.html:122 templates/admin_staff_users.html:134
 msgid "Full name"
 msgstr "Nombre completo"
 
@@ -256,14 +271,14 @@ msgid "No care providers yet."
 msgstr "Aún no hay proveedores de atención."
 
 #: templates/admin_care_providers.html:74
-#: templates/admin_care_providers.html:105 templates/admin_staff_users.html:102
-#: templates/admin_staff_users.html:154 templates/base.html:163
+#: templates/admin_care_providers.html:105 templates/admin_staff_users.html:110
+#: templates/admin_staff_users.html:178 templates/base.html:163
 msgid "Close"
 msgstr "Cerrar"
 
 #: templates/admin_care_providers.html:83
-#: templates/admin_care_providers.html:115 templates/admin_staff_users.html:128
-#: templates/admin_staff_users.html:171 templates/device_list.html:67
+#: templates/admin_care_providers.html:115 templates/admin_staff_users.html:152
+#: templates/admin_staff_users.html:195 templates/device_list.html:67
 #: templates/device_list.html:401 templates/device_list.html:447
 msgid "Cancel"
 msgstr "Cancelar"
@@ -280,12 +295,16 @@ msgstr "Renombrar proveedor de atención"
 msgid "Save"
 msgstr "Guardar"
 
-#: templates/admin_staff_users.html:14 templates/admin_staff_users.html:99
+#: templates/admin_staff_users.html:14 templates/admin_staff_users.html:107
 msgid "Add staff user"
 msgstr "Añadir usuario de personal"
 
-#: templates/admin_staff_users.html:25 templates/admin_staff_users.html:106
-#: templates/login.html:49
+#: templates/admin_staff_users.html:25 templates/admin_staff_users.html:115
+msgid "Fiscal code"
+msgstr "Código fiscal"
+
+#: templates/admin_staff_users.html:25 templates/admin_staff_users.html:129
+#: templates/login.html:59
 msgid "Username"
 msgstr "Nombre de usuario"
 
@@ -293,55 +312,65 @@ msgstr "Nombre de usuario"
 msgid "Status"
 msgstr "Estado"
 
-#: templates/admin_staff_users.html:38
+#: templates/admin_staff_users.html:44
 msgid "Active"
 msgstr "Activo"
 
-#: templates/admin_staff_users.html:40
+#: templates/admin_staff_users.html:46
 msgid "Inactive"
 msgstr "Inactivo"
 
-#: templates/admin_staff_users.html:53
+#: templates/admin_staff_users.html:60
 msgid "Change password"
 msgstr "Cambiar contraseña"
 
-#: templates/admin_staff_users.html:60
+#: templates/admin_staff_users.html:68
 msgid "Deactivate this user? They will no longer be able to sign in."
 msgstr "¿Desactivar este usuario? Ya no podrá iniciar sesión."
 
-#: templates/admin_staff_users.html:63
+#: templates/admin_staff_users.html:71
 msgid "Deactivate"
 msgstr "Desactivar"
 
-#: templates/admin_staff_users.html:70
+#: templates/admin_staff_users.html:78
 msgid "No staff users yet."
 msgstr "Aún no hay usuarios de personal."
 
-#: templates/admin_staff_users.html:116 templates/login.html:57
+#: templates/admin_staff_users.html:119
+msgid "The user will sign in with SPID or CIE."
+msgstr "El usuario iniciará sesión con SPID o CIE."
+
+#: templates/admin_staff_users.html:125
+msgid "Optional: replaced by the name from SPID/CIE at the first login."
+msgstr ""
+"Opcional: se sustituirá por el nombre de SPID/CIE en el primer inicio de "
+"sesión."
+
+#: templates/admin_staff_users.html:139 templates/login.html:67
 msgid "Password"
 msgstr "Contraseña"
 
-#: templates/admin_staff_users.html:121 templates/admin_staff_users.html:164
+#: templates/admin_staff_users.html:144 templates/admin_staff_users.html:188
 msgid "Confirm password"
 msgstr "Confirmar contraseña"
 
-#: templates/admin_staff_users.html:131
+#: templates/admin_staff_users.html:155
 msgid "Create user"
 msgstr "Crear usuario"
 
-#: templates/admin_staff_users.html:151
+#: templates/admin_staff_users.html:175
 msgid "Reset password"
 msgstr "Restablecer contraseña"
 
-#: templates/admin_staff_users.html:159
+#: templates/admin_staff_users.html:183
 msgid "New password"
 msgstr "Nueva contraseña"
 
-#: templates/admin_staff_users.html:174
+#: templates/admin_staff_users.html:198
 msgid "Save password"
 msgstr "Guardar contraseña"
 
-#: templates/admin_staff_users.html:199
+#: templates/admin_staff_users.html:223
 msgid "Reset password for"
 msgstr "Restablecer contraseña para"
 
@@ -354,7 +383,7 @@ msgid "Authorization Successful!"
 msgstr "¡Autorización exitosa!"
 
 #: templates/auth_confirmation.html:36
-#, fuzzy, python-format
+#, python-format
 msgid "Wearable data access has been successfully obtained for %(email_address)s"
 msgstr ""
 "El acceso a los datos del wearable se ha obtenido correctamente para "
@@ -397,7 +426,6 @@ msgid "Authorization Request Sent"
 msgstr "Solicitud de autorización enviada"
 
 #: templates/auth_email_sent_confirmation.html:23
-#, fuzzy
 msgid "We have sent the Google Health authorization link to:"
 msgstr "Hemos enviado el enlace de autorización de Google Health a:"
 
@@ -414,7 +442,6 @@ msgid "Click on the authorization link"
 msgstr "Haz clic en el enlace de autorización"
 
 #: templates/auth_email_sent_confirmation.html:38
-#, fuzzy
 msgid "Complete the Google Health authorization process"
 msgstr "Completa el proceso de autorización de Google Health"
 
@@ -440,7 +467,7 @@ msgstr "Gestión de dispositivos"
 
 #: templates/base.html:78
 msgid "Tutorials"
-msgstr ""
+msgstr "Tutoriales"
 
 #: templates/base.html:97
 msgid "Account"
@@ -479,18 +506,18 @@ msgid "All rights reserved"
 msgstr "Todos los derechos reservados"
 
 #: templates/base.html:179 templates/base_public.html:85
-#: templates/login.html:96 templates/privacy_policy.html:3
+#: templates/login.html:107 templates/privacy_policy.html:3
 #: templates/privacy_policy.html:53
 msgid "Privacy Policy"
 msgstr "Política de Privacidad"
 
 #: templates/base.html:182 templates/base_public.html:88
-#: templates/login.html:99 templates/terms_of_service.html:3
+#: templates/login.html:110 templates/terms_of_service.html:3
 #: templates/terms_of_service.html:32
 msgid "Terms of Service"
 msgstr "Términos del Servicio"
 
-#: templates/base_public.html:67 templates/login.html:70
+#: templates/base_public.html:67 templates/login.html:80
 msgid "Sign In"
 msgstr "Iniciar sesión"
 
@@ -576,6 +603,8 @@ msgid ""
 "The authorization has expired or was revoked. Request a new authorization"
 " to resume data collection"
 msgstr ""
+"La autorización ha caducado o ha sido revocada. Solicita una nueva "
+"autorización para reanudar la recogida de datos"
 
 #: templates/device_list.html:144
 msgid "Authorization expired"
@@ -644,7 +673,7 @@ msgstr "Vuelve a sincronizar con la nube para evitar pérdida de datos"
 
 #: templates/device_list.html:215
 msgid "Sync warning"
-msgstr ""
+msgstr "Aviso de sincronización"
 
 #: templates/device_list.html:222
 msgid "Updating data to the last synchronization"
@@ -805,7 +834,7 @@ msgstr "Ir a la gestión de dispositivos"
 
 #: templates/landing.html:57
 msgid "UNIMORE Research Project"
-msgstr ""
+msgstr "Proyecto de investigación de UNIMORE"
 
 #: templates/landing.html:61
 msgid ""
@@ -814,6 +843,11 @@ msgid ""
 " metrics collected from enrolled participants' wearable devices via "
 "Google Health."
 msgstr ""
+"La plataforma permite al personal asistencial y de investigación "
+"autorizado del proyecto Lively Ageing monitorizar la actividad física, "
+"los parámetros vitales y las métricas de sueño recogidos de los "
+"dispositivos wearables de los participantes inscritos a través de Google "
+"Health."
 
 #: templates/landing.html:66
 msgid "Staff Login"
@@ -821,21 +855,24 @@ msgstr "Acceso del personal"
 
 #: templates/landing.html:71
 msgid "Discover Lively Ageing"
-msgstr ""
+msgstr "Descubre Lively Ageing"
 
 #: templates/landing.html:92
 msgid "The Lively Ageing Study"
-msgstr ""
+msgstr "El estudio Lively Ageing"
 
 #: templates/landing.html:95
 msgid ""
 "A multidisciplinary research initiative promoted by the University of "
 "Modena and Reggio Emilia to support active ageing and well-being."
 msgstr ""
+"Una iniciativa de investigación multidisciplinar promovida por la "
+"Universidad de Módena y Reggio Emilia para favorecer el envejecimiento "
+"activo y el bienestar."
 
 #: templates/landing.html:106
 msgid "Reserved for Project Staff"
-msgstr ""
+msgstr "Reservado al personal del proyecto"
 
 #: templates/landing.html:109
 msgid ""
@@ -843,21 +880,35 @@ msgid ""
 "synchronization status and monitor collected metrics across partner "
 "facilities."
 msgstr ""
+"Los investigadores y operadores asistenciales autorizados pueden "
+"verificar el estado de sincronización de los dispositivos y monitorizar "
+"las métricas recogidas en los centros asociados."
 
 #: templates/login.html:6
-#, fuzzy
 msgid "Login"
-msgstr "Último acceso"
+msgstr "Iniciar sesión"
+
+#: templates/login.html:48
+msgid ""
+"Sign in with your SPID or CIE digital identity through the University of "
+"Modena and Reggio Emilia."
+msgstr ""
+"Inicia sesión con tu identidad digital SPID o CIE a través de la "
+"Universidad de Módena y Reggio Emilia."
 
 #: templates/login.html:52
+msgid "Sign in with SPID / CIE"
+msgstr "Iniciar sesión con SPID / CIE"
+
+#: templates/login.html:62
 msgid "Enter your username"
 msgstr "Introduce tu nombre de usuario"
 
-#: templates/login.html:61
+#: templates/login.html:71
 msgid "Enter your password"
 msgstr "Introduce tu contraseña"
 
-#: templates/login.html:93
+#: templates/login.html:104
 msgid "Overview"
 msgstr "Resumen"
 
@@ -866,10 +917,12 @@ msgid ""
 "Research Project: Lively Ageing - an integrated network of services and "
 "technologies for the well-being of the elderly"
 msgstr ""
+"Proyecto de investigación: Lively Ageing - una red integrada de servicios"
+" y tecnologías para el bienestar de las personas mayores"
 
 #: templates/privacy_policy.html:60 templates/terms_of_service.html:36
 msgid "Last updated: 05/11/2026"
-msgstr ""
+msgstr "Última actualización: 05/11/2026"
 
 #: templates/privacy_policy.html:66
 msgid ""
@@ -877,45 +930,49 @@ msgid ""
 "wellness data collected and processed through the Lively Ageing Wearable "
 "Platform application."
 msgstr ""
+"Esta Política de privacidad describe la gestión de los datos personales y"
+" de los datos de bienestar recogidos y tratados a través de la aplicación"
+" Lively Ageing Wearable Platform."
 
 #: templates/privacy_policy.html:72
 msgid "Contents"
-msgstr ""
+msgstr "Índice"
 
 #: templates/privacy_policy.html:75
 msgid "Ethics Committee Approval"
-msgstr ""
+msgstr "Aprobación del Comité Ético"
 
 #: templates/privacy_policy.html:76
 msgid "Data Controllers and Processors (GDPR)"
-msgstr ""
+msgstr "Responsables y encargados del tratamiento (RGPD)"
 
 #: templates/privacy_policy.html:77
 msgid "Data Security, Pseudonymization, and Encryption"
-msgstr ""
+msgstr "Seguridad de los datos, seudonimización y cifrado"
 
 #: templates/privacy_policy.html:78
 msgid "Data Collected and Processing Purposes"
-msgstr ""
+msgstr "Datos recogidos y finalidades del tratamiento"
 
 #: templates/privacy_policy.html:79
 msgid "Data Management and Retention"
-msgstr ""
+msgstr "Gestión y conservación de los datos"
 
 #: templates/privacy_policy.html:80
-#, fuzzy
 msgid "Compliance with Google Health Connect & API Policies"
-msgstr "Completa el proceso de autorización de Google Health"
+msgstr "Cumplimiento de las políticas de Google Health Connect y de las API"
 
 #: templates/privacy_policy.html:81
 msgid ""
 "Data Subject Rights, Revocation of Google Authorizations, and Data "
 "Deletion"
 msgstr ""
+"Derechos del interesado, revocación de las autorizaciones de Google y "
+"eliminación de los datos"
 
 #: templates/privacy_policy.html:86
 msgid "1. Ethics Committee Approval"
-msgstr ""
+msgstr "1. Aprobación del Comité Ético"
 
 #: templates/privacy_policy.html:88
 msgid ""
@@ -923,10 +980,13 @@ msgid ""
 "Committee with protocols no. 34990/24 and no. 34992/24 on 09/12/2024 and "
 "protocol no. 163205/24 on 10/12/2024."
 msgstr ""
+"El proyecto fue aprobado por el Comité Ético Area Vasta Emilia Nord "
+"(AVEN) con los protocolos n.º 34990/24 y n.º 34992/24 del 09/12/2024 y el"
+" protocolo n.º 163205/24 del 10/12/2024."
 
 #: templates/privacy_policy.html:92
 msgid "2. Data Controllers and Processors (GDPR)"
-msgstr ""
+msgstr "2. Responsables y encargados del tratamiento (RGPD)"
 
 #: templates/privacy_policy.html:94
 msgid ""
@@ -934,65 +994,74 @@ msgid ""
 "Understanding signed by the project partners, data processing takes place"
 " according to an expressly regulated multi-entity architecture:"
 msgstr ""
+"De conformidad con el Reglamento (UE) 2016/679 (RGPD) y con el Protocolo "
+"de entendimiento firmado por los socios del proyecto, el tratamiento de "
+"los datos se lleva a cabo según una arquitectura multientidad "
+"expresamente regulada:"
 
 #: templates/privacy_policy.html:100
 msgid "Autonomous Data Controllers"
-msgstr ""
+msgstr "Responsables autónomos del tratamiento"
 
 #: templates/privacy_policy.html:102
 msgid ""
 "University of Modena and Reggio Emilia (UNIMORE) - Lead Institution and "
 "Platform Developer"
 msgstr ""
+"Universidad de Módena y Reggio Emilia (UNIMORE) - Entidad coordinadora y "
+"desarrolladora de la Plataforma"
 
 #: templates/privacy_policy.html:103
 msgid "Municipality of Modena"
-msgstr ""
+msgstr "Ayuntamiento de Módena"
 
 #: templates/privacy_policy.html:104
 msgid "ASP Terre d'Argine"
-msgstr ""
+msgstr "ASP Terre d'Argine"
 
 #: templates/privacy_policy.html:105
 msgid "ASP Reggio Emilia - Città delle Persone"
-msgstr ""
+msgstr "ASP Reggio Emilia - Città delle Persone"
 
 #: templates/privacy_policy.html:106
 msgid "ASP of Parma"
-msgstr ""
+msgstr "ASP de Parma"
 
 #: templates/privacy_policy.html:112
-#, fuzzy
 msgid "Data Processors"
-msgstr "Actualizar contraseña"
+msgstr "Encargados del tratamiento"
 
 #: templates/privacy_policy.html:114
 msgid ""
 "University Hospital of Modena (Azienda Ospedaliero-Universitaria di "
 "Modena)"
 msgstr ""
+"Hospital Universitario de Módena (Azienda Ospedaliero-Universitaria di "
+"Modena)"
 
 #: templates/privacy_policy.html:115
 msgid "Local Health Authority of Modena (Azienda USL di Modena)"
-msgstr ""
+msgstr "Autoridad Sanitaria Local de Módena (Azienda USL di Modena)"
 
 #: templates/privacy_policy.html:116
 msgid ""
 "Local Health Authority IRCCS of Reggio Emilia (Azienda USL IRCCS di "
 "Reggio Emilia)"
 msgstr ""
+"Autoridad Sanitaria Local IRCCS de Reggio Emilia (Azienda USL IRCCS di "
+"Reggio Emilia)"
 
 #: templates/privacy_policy.html:123
 msgid "UNIMORE DPO Contacts:"
-msgstr ""
+msgstr "Contactos del DPD de UNIMORE:"
 
 #: templates/privacy_policy.html:125 templates/privacy_policy.html:273
 msgid "Principal Investigator:"
-msgstr ""
+msgstr "Investigador principal:"
 
 #: templates/privacy_policy.html:130
 msgid "3. Data Security, Pseudonymization, and Encryption"
-msgstr ""
+msgstr "3. Seguridad de los datos, seudonimización y cifrado"
 
 #: templates/privacy_policy.html:132
 msgid ""
@@ -1003,10 +1072,16 @@ msgid ""
 "Handling requirements of the Google Health API Developer and User Data "
 "Policy:"
 msgstr ""
+"La Plataforma aplica los principios de privacidad desde el diseño y "
+"privacidad por defecto (art. 25 RGPD) y, para proteger la "
+"confidencialidad de los participantes en el estudio, adopta estrictas "
+"medidas de seguridad técnicas y organizativas conforme al art. 32 RGPD y "
+"a los requisitos de tratamiento seguro de los datos (Secure Data "
+"Handling) de la Google Health API Developer and User Data Policy:"
 
 #: templates/privacy_policy.html:136
 msgid "Absence of Identifying Data:"
-msgstr ""
+msgstr "Ausencia de datos identificativos:"
 
 #: templates/privacy_policy.html:137
 msgid ""
@@ -1014,10 +1089,13 @@ msgid ""
 " codes, or any personal information that allows the direct or indirect "
 "identification of monitored participants."
 msgstr ""
+"La aplicación no recoge, transmite ni almacena nombres, apellidos, "
+"códigos fiscales ni ninguna información personal que permita la "
+"identificación directa o indirecta de los participantes monitorizados."
 
 #: templates/privacy_policy.html:140
 msgid "Impersonal Accounts and Data Linkage:"
-msgstr ""
+msgstr "Cuentas impersonales y vinculación de los datos:"
 
 #: templates/privacy_policy.html:141
 msgid ""
@@ -1031,10 +1109,21 @@ msgid ""
 "data pseudonymization and prevents anyone accessing the database from "
 "tracing the real identity of the participant."
 msgstr ""
+"La asociación y la sincronización de los dispositivos wearables se "
+"realizan exclusivamente mediante cuentas impersonales del proyecto, sin "
+"ninguna referencia personal al usuario (p. ej., wearable_10_ASP_carpi). "
+"La integración y la vinculación entre los distintos flujos de datos de la"
+" Plataforma (indicadores de los wearables, evaluaciones de salud, "
+"parámetros de dispositivos médicos) se realizan mediante un código único "
+"interno generado en la base de datos, sin ningún significado ni "
+"referencia identificativa fuera de la Plataforma. Este mecanismo "
+"garantiza la seudonimización transversal de los datos e impide que quien "
+"acceda a la base de datos pueda averiguar la identidad real del "
+"participante."
 
 #: templates/privacy_policy.html:144
 msgid "Exclusive Decoding:"
-msgstr ""
+msgstr "Descodificación exclusiva:"
 
 #: templates/privacy_policy.html:145
 msgid ""
@@ -1044,20 +1133,30 @@ msgid ""
 "Autonomous Data Controllers. Technical staff managing the Platform "
 "servers have no way of tracing the real identity of the participant."
 msgstr ""
+"La tabla de correspondencia que vincula la cuenta impersonal con la "
+"identidad real del participante no está disponible en la Plataforma; se "
+"encuentra exclusivamente en sistemas internos de acceso restringido "
+"custodiados por los respectivos responsables autónomos del tratamiento "
+"competentes. El personal técnico que gestiona los servidores de la "
+"Plataforma no tiene ningún modo de averiguar la identidad real del "
+"participante."
 
 #: templates/privacy_policy.html:148
 msgid "Encryption of Data in Transit:"
-msgstr ""
+msgstr "Cifrado de los datos en tránsito:"
 
 #: templates/privacy_policy.html:149
 msgid ""
 "All data flows between wearables, the Platform, and Google APIs occur "
 "exclusively over encrypted and secure protocols (TLS/HTTPS)."
 msgstr ""
+"Todos los flujos de datos entre los wearables, la Plataforma y las API de"
+" Google se realizan exclusivamente mediante protocolos cifrados y seguros"
+" (TLS/HTTPS)."
 
 #: templates/privacy_policy.html:152
 msgid "Encryption of Data at Rest:"
-msgstr ""
+msgstr "Cifrado de los datos en reposo:"
 
 #: templates/privacy_policy.html:153
 msgid ""
@@ -1065,10 +1164,13 @@ msgid ""
 "encrypted at rest in system databases using Fernet encryption "
 "(AES-128-CBC with HMAC-SHA256)."
 msgstr ""
+"Los datos y los tokens de acceso/actualización obtenidos de las API de "
+"Google Health se cifran en reposo en las bases de datos del sistema "
+"mediante cifrado Fernet (AES-128-CBC con HMAC-SHA256)."
 
 #: templates/privacy_policy.html:158
 msgid "4. Data Collected and Processing Purposes"
-msgstr ""
+msgstr "4. Datos recogidos y finalidades del tratamiento"
 
 #: templates/privacy_policy.html:160
 msgid ""
@@ -1077,14 +1179,19 @@ msgid ""
 "ageing within the \"LivelyAgeing\" research study, subject to prior "
 "acquisition of Informed Consent from the participant."
 msgstr ""
+"La Plataforma trata los datos de bienestar y vitales exclusivamente con "
+"fines científicos, de monitorización del estilo de vida, de prevención y "
+"de promoción del envejecimiento activo en el marco del estudio de "
+"investigación \"LivelyAgeing\", previa obtención del consentimiento "
+"informado del participante."
 
 #: templates/privacy_policy.html:162
 msgid "The processed data consists of two components:"
-msgstr ""
+msgstr "Los datos tratados se componen de dos partes:"
 
 #: templates/privacy_policy.html:165
 msgid "Data read via Google Health API:"
-msgstr ""
+msgstr "Datos leídos a través de la API de Google Health:"
 
 #: templates/privacy_policy.html:166
 msgid ""
@@ -1094,22 +1201,31 @@ msgid ""
 "burned, and oxygen saturation (SpO2). Geographic location data (GPS) is "
 "neither collected nor processed in any way."
 msgstr ""
+"Previa autorización explícita del usuario, la aplicación lee y trata "
+"exclusivamente los siguientes tipos de datos necesarios para el estudio: "
+"frecuencia cardíaca, monitorización del sueño, pasos y actividad física, "
+"calorías quemadas y saturación de oxígeno (SpO2). Los datos de ubicación "
+"geográfica (GPS) no se recogen ni se tratan en ningún caso."
 
 #: templates/privacy_policy.html:169
 msgid "Additional Project and Integrated Data:"
-msgstr ""
+msgstr "Datos adicionales del proyecto y datos integrados:"
 
 #: templates/privacy_policy.html:170
 msgid ""
 "For cross-sectional integration into the Digital Twin and clinical-"
 "functional evaluation, the Platform is designed to receive:"
 msgstr ""
+"Para la integración transversal en el Gemelo Digital (Digital Twin) y la "
+"evaluación clínico-funcional, la Plataforma está diseñada para recibir:"
 
 #: templates/privacy_policy.html:172
 msgid ""
 "Wellness and daily routine data: parameters detected by "
 "environmental/home automation sensors and lifestyle habits;"
 msgstr ""
+"Datos de bienestar y de rutina diaria: parámetros detectados por sensores"
+" ambientales/domóticos y hábitos de estilo de vida;"
 
 #: templates/privacy_policy.html:173
 msgid ""
@@ -1117,6 +1233,9 @@ msgid ""
 "physiological/electrocardiographic traces and analyses from authorized "
 "medical devices;"
 msgstr ""
+"Parámetros clínicos y de medición cardíaca: trazados y análisis "
+"fisiológicos/electrocardiográficos procedentes de dispositivos médicos "
+"autorizados;"
 
 #: templates/privacy_policy.html:174
 msgid ""
@@ -1124,24 +1243,30 @@ msgid ""
 "of tests and measurement scales on cognitive performance and general "
 "physiological status."
 msgstr ""
+"Índices de medición funcional y neuropsicológica: resultados resumidos de"
+" pruebas y escalas de medición sobre el rendimiento cognitivo y el estado"
+" fisiológico general."
 
 #: templates/privacy_policy.html:178
 msgid "Purpose:"
-msgstr ""
+msgstr "Finalidad:"
 
 #: templates/privacy_policy.html:179
 msgid ""
 "Lifestyle monitoring, prevention, and promotion of active ageing within "
 "the \"LivelyAgeing\" research study."
 msgstr ""
+"Monitorización del estilo de vida, prevención y promoción del "
+"envejecimiento activo en el marco del estudio de investigación "
+"\"LivelyAgeing\"."
 
 #: templates/privacy_policy.html:184
 msgid "5. Data Management and Retention"
-msgstr ""
+msgstr "5. Gestión y conservación de los datos"
 
 #: templates/privacy_policy.html:187
 msgid "Storage Environment and Location:"
-msgstr ""
+msgstr "Entorno y ubicación del almacenamiento:"
 
 #: templates/privacy_policy.html:188
 msgid ""
@@ -1152,10 +1277,17 @@ msgid ""
 "uninterruptible power supply systems, climate control, and fire "
 "protection to ensure continuous integrity and confidentiality."
 msgstr ""
+"Todos los datos recogidos y tratados se alojan en el Centro de Datos de "
+"los Sistemas Informáticos de la Universidad (UNIMORE), protegido por "
+"elevados estándares de seguridad física y organizativa. Estas "
+"infraestructuras incluyen control de acceso físico mediante tarjetas "
+"restringidas, videovigilancia 24/7, sistemas de alimentación "
+"ininterrumpida, climatización y protección contra incendios, para "
+"garantizar de forma continua la integridad y la confidencialidad."
 
 #: templates/privacy_policy.html:191
 msgid "Network Security and Access Segregation:"
-msgstr ""
+msgstr "Seguridad de la red y segregación de accesos:"
 
 #: templates/privacy_policy.html:192
 msgid ""
@@ -1165,10 +1297,16 @@ msgid ""
 "platform administrators and occurs exclusively via encrypted and "
 "protected communication channels such as SSH and VPN."
 msgstr ""
+"La arquitectura de la aplicación y la base de datos se alojan en máquinas"
+" virtuales segregadas y protegidas por cortafuegos. El acceso "
+"administrativo a los servidores y a las bases de datos está estrictamente"
+" limitado a los administradores técnicos de la plataforma de UNIMORE "
+"expresamente autorizados y se realiza exclusivamente a través de canales "
+"de comunicación cifrados y protegidos, como SSH y VPN."
 
 #: templates/privacy_policy.html:195
 msgid "Data Retention Period:"
-msgstr ""
+msgstr "Período de conservación de los datos:"
 
 #: templates/privacy_policy.html:196
 msgid ""
@@ -1181,15 +1319,24 @@ msgid ""
 "identifier (including impersonal project accounts), making it impossible "
 "to reconnect the dataset to the real identity of the participants."
 msgstr ""
+"Los datos seudonimizados recogidos de los wearables se conservarán "
+"durante toda la duración del proyecto de investigación \"LivelyAgeing\" y"
+" durante los 2 años siguientes, únicamente para permitir la validación "
+"científica de los resultados del estudio. Al finalizar el período de "
+"conservación, se procederá a la anonimización permanente e irreversible "
+"del conjunto de datos almacenado en los servidores de UNIMORE, eliminando"
+" de forma irreversible de la base de datos cualquier identificador de "
+"vinculación externo (incluidas las cuentas impersonales del proyecto), de"
+" modo que sea imposible volver a vincular el conjunto de datos con la "
+"identidad real de los participantes."
 
 #: templates/privacy_policy.html:201
-#, fuzzy
 msgid "6. Compliance with Google Health Connect & API Policies"
-msgstr "Completa el proceso de autorización de Google Health"
+msgstr "6. Cumplimiento de las políticas de Google Health Connect y de las API"
 
 #: templates/privacy_policy.html:204
 msgid "Formal Limited Use Statement:"
-msgstr ""
+msgstr "Declaración formal de uso limitado:"
 
 #: templates/privacy_policy.html:205
 msgid ""
@@ -1199,10 +1346,15 @@ msgid ""
 "API User Data and Health Research Policy, including the Limited Use "
 "requirements."
 msgstr ""
+"El uso y la transferencia a cualquier otra aplicación de la información "
+"recibida de las API de Google Health por parte de Lively Ageing Wearable "
+"Platform se ajustarán a la Google Health API Developer and User Data "
+"Policy y a la Google Health API User Data and Health Research Policy, "
+"incluidos los requisitos de uso limitado (Limited Use)."
 
 #: templates/privacy_policy.html:209
 msgid "Research Requirements:"
-msgstr ""
+msgstr "Requisitos de investigación:"
 
 #: templates/privacy_policy.html:210
 msgid ""
@@ -1210,10 +1362,13 @@ msgid ""
 "Health API User Data and Health Research Policy for studies approved by "
 "an Ethics Committee."
 msgstr ""
+"El tratamiento de los datos de bienestar se realiza en pleno cumplimiento"
+" de la Google Health API User Data and Health Research Policy para "
+"estudios aprobados por un Comité Ético."
 
 #: templates/privacy_policy.html:213
 msgid "Limitation of Use:"
-msgstr ""
+msgstr "Limitación del uso:"
 
 #: templates/privacy_policy.html:214
 msgid ""
@@ -1221,20 +1376,27 @@ msgid ""
 "the operational functionalities of the wellness monitoring Platform and "
 "for the scientific purposes of the study."
 msgstr ""
+"Los datos de bienestar leídos a través de las API se utilizan "
+"exclusivamente para proporcionar y mejorar las funcionalidades operativas"
+" de la Plataforma de monitorización del bienestar y para los fines "
+"científicos del estudio."
 
 #: templates/privacy_policy.html:217
 msgid "Prohibition of Sale:"
-msgstr ""
+msgstr "Prohibición de venta:"
 
 #: templates/privacy_policy.html:218
 msgid ""
 "Collected data will never be sold, transferred to data brokers, or used "
 "for advertising, marketing, or commercial profiling purposes."
 msgstr ""
+"Los datos recogidos nunca se venderán, ni se transferirán a "
+"intermediarios de datos (data brokers), ni se utilizarán con fines "
+"publicitarios, de marketing o de elaboración de perfiles comerciales."
 
 #: templates/privacy_policy.html:221
 msgid "Third-Party Platforms:"
-msgstr ""
+msgstr "Plataformas de terceros:"
 
 #: templates/privacy_policy.html:222
 msgid ""
@@ -1242,22 +1404,30 @@ msgid ""
 " aggregated and anonymized datasets (Open Data) from which it is "
 "technically impossible to re-identify the data subject."
 msgstr ""
+"Los datos no se comparten con terceros, salvo la posible publicación de "
+"conjuntos de datos agregados y anonimizados (Open Data) a partir de los "
+"cuales es técnicamente imposible volver a identificar al interesado."
 
 #: templates/privacy_policy.html:225
 msgid "Data Transfer:"
-msgstr ""
+msgstr "Transferencia de datos:"
 
 #: templates/privacy_policy.html:226
 msgid ""
 "No transfer of personal data to non-EU countries is foreseen. All storage"
 " and processing servers reside within the European Union."
 msgstr ""
+"No está prevista ninguna transferencia de datos personales a países no "
+"pertenecientes a la UE. Todos los servidores de almacenamiento y "
+"tratamiento se encuentran en la Unión Europea."
 
 #: templates/privacy_policy.html:232
 msgid ""
 "7. Data Subject Rights, Revocation of Google Authorizations, and Data "
 "Deletion"
 msgstr ""
+"7. Derechos del interesado, revocación de las autorizaciones de Google y "
+"eliminación de los datos"
 
 #: templates/privacy_policy.html:234
 msgid ""
@@ -1268,21 +1438,28 @@ msgid ""
 "providing any justification and without any consequence on the care "
 "services received."
 msgstr ""
+"De conformidad con los artículos 15-22 del RGPD y con la Google Health "
+"API User Data and Health Research Policy, el participante puede ejercer "
+"sus derechos en cualquier momento (acceso, rectificación, integración, "
+"supresión, limitación del tratamiento y retirada del consentimiento) sin "
+"necesidad de justificación y sin ninguna consecuencia para los servicios "
+"asistenciales que recibe."
 
 #: templates/privacy_policy.html:237
-#, fuzzy
 msgid "Revocation of Google Health API Authorization"
-msgstr "Completa el proceso de autorización de Google Health"
+msgstr "Revocación de la autorización de la API de Google Health"
 
 #: templates/privacy_policy.html:238
 msgid ""
 "The participant (or authorized personnel assisting them) may disable data"
 " synchronization with the Platform at any time:"
 msgstr ""
+"El participante (o el personal autorizado que le asiste) puede desactivar"
+" en cualquier momento la sincronización de los datos con la Plataforma:"
 
 #: templates/privacy_policy.html:241
 msgid "Via Google Account Management:"
-msgstr ""
+msgstr "A través de la gestión de la cuenta de Google:"
 
 #: templates/privacy_policy.html:242
 msgid ""
@@ -1291,10 +1468,14 @@ msgid ""
 "access\" and removing authorization for the Lively Ageing Wearable "
 "Platform;"
 msgstr ""
+"Accediendo a la sección de seguridad de su cuenta de Google (o de la "
+"cuenta del proyecto asociada), en \"Aplicaciones de terceros con acceso a"
+" la cuenta\", y eliminando la autorización de Lively Ageing Wearable "
+"Platform;"
 
 #: templates/privacy_policy.html:245
 msgid "Via Platform / Investigator:"
-msgstr ""
+msgstr "A través de la Plataforma / del investigador:"
 
 #: templates/privacy_policy.html:246
 msgid ""
@@ -1303,20 +1484,27 @@ msgid ""
 "immediate invalidation and deletion of stored OAuth access and refresh "
 "tokens."
 msgstr ""
+"Solicitando a la persona de contacto de la ASP/del Ayuntamiento o al "
+"investigador local la desconexión de la cuenta impersonal del proyecto, "
+"lo que conlleva la invalidación y eliminación inmediatas de los tokens "
+"OAuth de acceso y actualización almacenados."
 
 #: templates/privacy_policy.html:250
 msgid "Withdrawal from the Study and Data Deletion"
-msgstr ""
+msgstr "Retirada del estudio y eliminación de los datos"
 
 #: templates/privacy_policy.html:251
 msgid "In the event of withdrawal from the study:"
-msgstr ""
+msgstr "En caso de retirada del estudio:"
 
 #: templates/privacy_policy.html:254
 msgid ""
 "Collection and import of new data via Google Health APIs and wearable "
 "devices will be immediately and automatically stopped;"
 msgstr ""
+"La recogida y la importación de nuevos datos a través de las API de "
+"Google Health y de los dispositivos wearables se interrumpirán de forma "
+"inmediata y automática;"
 
 #: templates/privacy_policy.html:257
 msgid ""
@@ -1324,6 +1512,10 @@ msgid ""
 "request of the data subject, be securely deleted from the Platform "
 "servers or irreversibly anonymized by destroying the association keys;"
 msgstr ""
+"Los datos ya recogidos asociados al ID impersonal, a petición del "
+"interesado, se eliminarán de forma segura de los servidores de la "
+"Plataforma o se anonimizarán de forma irreversible mediante la "
+"destrucción de las claves de asociación;"
 
 #: templates/privacy_policy.html:260
 msgid ""
@@ -1331,10 +1523,14 @@ msgid ""
 "will remain stored in purely aggregated and anonymous form, from which it"
 " is technically impossible to trace the identity of the participant."
 msgstr ""
+"Los datos ya incluidos en publicaciones científicas o en conjuntos de "
+"datos de investigación se conservarán únicamente en forma agregada y "
+"anónima, a partir de la cual es técnicamente imposible averiguar la "
+"identidad del participante."
 
 #: templates/privacy_policy.html:264
 msgid "Contacts for Exercising Rights"
-msgstr ""
+msgstr "Contactos para el ejercicio de los derechos"
 
 #: templates/privacy_policy.html:266
 msgid ""
@@ -1342,43 +1538,47 @@ msgid ""
 "their GDPR rights or request withdrawal of consent and data "
 "deletion/anonymization by contacting the following references:"
 msgstr ""
+"El interesado (o el personal autorizado que le asiste) puede ejercer sus "
+"derechos conforme al RGPD o solicitar la retirada del consentimiento y la"
+" eliminación/anonimización de los datos dirigiéndose a los siguientes "
+"contactos:"
 
 #: templates/privacy_policy.html:271
 msgid "A) Central Project and Platform Coordination (UNIMORE)"
-msgstr ""
+msgstr "A) Coordinación central del proyecto y de la Plataforma (UNIMORE)"
 
 #: templates/privacy_policy.html:275
 msgid "UNIMORE DPO:"
-msgstr ""
+msgstr "DPD de UNIMORE:"
 
 #: templates/privacy_policy.html:281
 msgid "B) Local Contacts and DPOs for Each Experimental Site"
-msgstr ""
+msgstr "B) Contactos locales y DPD de cada centro experimental"
 
 #: templates/privacy_policy.html:285
 msgid "MODENA Site (Municipality of Modena)"
-msgstr ""
+msgstr "Centro de MÓDENA (Ayuntamiento de Módena)"
 
 #: templates/privacy_policy.html:286 templates/privacy_policy.html:294
 #: templates/privacy_policy.html:302 templates/privacy_policy.html:310
 msgid "Local Investigator:"
-msgstr ""
+msgstr "Investigador local:"
 
 #: templates/privacy_policy.html:293
 msgid "CARPI Site (ASP Terre d'Argine)"
-msgstr ""
+msgstr "Centro de CARPI (ASP Terre d'Argine)"
 
 #: templates/privacy_policy.html:301
 msgid "PARMA Site (ASP Parma)"
-msgstr ""
+msgstr "Centro de PARMA (ASP Parma)"
 
 #: templates/privacy_policy.html:309
 msgid "REGGIO EMILIA Site (ASP Reggio Emilia Città delle Persone)"
-msgstr ""
+msgstr "Centro de REGGIO EMILIA (ASP Reggio Emilia Città delle Persone)"
 
 #: templates/privacy_policy.html:319
 msgid "C) Supervisory Authority"
-msgstr ""
+msgstr "C) Autoridad de control"
 
 #: templates/privacy_policy.html:321
 msgid ""
@@ -1386,10 +1586,13 @@ msgid ""
 "with the Italian Data Protection Authority (Garante per la Protezione dei"
 " Dati Personali, Piazza Venezia n. 11, 00187 Roma -"
 msgstr ""
+"Sin perjuicio del derecho del interesado a presentar una reclamación ante"
+" la Autoridad italiana de protección de datos (Garante per la Protezione "
+"dei Dati Personali, Piazza Venezia n. 11, 00187 Roma -"
 
 #: templates/terms_of_service.html:42
 msgid "1. Subject and Scope of the Service"
-msgstr ""
+msgstr "1. Objeto y ámbito del servicio"
 
 #: templates/terms_of_service.html:44
 msgid ""
@@ -1400,10 +1603,16 @@ msgid ""
 "the scientific project \"LivelyAgeing: an integrated network of services "
 "and technologies for the well-being of the elderly\""
 msgstr ""
+"Lively Ageing Wearable Platform es una herramienta de software, con fines"
+" exclusivos de investigación científica, desarrollada y gestionada por la"
+" Universidad de Módena y Reggio Emilia (UNIMORE), destinada a la gestión "
+"técnica, la sincronización y la monitorización de dispositivos wearables "
+"en el marco del proyecto científico \"LivelyAgeing: una red integrada de "
+"servicios y tecnologías para el bienestar de las personas mayores\""
 
 #: templates/terms_of_service.html:49
 msgid "2. Restricted Access and Use"
-msgstr ""
+msgstr "2. Acceso y uso restringidos"
 
 #: templates/terms_of_service.html:51
 msgid ""
@@ -1412,14 +1621,18 @@ msgid ""
 "intended for direct use by the general public or for individual self-"
 "monitoring."
 msgstr ""
+"El uso de la aplicación y de la Plataforma está reservado exclusivamente "
+"al personal autorizado de los socios del proyecto. La aplicación no está "
+"destinada al uso directo por parte del público general ni a la "
+"automonitorización individual."
 
 #: templates/terms_of_service.html:55
 msgid "3. Exclusion of Medical Purposes (Medical Disclaimer)"
-msgstr ""
+msgstr "3. Exclusión de finalidades médicas (aviso médico)"
 
 #: templates/terms_of_service.html:59
 msgid "No Diagnosis or Therapy:"
-msgstr ""
+msgstr "Sin diagnóstico ni terapia:"
 
 #: templates/terms_of_service.html:60
 msgid ""
@@ -1427,20 +1640,26 @@ msgid ""
 "vital parameters (e.g., heart rate, steps, sleep, oxygen saturation) for "
 "scientific, lifestyle monitoring, and active ageing purposes."
 msgstr ""
+"La Plataforma y sus integraciones con API recogen y muestran parámetros "
+"de bienestar y vitales (p. ej., frecuencia cardíaca, pasos, sueño, "
+"saturación de oxígeno) con fines científicos, de monitorización del "
+"estilo de vida y de envejecimiento activo."
 
 #: templates/terms_of_service.html:63
 msgid "Not a Medical Device:"
-msgstr ""
+msgstr "No es un dispositivo médico:"
 
 #: templates/terms_of_service.html:64
 msgid ""
 "The application does not provide medical diagnoses, clinical advice, "
 "therapies, or real-time emergency alerts."
 msgstr ""
+"La aplicación no proporciona diagnósticos médicos, consejos clínicos, "
+"terapias ni alertas de emergencia en tiempo real."
 
 #: templates/terms_of_service.html:67
 msgid "Medical Consultation:"
-msgstr ""
+msgstr "Consulta médica:"
 
 #: templates/terms_of_service.html:68
 msgid ""
@@ -1448,10 +1667,13 @@ msgid ""
 "diagnosis, or treatment of a physician or other qualified healthcare "
 "professional."
 msgstr ""
+"Ningún contenido o alerta generado por la Plataforma sustituye el "
+"consejo, el diagnóstico o el tratamiento de un médico u otro profesional "
+"sanitario cualificado."
 
 #: templates/terms_of_service.html:74
 msgid "4. Free Provision of the Service"
-msgstr ""
+msgstr "4. Gratuidad del servicio"
 
 #: templates/terms_of_service.html:76
 msgid ""
@@ -1459,10 +1681,14 @@ msgid ""
 "entire duration of the \"LivelyAgeing\" research project. There are no "
 "in-app purchases, subscriptions, or paid features."
 msgstr ""
+"La Plataforma se ofrece de forma gratuita a los socios del proyecto "
+"durante toda la duración del proyecto de investigación \"LivelyAgeing\". "
+"No hay compras dentro de la aplicación, suscripciones ni funciones de "
+"pago."
 
 #: templates/terms_of_service.html:80
 msgid "5. Intellectual Property"
-msgstr ""
+msgstr "5. Propiedad intelectual"
 
 #: templates/terms_of_service.html:82
 msgid ""
@@ -1470,10 +1696,13 @@ msgid ""
 "\"Lively Ageing Wearable Platform\" are the exclusive property of the "
 "University of Modena and Reggio Emilia."
 msgstr ""
+"La aplicación, el código fuente, la arquitectura del software y el nombre"
+" \"Lively Ageing Wearable Platform\" son propiedad exclusiva de la "
+"Universidad de Módena y Reggio Emilia."
 
 #: templates/terms_of_service.html:86
 msgid "6. Limitation of Liability"
-msgstr ""
+msgstr "6. Limitación de responsabilidad"
 
 #: templates/terms_of_service.html:88
 msgid ""
@@ -1486,6 +1715,16 @@ msgid ""
 "manufacturer cloud services), fall within the normal dynamics of "
 "experimentation and do not constitute a service disruption."
 msgstr ""
+"La Plataforma es desarrollada y gestionada por UNIMORE en el marco del "
+"proyecto de investigación. Aunque se adoptan todas las medidas técnicas "
+"adecuadas para garantizar su correcto funcionamiento, la disponibilidad "
+"de la plataforma puede verse afectada por interrupciones temporales o "
+"retrasos en la sincronización. Estas circunstancias, vinculadas al "
+"carácter experimental del proyecto o a factores técnicos de terceros "
+"(como la conectividad Bluetooth local, la red de internet o los servicios"
+" en la nube del fabricante del dispositivo), forman parte de la dinámica "
+"normal de la experimentación y no constituyen una interrupción del "
+"servicio."
 
 #: templates/user_profile_info.html:18
 msgid "Change Avatar"
@@ -1503,27 +1742,27 @@ msgstr "Miembro desde"
 msgid "Last Login"
 msgstr "Último acceso"
 
-#: templates/user_profile_info.html:54
+#: templates/user_profile_info.html:55
 msgid "Change Password"
 msgstr "Cambiar contraseña"
 
-#: templates/user_profile_info.html:62
+#: templates/user_profile_info.html:63
 msgid "Current Password"
 msgstr "Contraseña actual"
 
-#: templates/user_profile_info.html:74
+#: templates/user_profile_info.html:75
 msgid "New Password"
 msgstr "Nueva contraseña"
 
-#: templates/user_profile_info.html:83
+#: templates/user_profile_info.html:84
 msgid "Minimum 8 characters"
 msgstr "Mínimo 8 caracteres"
 
-#: templates/user_profile_info.html:87
+#: templates/user_profile_info.html:88
 msgid "Confirm New Password"
 msgstr "Confirmar nueva contraseña"
 
-#: templates/user_profile_info.html:100
+#: templates/user_profile_info.html:101
 msgid ""
 "Password must contain at least 8 characters, including uppercase, "
 "lowercase, and numbers"
@@ -1531,454 +1770,443 @@ msgstr ""
 "La contraseña debe contener al menos 8 caracteres, incluyendo mayúsculas,"
 " minúsculas y números"
 
-#: templates/user_profile_info.html:106
+#: templates/user_profile_info.html:107
 msgid "Update Password"
 msgstr "Actualizar contraseña"
 
 #: templates/video_tutorial_detail.html:11
 msgid "All tutorials"
-msgstr ""
+msgstr "Todos los tutoriales"
 
 #: templates/video_tutorials.html:3 templates/video_tutorials.html:11
 msgid "Video tutorials"
-msgstr ""
+msgstr "Videotutoriales"
 
 #: templates/video_tutorials.html:32
 msgid "Click to play"
-msgstr ""
+msgstr "Haz clic para reproducir"
 
 #: templates/video_tutorials.html:43
 msgid "No video tutorials available yet."
-msgstr ""
+msgstr "Todavía no hay videotutoriales disponibles."
 
 #: templates/video_tutorials.html:52
-#, fuzzy
 msgid "Back to home"
 msgstr "Volver al inicio"
 
 #: templates/device_detail/_layout.html:12
-#, fuzzy
 msgid "Back to devices"
-msgstr "Actualizar dispositivos"
+msgstr "Volver a los dispositivos"
 
 #: templates/device_detail/_layout.html:21
 msgid "Data collection"
-msgstr ""
+msgstr "Recogida de datos"
 
 #: templates/device_detail/_layout.html:22
-#, fuzzy
 msgid "Vital signs"
-msgstr "Italiano"
+msgstr "Constantes vitales"
 
 #: templates/device_detail/_layout.html:23
 msgid "Sleep"
-msgstr ""
+msgstr "Sueño"
 
 #: templates/device_detail/_layout.html:40
 msgid ""
 "This device is not currently authorized: data may be missing or out of "
 "date."
 msgstr ""
+"Este dispositivo no está autorizado actualmente: los datos pueden faltar "
+"o estar desactualizados."
 
 #: templates/device_detail/data_collection.html:13
 msgid "Unknown device"
-msgstr ""
+msgstr "Dispositivo desconocido"
 
 #: templates/device_detail/data_collection.html:24
-#, fuzzy
 msgid "Last sync"
 msgstr "Última sincronización"
 
 #: templates/device_detail/data_collection.html:27
 msgid "Daily summaries updated to"
-msgstr ""
+msgstr "Resúmenes diarios actualizados hasta"
 
 #: templates/device_detail/data_collection.html:30
 msgid "Intraday data updated to"
-msgstr ""
+msgstr "Datos intradía actualizados hasta"
 
 #: templates/device_detail/data_collection.html:33
 msgid "Sleep data updated to"
-msgstr ""
+msgstr "Datos de sueño actualizados hasta"
 
 #: templates/device_detail/data_collection.html:44
 #: templates/device_detail/sleep.html:256
 #: templates/device_detail/vitals.html:178
 msgid "Alerts"
-msgstr ""
+msgstr "Alertas"
 
 #: templates/device_detail/data_collection.html:49
 msgid "Alerts are available once the device is authorized."
-msgstr ""
+msgstr "Las alertas están disponibles cuando el dispositivo está autorizado."
 
 #: templates/device_detail/data_collection.html:55
-#, fuzzy
 msgid "No alerts"
-msgstr "Sin datos todavía"
+msgstr "Sin alertas"
 
 #: templates/device_detail/data_collection.html:56
 msgid "The device syncs regularly and is worn more than 8 hours a day."
 msgstr ""
+"El dispositivo se sincroniza con regularidad y se lleva puesto más de 8 "
+"horas al día."
 
 #: templates/device_detail/data_collection.html:67
-#, fuzzy, python-format
+#, python-format
 msgid "No synchronization for %(n)s days"
-msgstr "Sincronización en la nube"
+msgstr "Sin sincronización desde hace %(n)s días"
 
 #: templates/device_detail/data_collection.html:70
-#, fuzzy, python-format
+#, python-format
 msgid "Last synchronization %(n)s days ago"
-msgstr "Sincronización en la nube"
+msgstr "Última sincronización hace %(n)s días"
 
 #: templates/device_detail/data_collection.html:71
 msgid "Remember to open the app and sync the device."
-msgstr ""
+msgstr "Recuerda abrir la aplicación y sincronizar el dispositivo."
 
 #: templates/device_detail/data_collection.html:73
-#, fuzzy
 msgid "Worn less than 8 hours a day"
-msgstr "8 horas al día"
+msgstr "Se lleva puesto menos de 8 horas al día"
 
 #: templates/device_detail/data_collection.html:74
 #, python-format
 msgid "Average over the last 7 days: %(h)s h a day"
-msgstr ""
+msgstr "Media de los últimos 7 días: %(h)s h al día"
 
 #: templates/device_detail/data_collection.html:89
 msgid "Data collection heatmap"
-msgstr ""
+msgstr "Mapa de calor de la recogida de datos"
 
 #: templates/device_detail/data_collection.html:90
 msgid "Time range"
-msgstr ""
+msgstr "Intervalo de tiempo"
 
 #: templates/device_detail/data_collection.html:95
 #, python-format
 msgid "%(n)s days"
-msgstr ""
+msgstr "%(n)s días"
 
 #: templates/device_detail/data_collection.html:109
 msgid "Minutes of data received in each hour (out of 60)."
-msgstr ""
+msgstr "Minutos de datos recibidos en cada hora (de 60)."
 
 #: templates/device_detail/data_collection.html:117
 #: templates/device_detail/sleep.html:228
-#, fuzzy
 msgid "Day"
-msgstr "días"
+msgstr "Día"
 
 #: templates/device_detail/data_collection.html:123
 #: templates/device_detail/vitals.html:75
 msgid "Total"
-msgstr ""
+msgstr "Total"
 
 #: templates/device_detail/data_collection.html:135
 #: templates/device_detail/data_collection.html:136
-#, fuzzy
 msgid "Not yet"
-msgstr "Sin datos todavía"
+msgstr "Todavía no"
 
 #: templates/device_detail/data_collection.html:141
 #: templates/device_detail/data_collection.html:157
 #: templates/device_detail/sleep.html:187
 #: templates/device_detail/sleep.html:233
 #: templates/device_detail/vitals.html:158
-#, fuzzy
 msgid "No data"
-msgstr "Sin datos todavía"
+msgstr "Sin datos"
 
 #: templates/device_detail/sleep.html:16
 msgid "Selected sleep session"
-msgstr ""
+msgstr "Sesión de sueño seleccionada"
 
 #: templates/device_detail/sleep.html:16
 msgid "Last sleep session"
-msgstr ""
+msgstr "Última sesión de sueño"
 
 #: templates/device_detail/sleep.html:22
 msgid "Back to last session"
-msgstr ""
+msgstr "Volver a la última sesión"
 
 #: templates/device_detail/sleep.html:28
 msgid "Awake"
-msgstr ""
+msgstr "Despierto"
 
 #: templates/device_detail/sleep.html:28
-#, fuzzy
 msgid "REM"
-msgstr "Renombrar"
+msgstr "REM"
 
 #: templates/device_detail/sleep.html:28
 msgid "Light"
-msgstr ""
+msgstr "Ligero"
 
 #: templates/device_detail/sleep.html:28
 msgid "Deep"
-msgstr ""
+msgstr "Profundo"
 
 #: templates/device_detail/sleep.html:29
 msgid "Restless"
-msgstr ""
+msgstr "Inquieto"
 
 #: templates/device_detail/sleep.html:29
 msgid "Asleep"
-msgstr ""
+msgstr "Dormido"
 
 #: templates/device_detail/sleep.html:43
 msgid "Nap"
-msgstr ""
+msgstr "Siesta"
 
 #: templates/device_detail/sleep.html:49 templates/device_detail/sleep.html:228
 msgid "Time asleep"
-msgstr ""
+msgstr "Tiempo dormido"
 
 #: templates/device_detail/sleep.html:53
 msgid "Time in bed"
-msgstr ""
+msgstr "Tiempo en la cama"
 
 #: templates/device_detail/sleep.html:57
 msgid "Time awake"
-msgstr ""
+msgstr "Tiempo despierto"
 
 #: templates/device_detail/sleep.html:93
 msgid "Sleep stages of the session"
-msgstr ""
+msgstr "Fases del sueño de la sesión"
 
 #: templates/device_detail/sleep.html:94
-#, fuzzy
 msgid "Stage"
-msgstr "Uso"
+msgstr "Fase"
 
 #: templates/device_detail/sleep.html:94 templates/device_detail/sleep.html:139
 #: templates/device_detail/vitals.html:97
 msgid "From"
-msgstr ""
+msgstr "Desde"
 
 #: templates/device_detail/sleep.html:94 templates/device_detail/sleep.html:142
 #: templates/device_detail/vitals.html:100
 msgid "To"
-msgstr ""
+msgstr "Hasta"
 
 #: templates/device_detail/sleep.html:94
-#, fuzzy
 msgid "Minutes"
-msgstr "hace minutos"
+msgstr "Minutos"
 
 #: templates/device_detail/sleep.html:104
 msgid ""
 "The device did not record sleep stages for this session (usually sleeps "
 "shorter than about 3 hours, or a weak heart rate signal)."
 msgstr ""
+"El dispositivo no registró las fases del sueño en esta sesión "
+"(normalmente en sueños de menos de unas 3 horas o con una señal de "
+"frecuencia cardíaca débil)."
 
 #: templates/device_detail/sleep.html:110
 msgid "Other sleeps ending this day:"
-msgstr ""
+msgstr "Otros sueños que terminan este día:"
 
 #: templates/device_detail/sleep.html:119
 #, python-format
 msgid "No sleep recorded for the night ending on %(day)s."
-msgstr ""
+msgstr "No se ha registrado sueño en la noche que termina el %(day)s."
 
 #: templates/device_detail/sleep.html:122
 msgid "No sleep sessions recorded yet."
-msgstr ""
+msgstr "Todavía no se han registrado sesiones de sueño."
 
 #: templates/device_detail/sleep.html:130
 msgid "Sleep trend"
-msgstr ""
+msgstr "Tendencia del sueño"
 
 #: templates/device_detail/sleep.html:145
 #: templates/device_detail/vitals.html:103
 msgid "Apply"
-msgstr ""
+msgstr "Aplicar"
 
 #: templates/device_detail/sleep.html:153
 #: templates/device_detail/vitals.html:111
 #, python-format
 msgid "maximum range: %(n)s months"
-msgstr ""
+msgstr "intervalo máximo: %(n)s meses"
 
 #: templates/device_detail/sleep.html:156
 #: templates/device_detail/vitals.html:114
 #, python-format
 msgid "The date you entered was adjusted to keep the range within %(n)s months."
 msgstr ""
+"La fecha introducida se ha ajustado para que el intervalo no supere los "
+"%(n)s meses."
 
 #: templates/device_detail/sleep.html:163
 msgid "Average time asleep"
-msgstr ""
+msgstr "Tiempo medio dormido"
 
 #: templates/device_detail/sleep.html:166
 #: templates/device_detail/vitals.html:76
 #, python-format
 msgid "%(n)s of %(total)s days with data"
-msgstr ""
+msgstr "%(n)s de %(total)s días con datos"
 
 #: templates/device_detail/sleep.html:193
 #, python-format
 msgid "Show the night of %(day)s"
-msgstr ""
+msgstr "Mostrar la noche del %(day)s"
 
 #: templates/device_detail/sleep.html:194
 msgid "asleep"
-msgstr ""
+msgstr "dormido"
 
 #: templates/device_detail/sleep.html:195
 msgid "naps"
-msgstr ""
+msgstr "siestas"
 
 #: templates/device_detail/sleep.html:223
 msgid ""
 "Each bar is the sleep that ended on that day (the night before plus any "
 "naps). Click a bar to see that night above."
 msgstr ""
+"Cada barra es el sueño que terminó ese día (la noche anterior más las "
+"posibles siestas). Haz clic en una barra para ver esa noche arriba."
 
 #: templates/device_detail/sleep.html:227
 msgid "Time asleep per day"
-msgstr ""
+msgstr "Tiempo dormido por día"
 
 #: templates/device_detail/sleep.html:228
 msgid "Naps"
-msgstr ""
+msgstr "Siestas"
 
 #: templates/device_detail/sleep.html:241
 msgid "No sleep recorded in this period."
-msgstr ""
+msgstr "No se ha registrado sueño en este período."
 
 #: templates/device_detail/sleep.html:259
 #: templates/device_detail/vitals.html:181
 msgid "Coming soon"
-msgstr ""
+msgstr "Próximamente"
 
 #: templates/device_detail/vitals.html:6
-#, fuzzy
 msgid "Heart rate"
-msgstr "Desactivar"
+msgstr "Frecuencia cardíaca"
 
 #: templates/device_detail/vitals.html:7
-#, fuzzy
 msgid "Steps"
-msgstr "Próximos pasos:"
+msgstr "Pasos"
 
 #: templates/device_detail/vitals.html:7
 #: templates/device_detail/vitals.html:237
-#, fuzzy
 msgid "steps"
-msgstr "Próximos pasos:"
+msgstr "pasos"
 
 #: templates/device_detail/vitals.html:8
 msgid "Active calories"
-msgstr ""
+msgstr "Calorías activas"
 
 #: templates/device_detail/vitals.html:9
 msgid "Oxygen saturation"
-msgstr ""
+msgstr "Saturación de oxígeno"
 
 #: templates/device_detail/vitals.html:19
-#, fuzzy
 msgid "Per minute"
-msgstr "hace minutos"
+msgstr "Por minuto"
 
 #: templates/device_detail/vitals.html:19
 msgid "Per hour"
-msgstr ""
+msgstr "Por hora"
 
 #: templates/device_detail/vitals.html:19
-#, fuzzy
 msgid "Per day"
-msgstr "días"
+msgstr "Por día"
 
 #: templates/device_detail/vitals.html:19
 msgid "Per sample"
-msgstr ""
+msgstr "Por muestra"
 
 #: templates/device_detail/vitals.html:56
-#, fuzzy
 msgid "last 7 days up to the last sync"
-msgstr "Actualizando datos a la última sincronización"
+msgstr "últimos 7 días hasta la última sincronización"
 
 #: templates/device_detail/vitals.html:61
 #: templates/device_detail/vitals.html:168
 msgid "No data in this period."
-msgstr ""
+msgstr "No hay datos en este período."
 
 #: templates/device_detail/vitals.html:66
 msgid "average"
-msgstr ""
+msgstr "media"
 
 #: templates/device_detail/vitals.html:72
 msgid "per day on average"
-msgstr ""
+msgstr "al día de media"
 
 #: templates/device_detail/vitals.html:121
 msgid "Resolution"
-msgstr ""
+msgstr "Resolución"
 
 #: templates/device_detail/vitals.html:133
 msgid "see the table below for the values"
-msgstr ""
+msgstr "consulta la tabla de abajo para ver los valores"
 
 #: templates/device_detail/vitals.html:139
-#, fuzzy
 msgid "Line"
-msgstr "Último acceso"
+msgstr "Línea"
 
 #: templates/device_detail/vitals.html:139
-#, fuzzy
 msgid "hourly average"
-msgstr "hace horas"
+msgstr "media por hora"
 
 #: templates/device_detail/vitals.html:139
 msgid "daily average"
-msgstr ""
+msgstr "media diaria"
 
 #: templates/device_detail/vitals.html:140
 msgid "Shaded area"
-msgstr ""
+msgstr "Área sombreada"
 
 #: templates/device_detail/vitals.html:140
 msgid "hourly minimum and maximum"
-msgstr ""
+msgstr "mínimo y máximo por hora"
 
 #: templates/device_detail/vitals.html:140
 msgid "daily minimum and maximum"
-msgstr ""
+msgstr "mínimo y máximo diarios"
 
 #: templates/device_detail/vitals.html:143
 msgid "Average per minute. Gaps are periods without data."
-msgstr ""
+msgstr "Media por minuto. Los huecos son períodos sin datos."
 
 #: templates/device_detail/vitals.html:145
 msgid "Total per hour."
-msgstr ""
+msgstr "Total por hora."
 
 #: templates/device_detail/vitals.html:147
 msgid "Measured during sleep."
-msgstr ""
+msgstr "Medido durante el sueño."
 
 #: templates/device_detail/vitals.html:153
-#, fuzzy
 msgid "Time"
-msgstr "Activo"
+msgstr "Hora"
 
 #: templates/device_detail/vitals.html:153
 msgid "Value"
-msgstr ""
+msgstr "Valor"
 
 #: templates/device_detail/vitals.html:153
 #: templates/device_detail/vitals.html:258
 msgid "Minimum"
-msgstr ""
+msgstr "Mínimo"
 
 #: templates/device_detail/vitals.html:153
 #: templates/device_detail/vitals.html:259
 msgid "Maximum"
-msgstr ""
+msgstr "Máximo"
 
 #: templates/device_detail/vitals.html:260
-#, fuzzy
 msgid "Range"
-msgstr "Uso"
+msgstr "Intervalo"
 
 #~ msgid ""
 #~ "The platform enables authorized care and"
