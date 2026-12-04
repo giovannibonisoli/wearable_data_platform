@@ -9,6 +9,7 @@ from services.result_enums import (
     AdminCreateStaffUserResult,
     AdminResetPasswordResult,
     AdminDeactivateStaffUserResult,
+    AdminSetCareProviderAdminResult,
 )
 
 class StaffUserService:
@@ -59,10 +60,22 @@ class StaffUserService:
             'last_login': user.last_login,
             'care_provider_id': profile.care_provider_id if profile else None,
             'care_provider_name': care_provider.full_name if care_provider else None,
+            'is_care_provider_admin': bool(profile and profile.is_care_provider_admin),
         }
 
+    def get_care_provider_admin_scope(self, user_id: int) -> Optional[int]:
+        """
+        Care provider that this user administers, or None if the user is not
+        an active care provider administrator. Always read from the database:
+        never trust a care provider id coming from the request.
+        """
+        profile = self.staff_user_repo.get_staff_profile(user_id)
+        if profile and profile.is_care_provider_admin:
+            return profile.care_provider_id
+        return None
+
     def get_staff_users_by_care_provider(self, care_provider_id: int) -> List[Dict]:
-        staff_users = self.staff_user_repo.get_by_care_provider(care_provider_id)
+        rows = self.staff_user_repo.get_with_profiles_by_care_provider(care_provider_id)
         return [{
             "id": u.id,
             "username": u.username,
@@ -73,7 +86,8 @@ class StaffUserService:
             "last_login": u.last_login,
             "is_active": u.is_active,
             "care_provider_id": care_provider_id,
-        } for u in staff_users]
+            "is_care_provider_admin": p.is_care_provider_admin,
+        } for u, p in rows]
 
 
     def check_and_change_password(self, user_id: int, current_password: str, new_password: str) -> ChangePasswordResult:
@@ -86,17 +100,26 @@ class StaffUserService:
             return ChangePasswordResult.NO_CURRENT_PASSWORD
 
 
-    def create_staff_user(self, username: str, full_name: str, password: str, care_provider_id: int) -> AdminCreateStaffUserResult:
-
+    def create_staff_user(self, username: str, full_name: str, password: str, care_provider_id: int,
+                          is_care_provider_admin: bool = False) -> AdminCreateStaffUserResult:
+        """
+        is_care_provider_admin may be True only when the caller is the system
+        administrator; care provider administrators always create plain staff.
+        """
         if self.staff_user_repo.username_exists(username.strip()):
             return AdminCreateStaffUserResult.USERNAME_EXISTS
 
-        user_id = self.staff_user_repo.create(username.strip(), password, full_name.strip() or username.strip(), care_provider_id)
+        user_id = self.staff_user_repo.create(
+            username.strip(), password, full_name.strip() or username.strip(), care_provider_id,
+            is_care_provider_admin=is_care_provider_admin,
+        )
         if user_id:
             return AdminCreateStaffUserResult.SUCCESS
         return AdminCreateStaffUserResult.ERROR
 
-    def create_staff_user_with_fiscal_code(self, raw_fiscal_code: str, full_name: str, care_provider_id: int) -> AdminCreateStaffUserResult:
+    def create_staff_user_with_fiscal_code(self, raw_fiscal_code: str, full_name: str, care_provider_id: int,
+                                           is_care_provider_admin: bool = False) -> AdminCreateStaffUserResult:
+        """Same rule as create_staff_user for is_care_provider_admin."""
         fiscal_code = normalize_fiscal_code(raw_fiscal_code)
         if not is_valid_fiscal_code(fiscal_code):
             return AdminCreateStaffUserResult.INVALID_FISCAL_CODE
@@ -104,11 +127,39 @@ class StaffUserService:
             return AdminCreateStaffUserResult.FISCAL_CODE_EXISTS
 
         user_id = self.staff_user_repo.create_with_fiscal_code(
-            fiscal_code, (full_name or '').strip() or None, care_provider_id
+            fiscal_code, (full_name or '').strip() or None, care_provider_id,
+            is_care_provider_admin=is_care_provider_admin,
         )
         if user_id:
             return AdminCreateStaffUserResult.SUCCESS
         return AdminCreateStaffUserResult.ERROR
+
+    def admin_set_care_provider_admin(self, target_user_id: int, value: bool) -> AdminSetCareProviderAdminResult:
+        """System administrator only: make a staff user care provider administrator, or revert it."""
+        if self.staff_user_repo.get_role(target_user_id) != UserRole.STAFF.value:
+            return AdminSetCareProviderAdminResult.NOT_FOUND
+        if self.staff_user_repo.set_care_provider_admin(target_user_id, value):
+            return AdminSetCareProviderAdminResult.SUCCESS
+        return AdminSetCareProviderAdminResult.ERROR
+
+    def care_provider_admin_deactivate_staff_user(self, actor_user_id: int, target_user_id: int) -> AdminDeactivateStaffUserResult:
+        """
+        Care provider administrator: deactivate a plain staff user of their own
+        care provider. Other care provider administrators and themselves are excluded.
+        """
+        scope = self.get_care_provider_admin_scope(actor_user_id)
+        if scope is None or target_user_id == actor_user_id:
+            return AdminDeactivateStaffUserResult.FORBIDDEN
+
+        target = self.conn.session.query(StaffProfileModel).get(target_user_id)
+        if target is None or target.care_provider_id != scope:
+            return AdminDeactivateStaffUserResult.NOT_FOUND
+        if target.is_care_provider_admin:
+            return AdminDeactivateStaffUserResult.FORBIDDEN
+
+        if self.staff_user_repo.deactivate_staff_user(target_user_id):
+            return AdminDeactivateStaffUserResult.SUCCESS
+        return AdminDeactivateStaffUserResult.ERROR
 
 
     def admin_reset_staff_user_password(self, admin_user_id: int, target_user_id: int, new_password: str) -> AdminResetPasswordResult:

@@ -58,6 +58,15 @@ class StaffProfileModel(db.Model):
 
     user_id = db.Column(db.Integer, db.ForeignKey("users.id"), primary_key=True)
     care_provider_id = db.Column(db.Integer, db.ForeignKey("care_providers.id"), nullable=False)
+    # Care provider administrator: a STAFF user who can also add staff users
+    # (and deactivate plain staff) for their own care provider only.
+    # Only the system administrator (role ADMIN) can grant or revoke it.
+    is_care_provider_admin = db.Column(
+        db.Boolean,
+        nullable=False,
+        default=False,
+        server_default=db.text("false"),
+    )
 
 
 class CareProviderModel(db.Model):

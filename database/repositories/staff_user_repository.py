@@ -76,7 +76,8 @@ class StaffUserRepository:
     def fiscal_code_exists(self, fiscal_code: str) -> bool:
         return self.db.session.query(UserModel).filter(UserModel.fiscal_code == fiscal_code).first() is not None
 
-    def create_with_fiscal_code(self, fiscal_code: str, full_name: Optional[str], care_provider_id: int) -> Optional[int]:
+    def create_with_fiscal_code(self, fiscal_code: str, full_name: Optional[str], care_provider_id: int,
+                                is_care_provider_admin: bool = False) -> Optional[int]:
         """Pre-register a SPID/CIE staff user: no username, no password."""
         user = UserModel(
             fiscal_code=fiscal_code,
@@ -86,10 +87,51 @@ class StaffUserRepository:
         self.db.session.add(user)
         self.db.session.flush()
 
-        profile = StaffProfileModel(user_id=user.id, care_provider_id=care_provider_id)
+        profile = StaffProfileModel(
+            user_id=user.id,
+            care_provider_id=care_provider_id,
+            is_care_provider_admin=is_care_provider_admin,
+        )
         self.db.session.add(profile)
         self.db.session.commit()
         return user.id
+
+    def get_staff_profile(self, user_id: int) -> Optional[StaffProfileModel]:
+        """Profile of an active STAFF user (None for admins, inactive or unknown users)."""
+        return (
+            self.db.session.query(StaffProfileModel)
+            .join(UserModel, UserModel.id == StaffProfileModel.user_id)
+            .filter(
+                StaffProfileModel.user_id == user_id,
+                UserModel.role == UserRole.STAFF,
+                UserModel.is_active == True
+            )
+            .first()
+        )
+
+    def set_care_provider_admin(self, user_id: int, value: bool) -> bool:
+        """Grant or revoke the care provider administrator flag of a STAFF user."""
+        profile = (
+            self.db.session.query(StaffProfileModel)
+            .join(UserModel, UserModel.id == StaffProfileModel.user_id)
+            .filter(StaffProfileModel.user_id == user_id, UserModel.role == UserRole.STAFF)
+            .first()
+        )
+        if not profile:
+            return False
+        profile.is_care_provider_admin = value
+        self.db.session.commit()
+        return True
+
+    def get_with_profiles_by_care_provider(self, care_provider_id: int) -> List[tuple]:
+        """(UserModel, StaffProfileModel) pairs of the staff users of a care provider."""
+        return (
+            self.db.session.query(UserModel, StaffProfileModel)
+            .join(StaffProfileModel, UserModel.id == StaffProfileModel.user_id)
+            .filter(StaffProfileModel.care_provider_id == care_provider_id)
+            .order_by(UserModel.id)
+            .all()
+        )
 
     def get_by_id(self, user_id: int) -> Optional[UserModel]:
         return self.db.session.query(UserModel).get(user_id)
@@ -145,7 +187,8 @@ class StaffUserRepository:
             return True
         return False
 
-    def create(self, username: str, password: str, full_name: str, care_provider_id: int) -> Optional[int]:
+    def create(self, username: str, password: str, full_name: str, care_provider_id: int,
+               is_care_provider_admin: bool = False) -> Optional[int]:
         password_hash = bcrypt.hashpw(
             password.encode('utf-8'), bcrypt.gensalt()
         ).decode('utf-8')
@@ -159,7 +202,11 @@ class StaffUserRepository:
         self.db.session.add(user)
         self.db.session.flush()
 
-        profile = StaffProfileModel(user_id=user.id, care_provider_id=care_provider_id)
+        profile = StaffProfileModel(
+            user_id=user.id,
+            care_provider_id=care_provider_id,
+            is_care_provider_admin=is_care_provider_admin,
+        )
         self.db.session.add(profile)
         self.db.session.commit()
         return user.id

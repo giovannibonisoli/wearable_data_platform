@@ -65,6 +65,12 @@ class AdminResetPasswordResult(Enum):
     ERROR = "error"
 
 
+class AdminSetCareProviderAdminResult(Enum):
+    SUCCESS = "success"
+    NOT_FOUND = "not_found"
+    ERROR = "error"
+
+
 class AdminDeactivateStaffUserResult(Enum):
     SUCCESS = "success"
     NOT_FOUND = "not_found"
