@@ -182,9 +182,16 @@ def _header_list(var_name: str, default: str) -> list:
 # Names of the HTTP headers carrying the attributes (ShibUseHeaders On).
 # They are the attribute ids of /etc/shibboleth/attribute-map.xml; the first
 # one that is present wins. Comma-separated.
-SHIB_FISCAL_CODE_HEADERS = _header_list("SHIB_FISCAL_CODE_HEADERS", "unimore_taxpayer_number,fiscalNumber")
-SHIB_GIVEN_NAME_HEADERS = _header_list("SHIB_GIVEN_NAME_HEADERS", "givenName,dollyGivenName,name")
-SHIB_SURNAME_HEADERS = _header_list("SHIB_SURNAME_HEADERS", "sn,familyName")
+# Ids must not contain "_": gunicorn (>= 22) drops headers with underscores,
+# so e.g. id="unimore_taxpayer_number" would never reach Flask.
+# The fiscal code arrives under the same SAML attribute for UNIMORE and
+# SPID-only users; in attribute-map.xml its id is set to unimoreTaxPayerNumber.
+SHIB_FISCAL_CODE_HEADERS = _header_list("SHIB_FISCAL_CODE_HEADERS", "unimoreTaxPayerNumber,fiscalNumber")
+# UNIMORE users and SPID-only users (no UNIMORE identity) receive name and
+# surname under different attribute ids: unimoreSpidGn / unimoreSpidSn are the
+# SPID-only ones (see wiki.unimore.it SpidL2, "Gestire gli utenti solo SPId").
+SHIB_GIVEN_NAME_HEADERS = _header_list("SHIB_GIVEN_NAME_HEADERS", "givenName,dollyGivenName,name,unimoreSpidGn")
+SHIB_SURNAME_HEADERS = _header_list("SHIB_SURNAME_HEADERS", "sn,familyName,unimoreSpidSn")
 # Header set by mod_shib only when a real Shibboleth session exists.
 SHIB_SESSION_HEADER = get_optional_env("SHIB_SESSION_HEADER", "Shib-Session-ID")
 
