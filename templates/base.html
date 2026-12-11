@@ -78,6 +78,13 @@
                             <i class="fas fa-video me-1"></i>{{ _('Tutorials') }}
                         </a>
                     </li>
+                    {% if is_care_provider_admin() %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('care_provider_staff_users') }}">
+                            <i class="fas fa-users-cog me-1"></i>{{ _('Care provider users') }}
+                        </a>
+                    </li>
+                    {% endif %}
                     {% endif %}
                     
                     <!-- Show Care Providers management for admin users only -->

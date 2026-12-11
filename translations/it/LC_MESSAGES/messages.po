@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-04 17:19+0100\n"
+"POT-Creation-Date: 2026-12-04 18:26+0100\n"
 "PO-Revision-Date: 2026-02-21 16:35+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: it\n"
@@ -16,211 +16,218 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: app.py:176
+#: app.py:189 app.py:221
 msgid "Access denied."
 msgstr "Accesso negato."
 
-#: app.py:188
+#: app.py:201
 msgid "This area is only available to staff user accounts."
 msgstr "Quest'area è disponibile solo per gli account degli operatori sanitari."
 
-#: app.py:276 app.py:393 templates/home.html:195
+#: app.py:310 app.py:427 templates/home.html:195
 #, python-format
 msgid "Welcome, %(name)s!"
 msgstr "Benvenuto, %(name)s!"
 
-#: app.py:293
+#: app.py:327
 msgid "Incorrect username or password."
 msgstr "Nome utente o password errati."
 
-#: app.py:373
+#: app.py:407
 msgid "Your account is not authorized to access this platform."
 msgstr "Il tuo profilo non è autorizzato ad accedere a questa piattaforma."
 
-#: app.py:375
+#: app.py:409
 msgid "The identity provider did not send your fiscal code."
 msgstr "L'identity provider non ha inviato il tuo codice fiscale."
 
-#: app.py:531
+#: app.py:565
 msgid "Password changed successfully."
 msgstr "Password modificata con successo."
 
-#: app.py:534
+#: app.py:568
 msgid "The current password is wrong."
 msgstr "La password attuale non è corretta."
 
-#: app.py:537
+#: app.py:571
 msgid "Password change failed."
 msgstr "Modifica della password non riuscita."
 
-#: app.py:552
+#: app.py:586
 msgid "The new password must be at least 8 characters."
 msgstr "La nuova password deve contenere almeno 8 caratteri."
 
-#: app.py:554 app.py:1154 app.py:1212
+#: app.py:588 app.py:1237 app.py:1325
 msgid "Passwords do not match."
 msgstr "Le password non corrispondono."
 
-#: app.py:586
+#: app.py:620
 msgid "Error loading the home page."
 msgstr "Errore durante l'aggiunta del dispositivo."
 
-#: app.py:654
+#: app.py:688
 msgid "Video not found."
 msgstr "Video non trovato."
 
-#: app.py:881
+#: app.py:915
 msgid "This device is already registered."
 msgstr "Questo dispositivo è già registrato."
 
-#: app.py:883
+#: app.py:917
 msgid "Device added successfully."
 msgstr "Dispositivo aggiunto con successo."
 
-#: app.py:885
+#: app.py:919
 msgid "Error adding device."
 msgstr "Errore durante l'aggiunta del dispositivo."
 
-#: app.py:889 app.py:1063
+#: app.py:923 app.py:1097
 msgid "An error occurred."
 msgstr "Si è verificato un errore."
 
-#: app.py:915
+#: app.py:949
 #, python-format
 msgid "Error updating device info for: %(devices)s"
 msgstr "Errore nell'aggiornamento delle informazioni per: %(devices)s"
 
-#: app.py:918
+#: app.py:952
 msgid "Device information updated successfully for all devices."
 msgstr "Informazioni dispositivo aggiornate con successo per tutti i dispositivi."
 
-#: app.py:941
+#: app.py:975
 msgid "Error sending device. Please try again."
 msgstr "Errore nell'invio del dispositivo. Riprova."
 
-#: app.py:944
+#: app.py:978
 msgid "Error storing authorization request."
 msgstr "Errore nel salvataggio della richiesta di autorizzazione."
 
-#: app.py:963 app.py:973
+#: app.py:997 app.py:1007
 msgid "Error: Missing authorization information."
 msgstr "Errore: Informazioni di autorizzazione mancanti."
 
-#: app.py:978
+#: app.py:1012
 msgid "Email not found."
 msgstr "Email non trovata."
 
-#: app.py:983 app.py:988 app.py:993
+#: app.py:1017 app.py:1022 app.py:1027
 msgid "Error: Authorization link expired. Please request a new one."
 msgstr "Errore: Il link di autorizzazione è scaduto. Richiedine uno nuovo."
 
-#: app.py:1027
+#: app.py:1061
 msgid "Device and all its data deleted."
 msgstr "Dispositivo e tutti i suoi dati eliminati."
 
-#: app.py:1032
+#: app.py:1066
 msgid "Error while deleting the device."
 msgstr "Errore durante l'eliminazione del dispositivo."
 
-#: app.py:1046
+#: app.py:1080
 msgid "Email address is required."
 msgstr "Indirizzo mail richiesto."
 
-#: app.py:1056
+#: app.py:1090
 msgid "Email address updated successfully."
 msgstr "Dispositivo aggiunto con successo."
 
-#: app.py:1059
+#: app.py:1093
 msgid "Error updating email address."
 msgstr "Errore nella modifica dell'indirizzo mail."
 
-#: app.py:1091
+#: app.py:1125
 msgid "Care provider created."
 msgstr "ASP creata."
 
-#: app.py:1093
+#: app.py:1127
 msgid "Could not create care provider."
 msgstr "Non è stato possibile creare questa ASP."
 
-#: app.py:1106
+#: app.py:1140
 msgid "Full name is required."
 msgstr "Username richiesto."
 
-#: app.py:1114
+#: app.py:1148
 msgid "Care provider renamed."
 msgstr "ASP rinominata."
 
-#: app.py:1116
+#: app.py:1150
 msgid "A care provider with that name already exists."
 msgstr "Esiste già una ASP con questo nome."
 
-#: app.py:1118
+#: app.py:1152
 msgid "Could not rename care provider."
 msgstr "Non è stato possibile rinominare l'ASP'."
 
-#: app.py:1151
-msgid "Username is required."
-msgstr "Username richiesto."
+#: app.py:1198
+msgid "Role updated."
+msgstr "Ruolo aggiornato."
 
-#: app.py:1157 app.py:1215
-msgid "The password must be at least 8 characters."
-msgstr "La nuova password deve contenere almeno 8 caratteri."
-
-#: app.py:1165 app.py:1188
-msgid "Staff user created."
-msgstr "Utente staff creato"
-
-#: app.py:1167
-msgid "That username is already taken."
-msgstr "Questo username è già stato preso"
-
-#: app.py:1169 app.py:1194
-msgid "Could not create staff user."
-msgstr "Non è stato possibile creare l'utente staff."
-
-#: app.py:1190
-msgid "The fiscal code is not valid."
-msgstr ""
-
-#: app.py:1192
-#, fuzzy
-msgid "A user with that fiscal code already exists."
-msgstr "Esiste già una ASP con questo nome."
-
-#: app.py:1224
-msgid "Password updated."
-msgstr "Password aggiornata."
-
-#: app.py:1226
+#: app.py:1200 app.py:1339
 msgid "User not found."
 msgstr "Utente non trovato."
 
-#: app.py:1228
-msgid "You cannot change that password."
-msgstr "Non puoi modificare quella password."
+#: app.py:1202
+msgid "Role update failed."
+msgstr "Aggiornamento del ruolo non riuscito."
 
-#: app.py:1230
-msgid "Password update failed."
-msgstr "Modifica della password non riuscita."
+#: app.py:1234
+msgid "Username is required."
+msgstr "Username richiesto."
 
-#: app.py:1246
+#: app.py:1240 app.py:1328
+msgid "The password must be at least 8 characters."
+msgstr "La nuova password deve contenere almeno 8 caratteri."
+
+#: app.py:1250
+msgid "Staff user created."
+msgstr "Utente staff creato"
+
+#: app.py:1252
+msgid "That username is already taken."
+msgstr "Questo username è già stato preso"
+
+#: app.py:1254
+msgid "The fiscal code is not valid."
+msgstr "Il codice fiscale non è valido."
+
+#: app.py:1256
+msgid "A user with that fiscal code already exists."
+msgstr "Esiste già un utente con questo codice fiscale."
+
+#: app.py:1258
+msgid "Could not create staff user."
+msgstr "Non è stato possibile creare l'utente staff."
+
+#: app.py:1301 app.py:1359
 msgid "Staff user deactivated."
 msgstr "Utente staff disattivato."
 
-#: app.py:1248
+#: app.py:1303 app.py:1361
 msgid "Staff user not found."
 msgstr "Utente staff non trovato."
 
-#: app.py:1250
+#: app.py:1305 app.py:1363
 msgid "You cannot deactivate this staff user."
 msgstr "Non puoi disattivare questo utente staff."
 
-#: app.py:1252
+#: app.py:1307 app.py:1365
 msgid "Deactivation failed."
 msgstr "Disattivazione non riuscita."
 
+#: app.py:1337
+msgid "Password updated."
+msgstr "Password aggiornata."
+
+#: app.py:1341
+msgid "You cannot change that password."
+msgstr "Non puoi modificare quella password."
+
+#: app.py:1343
+msgid "Password update failed."
+msgstr "Modifica della password non riuscita."
+
 #: templates/admin_care_providers.html:3 templates/admin_care_providers.html:9
-#: templates/admin_staff_users.html:90 templates/base.html:87
+#: templates/admin_staff_users.html:117 templates/base.html:94
 msgid "Care providers"
 msgstr "ASP"
 
@@ -232,7 +239,10 @@ msgstr "Aggiungi ASP"
 #: templates/admin_care_providers.html:22
 #: templates/admin_care_providers.html:78
 #: templates/admin_care_providers.html:109 templates/admin_staff_users.html:26
-#: templates/admin_staff_users.html:122 templates/admin_staff_users.html:134
+#: templates/admin_staff_users.html:149 templates/admin_staff_users.html:161
+#: templates/care_provider_staff_users.html:29
+#: templates/care_provider_staff_users.html:112
+#: templates/care_provider_staff_users.html:124
 msgid "Full name"
 msgstr "Nome esteso"
 
@@ -246,8 +256,8 @@ msgstr "Utenti staff"
 msgid "Devices"
 msgstr "Dispositivi"
 
-#: templates/admin_care_providers.html:25 templates/admin_staff_users.html:28
-#: templates/device_list.html:102
+#: templates/admin_care_providers.html:25 templates/admin_staff_users.html:29
+#: templates/care_provider_staff_users.html:32 templates/device_list.html:102
 msgid "Actions"
 msgstr "Azioni"
 
@@ -268,14 +278,16 @@ msgid "No care providers yet."
 msgstr "Nessun utente staff presente."
 
 #: templates/admin_care_providers.html:74
-#: templates/admin_care_providers.html:105 templates/admin_staff_users.html:110
-#: templates/admin_staff_users.html:178 templates/base.html:165
+#: templates/admin_care_providers.html:105 templates/admin_staff_users.html:137
+#: templates/admin_staff_users.html:213 templates/base.html:172
+#: templates/care_provider_staff_users.html:100
 msgid "Close"
 msgstr "Chiudi"
 
 #: templates/admin_care_providers.html:83
-#: templates/admin_care_providers.html:115 templates/admin_staff_users.html:152
-#: templates/admin_staff_users.html:195 templates/device_list.html:67
+#: templates/admin_care_providers.html:115 templates/admin_staff_users.html:187
+#: templates/admin_staff_users.html:230
+#: templates/care_provider_staff_users.html:142 templates/device_list.html:67
 #: templates/device_list.html:401 templates/device_list.html:447
 msgid "Cancel"
 msgstr "Annulla"
@@ -292,80 +304,127 @@ msgstr "Rinomina ASP"
 msgid "Save"
 msgstr "Salva"
 
-#: templates/admin_staff_users.html:14 templates/admin_staff_users.html:107
+#: templates/admin_staff_users.html:14 templates/admin_staff_users.html:134
+#: templates/care_provider_staff_users.html:17
+#: templates/care_provider_staff_users.html:97
 msgid "Add staff user"
 msgstr "Aggiungi utente staff"
 
-#: templates/admin_staff_users.html:25 templates/admin_staff_users.html:115
+#: templates/admin_staff_users.html:25 templates/admin_staff_users.html:142
+#: templates/care_provider_staff_users.html:28
+#: templates/care_provider_staff_users.html:105
 msgid "Fiscal code"
 msgstr "Codice Fiscale"
 
-#: templates/admin_staff_users.html:25 templates/admin_staff_users.html:129
-#: templates/login.html:59
+#: templates/admin_staff_users.html:25 templates/admin_staff_users.html:156
+#: templates/care_provider_staff_users.html:28
+#: templates/care_provider_staff_users.html:119 templates/login.html:59
 msgid "Username"
 msgstr "Nome utente"
 
-#: templates/admin_staff_users.html:27
+#: templates/admin_staff_users.html:27 templates/admin_staff_users.html:177
+#: templates/care_provider_staff_users.html:30
+msgid "Role"
+msgstr "Ruolo"
+
+#: templates/admin_staff_users.html:28
+#: templates/care_provider_staff_users.html:31
 msgid "Status"
 msgstr "Stato"
 
-#: templates/admin_staff_users.html:44
+#: templates/admin_staff_users.html:45 templates/admin_staff_users.html:180
+#: templates/care_provider_staff_users.html:48
+msgid "Care provider administrator"
+msgstr "Amministratore ASP"
+
+#: templates/admin_staff_users.html:47 templates/admin_staff_users.html:179
+#: templates/care_provider_staff_users.html:50
+msgid "Staff"
+msgstr "Staff"
+
+#: templates/admin_staff_users.html:52
+#: templates/care_provider_staff_users.html:55
 msgid "Active"
 msgstr "Attivo"
 
-#: templates/admin_staff_users.html:46
+#: templates/admin_staff_users.html:54
+#: templates/care_provider_staff_users.html:57
 msgid "Inactive"
 msgstr "Non attivo"
 
-#: templates/admin_staff_users.html:60
+#: templates/admin_staff_users.html:66
+msgid "Make staff"
+msgstr "Rendi staff"
+
+#: templates/admin_staff_users.html:72
+msgid "Make care provider administrator"
+msgstr "Rendi Amministratore ASP"
+
+#: templates/admin_staff_users.html:87
 msgid "Change password"
 msgstr "Cambia password"
 
-#: templates/admin_staff_users.html:68
+#: templates/admin_staff_users.html:95
+#: templates/care_provider_staff_users.html:66
 msgid "Deactivate this user? They will no longer be able to sign in."
 msgstr "Disattivare questo utente? Non potrà più accedere."
 
-#: templates/admin_staff_users.html:71
+#: templates/admin_staff_users.html:98
+#: templates/care_provider_staff_users.html:69
 msgid "Deactivate"
 msgstr "Disattiva"
 
-#: templates/admin_staff_users.html:78
+#: templates/admin_staff_users.html:105
+#: templates/care_provider_staff_users.html:77
 msgid "No staff users yet."
 msgstr "Nessun utente staff presente."
 
-#: templates/admin_staff_users.html:119
+#: templates/admin_staff_users.html:146
+#: templates/care_provider_staff_users.html:109
 msgid "The user will sign in with SPID or CIE."
 msgstr "L'utente accederà con SPID o CIE."
 
-#: templates/admin_staff_users.html:125
+#: templates/admin_staff_users.html:152
+#: templates/care_provider_staff_users.html:115
 msgid "Optional: replaced by the name from SPID/CIE at the first login."
 msgstr "Opzionale: sostituito dal nome da SPID/CIE al primo accesso."
 
-#: templates/admin_staff_users.html:139 templates/login.html:67
+#: templates/admin_staff_users.html:166
+#: templates/care_provider_staff_users.html:129 templates/login.html:67
 msgid "Password"
 msgstr "Password"
 
-#: templates/admin_staff_users.html:144 templates/admin_staff_users.html:188
+#: templates/admin_staff_users.html:171 templates/admin_staff_users.html:223
+#: templates/care_provider_staff_users.html:134
 msgid "Confirm password"
 msgstr "Conferma password"
 
-#: templates/admin_staff_users.html:155
+#: templates/admin_staff_users.html:182
+msgid ""
+"A care provider administrator can also add and deactivate staff users of "
+"this care provider."
+msgstr ""
+"Un Amministratore ASP può anche aggiungere e disattivare gli utenti staff"
+" di questa ASP."
+
+#: templates/admin_staff_users.html:190
+#: templates/care_provider_staff_users.html:145
 msgid "Create user"
 msgstr "Crea utente"
 
-#: templates/admin_staff_users.html:175
+#: templates/admin_staff_users.html:210
 msgid "Reset password"
 msgstr "Cambia password"
 
-#: templates/admin_staff_users.html:183
+#: templates/admin_staff_users.html:218
 msgid "New password"
 msgstr "Nuova password"
 
-#: templates/admin_staff_users.html:198
+#: templates/admin_staff_users.html:233
 msgid "Save password"
 msgstr "Nuova password"
 
-#: templates/admin_staff_users.html:223
+#: templates/admin_staff_users.html:258
 msgid "Reset password for"
 msgstr "Cambia password per"
 
@@ -464,50 +523,55 @@ msgstr "Gestione dispositivi"
 msgid "Tutorials"
 msgstr "Tutorial"
 
-#: templates/base.html:97
+#: templates/base.html:84 templates/care_provider_staff_users.html:3
+#: templates/care_provider_staff_users.html:12
+msgid "Care provider users"
+msgstr "Utenti dell'ASP"
+
+#: templates/base.html:104
 msgid "Account"
 msgstr "Account"
 
-#: templates/base.html:101
+#: templates/base.html:108
 msgid "User Menu"
 msgstr "Menu utente"
 
-#: templates/base.html:106
+#: templates/base.html:113
 msgid "Profile"
 msgstr "Profilo"
 
-#: templates/base.html:112 templates/user_settings.html:3
+#: templates/base.html:119 templates/user_settings.html:3
 #: templates/user_settings.html:9
 msgid "Settings"
 msgstr "Impostazioni"
 
-#: templates/base.html:119
+#: templates/base.html:126
 msgid "Logout"
 msgstr "Esci"
 
-#: templates/base.html:135 templates/base_public.html:46
+#: templates/base.html:142 templates/base_public.html:46
 msgid "Italian"
 msgstr "Italiano"
 
-#: templates/base.html:141 templates/base_public.html:52
+#: templates/base.html:148 templates/base_public.html:52
 msgid "English"
 msgstr "Inglese"
 
-#: templates/base.html:147 templates/base_public.html:58
+#: templates/base.html:154 templates/base_public.html:58
 msgid "Spanish"
 msgstr "Spagnolo"
 
-#: templates/base.html:178 templates/base_public.html:82
+#: templates/base.html:185 templates/base_public.html:82
 msgid "All rights reserved"
 msgstr "Tutti i diritti riservati"
 
-#: templates/base.html:181 templates/base_public.html:85
+#: templates/base.html:188 templates/base_public.html:85
 #: templates/login.html:107 templates/privacy_policy.html:3
 #: templates/privacy_policy.html:53
 msgid "Privacy Policy"
 msgstr "Informativa sulla Privacy"
 
-#: templates/base.html:184 templates/base_public.html:88
+#: templates/base.html:191 templates/base_public.html:88
 #: templates/login.html:110 templates/terms_of_service.html:3
 #: templates/terms_of_service.html:32
 msgid "Terms of Service"
@@ -798,7 +862,7 @@ msgstr "Inserisci un indirizzo email valido collegato a un dispositivo"
 msgid "You are logged in and your session is active"
 msgstr "La tua sessione è attiva"
 
-#: templates/home.html:215
+#: templates/home.html:215 templates/user_profile_info.html:34
 msgid "Care provider"
 msgstr "ASP"
 
@@ -1443,7 +1507,6 @@ msgid "Via Google Account Management:"
 msgstr "Via Gestione Account Google:"
 
 #: templates/privacy_policy.html:242
-#, fuzzy
 msgid ""
 "By accessing the security section of their Google Account (or the "
 "associated project account) under \"Third-party apps with account "
@@ -1453,7 +1516,7 @@ msgstr ""
 "Accedendo alla sezione di sicurezza del proprio Account Google (o "
 "dell'account di progetto associato) alla voce \"App di terze parti con "
 "accesso all'account\" e rimuovendo l'autorizzazione per Lively Ageing "
-"Platform;"
+"Wearable Platform;"
 
 #: templates/privacy_policy.html:245
 msgid "Via Platform / Investigator:"
@@ -1672,15 +1735,14 @@ msgid "5. Intellectual Property"
 msgstr "5. Proprietà Intellettuale"
 
 #: templates/terms_of_service.html:82
-#, fuzzy
 msgid ""
 "The application, source code, software architecture, and the name "
 "\"Lively Ageing Wearable Platform\" are the exclusive property of the "
 "University of Modena and Reggio Emilia."
 msgstr ""
-"L'applicazione, il codice sorgente, l'architettura software ed il nome "
-"\"Lively Ageing Platform\" sono di proprietà esclusiva dell'Università "
-"degli Studi di Modena e Reggio Emilia."
+"L'applicazione, il codice sorgente, l'architettura software e il nome "
+"\"Lively Ageing Wearable Platform\" sono di proprietà esclusiva "
+"dell'Università degli Studi di Modena e Reggio Emilia."
 
 #: templates/terms_of_service.html:86
 msgid "6. Limitation of Liability"
@@ -1715,11 +1777,15 @@ msgstr "Dettagli profilo"
 msgid "Account Status"
 msgstr "Stato account"
 
-#: templates/user_profile_info.html:34
+#: templates/user_profile_info.html:37
+msgid "System administrator"
+msgstr "Amministratore di sistema"
+
+#: templates/user_profile_info.html:46
 msgid "Member Since"
 msgstr "Membro dal"
 
-#: templates/user_profile_info.html:42
+#: templates/user_profile_info.html:54
 msgid "Last Login"
 msgstr "Ultimo accesso"
 
@@ -1903,12 +1969,10 @@ msgid "No data"
 msgstr "Nessun dato disponibile"
 
 #: templates/device_detail/sleep.html:16
-#, fuzzy
 msgid "Selected sleep session"
-msgstr "Ultima sessione di sonno"
+msgstr "Sessione di sonno selezionata"
 
 #: templates/device_detail/sleep.html:16
-#, fuzzy
 msgid "Last sleep session"
 msgstr "Ultima sessione di sonno"
 
@@ -1921,7 +1985,6 @@ msgid "Awake"
 msgstr "Veglia"
 
 #: templates/device_detail/sleep.html:28
-#, fuzzy
 msgid "REM"
 msgstr "REM"
 
@@ -2080,9 +2143,8 @@ msgstr "Passi"
 
 #: templates/device_detail/vitals.html:7
 #: templates/device_detail/vitals.html:237
-#, fuzzy
 msgid "steps"
-msgstr "Prossimi passi:"
+msgstr "passi"
 
 #: templates/device_detail/vitals.html:8
 msgid "Active calories"

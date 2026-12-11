@@ -43,6 +43,7 @@ from services.result_enums import (
     AdminCreateStaffUserResult,
     AdminResetPasswordResult,
     AdminDeactivateStaffUserResult,
+    AdminSetCareProviderAdminResult,
     AdminCreateCareProviderResult,
     AdminRenameCareProviderResult
 )
@@ -133,12 +134,24 @@ def inject_globals():
             return url_for('admin_care_providers')
         return url_for('home')
 
+    def is_care_provider_admin():
+        """For the menu only (routes check with care_provider_admin_required).
+        Queried at most once per request, and only for STAFF users."""
+        if '_cp_admin_menu' not in g:
+            scope = None
+            if current_user.is_authenticated and session.get('role') == 'STAFF':
+                with ConnectionManager() as conn:
+                    scope = StaffUserService(conn).get_care_provider_admin_scope(int(current_user.id))
+            g._cp_admin_menu = scope is not None
+        return g._cp_admin_menu
+
     return {
         'LANGUAGES': LANGUAGES,
         'get_locale': lambda: str(get_locale()),
         'current_language': lambda: session.get('language', DEFAULT_LANGUAGE),
         'home_url': home_url,
         'auth_method': AUTH_METHOD,
+        'is_care_provider_admin': is_care_provider_admin,
     }
 
 # Configurar Flask-Login
@@ -187,6 +200,27 @@ def staff_user_required(view):
         if session.get('role') != 'STAFF':
             flash(gettext('This area is only available to staff user accounts.'), 'info')
             return redirect(url_for('admin_care_providers'))
+        return view(*args, **kwargs)
+    return wrapped
+
+
+def care_provider_admin_required(view):
+    """
+    Allow only active care provider administrators (STAFF users with the flag).
+    The care provider they administer is read from the database on every
+    request and exposed as g.care_provider_admin_scope: routes must use it,
+    never a care provider id taken from the URL or the form.
+    """
+    @wraps(view)
+    def wrapped(*args, **kwargs):
+        if not current_user.is_authenticated:
+            return redirect(url_for('login'))
+        with ConnectionManager() as conn:
+            scope = StaffUserService(conn).get_care_provider_admin_scope(int(current_user.id))
+        if scope is None:
+            flash(gettext('Access denied.'), 'danger')
+            return redirect(url_for('root'))
+        g.care_provider_admin_scope = scope
         return view(*args, **kwargs)
     return wrapped
 
@@ -1139,53 +1173,83 @@ def admin_staff_users(care_provider_id):
 @admin_required
 @audit_log('CREATE', 'staff_user')
 def admin_add_staff_user(care_provider_id):
-    if AUTH_METHOD == 'shibboleth':
-        return _admin_add_staff_user_by_fiscal_code(care_provider_id)
+    # Only the system administrator chooses the role of a new user.
+    is_cp_admin = request.form.get('role') == 'care_provider_admin'
+    _create_staff_user_from_form(care_provider_id, is_care_provider_admin=is_cp_admin)
+    return redirect(url_for('admin_staff_users', care_provider_id=care_provider_id))
 
-    username = (request.form.get('username') or '').strip()
-    full_name = (request.form.get('full_name') or '').strip()
-    password = request.form.get('password') or ''
-    confirm = request.form.get('confirm_password') or ''
- 
-    if not username:
-        flash(gettext('Username is required.'), 'danger')
-        return redirect(url_for('admin_staff_users', care_provider_id=care_provider_id))
-    if password != confirm:
-        flash(gettext('Passwords do not match.'), 'danger')
-        return redirect(url_for('admin_staff_users', care_provider_id=care_provider_id))
-    if len(password) < 8:
-        flash(gettext('The password must be at least 8 characters.'), 'danger')
-        return redirect(url_for('admin_staff_users', care_provider_id=care_provider_id))
- 
+
+@app.route('/admin/<int:care_provider_id>/staff_users/<int:user_id>/set_role', methods=['POST'])
+@login_required
+@admin_required
+@audit_log('ROLE_CHANGE', 'staff_user')
+def admin_set_staff_user_role(care_provider_id, user_id):
+    """Promote a staff user to care provider administrator, or back to plain staff."""
+    role = request.form.get('role')
+    if role not in ('staff', 'care_provider_admin'):
+        abort(400)
+
     with ConnectionManager() as conn:
-        staff_user_service = StaffUserService(conn)
-        result = staff_user_service.create_staff_user(username, full_name, password, care_provider_id)
- 
+        result = StaffUserService(conn).admin_set_care_provider_admin(
+            user_id, role == 'care_provider_admin'
+        )
+
+    if result == AdminSetCareProviderAdminResult.SUCCESS:
+        flash(gettext('Role updated.'), 'success')
+    elif result == AdminSetCareProviderAdminResult.NOT_FOUND:
+        flash(gettext('User not found.'), 'danger')
+    else:
+        flash(gettext('Role update failed.'), 'danger')
+
+    return redirect(url_for('admin_staff_users', care_provider_id=care_provider_id))
+
+
+def _create_staff_user_from_form(care_provider_id, is_care_provider_admin):
+    """
+    Create a staff user of care_provider_id from the submitted add-user form
+    and flash the outcome. Shared by the system administrator and the care
+    provider administrator routes; the caller decides care_provider_id and
+    is_care_provider_admin, never the form.
+
+    AUTH_METHOD=local: username + password.
+    AUTH_METHOD=shibboleth: the fiscal code is pre-registered and the user
+    signs in later through the IdP. The full name is optional and is
+    overwritten with the IdP value at the first login.
+    """
+    full_name = (request.form.get('full_name') or '').strip()
+
+    if AUTH_METHOD == 'shibboleth':
+        fiscal_code = request.form.get('fiscal_code') or ''
+        with ConnectionManager() as conn:
+            result = StaffUserService(conn).create_staff_user_with_fiscal_code(
+                fiscal_code, full_name, care_provider_id,
+                is_care_provider_admin=is_care_provider_admin,
+            )
+    else:
+        username = (request.form.get('username') or '').strip()
+        password = request.form.get('password') or ''
+        confirm = request.form.get('confirm_password') or ''
+
+        if not username:
+            flash(gettext('Username is required.'), 'danger')
+            return
+        if password != confirm:
+            flash(gettext('Passwords do not match.'), 'danger')
+            return
+        if len(password) < 8:
+            flash(gettext('The password must be at least 8 characters.'), 'danger')
+            return
+
+        with ConnectionManager() as conn:
+            result = StaffUserService(conn).create_staff_user(
+                username, full_name, password, care_provider_id,
+                is_care_provider_admin=is_care_provider_admin,
+            )
+
     if result == AdminCreateStaffUserResult.SUCCESS:
         flash(gettext('Staff user created.'), 'success')
     elif result == AdminCreateStaffUserResult.USERNAME_EXISTS:
         flash(gettext('That username is already taken.'), 'warning')
-    else:
-        flash(gettext('Could not create staff user.'), 'danger')
- 
-    return redirect(url_for('admin_staff_users', care_provider_id=care_provider_id))
-
-
-def _admin_add_staff_user_by_fiscal_code(care_provider_id):
-    """
-    SPID/CIE environment: the admin pre-registers the fiscal code; the user
-    signs in later through the IdP. The full name is optional and is
-    overwritten with the IdP value at the first login.
-    """
-    fiscal_code = request.form.get('fiscal_code') or ''
-    full_name = request.form.get('full_name') or ''
-
-    with ConnectionManager() as conn:
-        staff_user_service = StaffUserService(conn)
-        result = staff_user_service.create_staff_user_with_fiscal_code(fiscal_code, full_name, care_provider_id)
-
-    if result == AdminCreateStaffUserResult.SUCCESS:
-        flash(gettext('Staff user created.'), 'success')
     elif result == AdminCreateStaffUserResult.INVALID_FISCAL_CODE:
         flash(gettext('The fiscal code is not valid.'), 'danger')
     elif result == AdminCreateStaffUserResult.FISCAL_CODE_EXISTS:
@@ -1193,7 +1257,56 @@ def _admin_add_staff_user_by_fiscal_code(care_provider_id):
     else:
         flash(gettext('Could not create staff user.'), 'danger')
 
-    return redirect(url_for('admin_staff_users', care_provider_id=care_provider_id))
+
+# -----------------------------------------------------------------------------
+# Care provider administrator ("Amministratore ASP"): users of their own ASP.
+# The care provider is always g.care_provider_admin_scope, never from the URL.
+# -----------------------------------------------------------------------------
+@app.route('/care_provider/staff_users', methods=['GET'])
+@login_required
+@care_provider_admin_required
+def care_provider_staff_users():
+    care_provider_id = g.care_provider_admin_scope
+    with ConnectionManager() as conn:
+        staff_users = StaffUserService(conn).get_staff_users_by_care_provider(care_provider_id)
+        care_provider = CareProviderService(conn).get_care_provider_by_id(care_provider_id)
+
+    return render_template(
+        'care_provider_staff_users.html',
+        staff_users=staff_users,
+        care_provider_name=care_provider['full_name'],
+        current_user_id=int(current_user.id),
+    )
+
+
+@app.route('/care_provider/staff_users/add', methods=['POST'])
+@login_required
+@care_provider_admin_required
+@audit_log('CREATE', 'staff_user')
+def care_provider_add_staff_user():
+    # Always a plain staff user: only the system administrator assigns roles.
+    _create_staff_user_from_form(g.care_provider_admin_scope, is_care_provider_admin=False)
+    return redirect(url_for('care_provider_staff_users'))
+
+
+@app.route('/care_provider/staff_users/<int:user_id>/deactivate', methods=['POST'])
+@login_required
+@care_provider_admin_required
+@audit_log('DEACTIVATE', 'staff_user')
+def care_provider_deactivate_staff_user(user_id):
+    with ConnectionManager() as conn:
+        result = StaffUserService(conn).care_provider_admin_deactivate_staff_user(int(current_user.id), user_id)
+
+    if result == AdminDeactivateStaffUserResult.SUCCESS:
+        flash(gettext('Staff user deactivated.'), 'success')
+    elif result == AdminDeactivateStaffUserResult.NOT_FOUND:
+        flash(gettext('Staff user not found.'), 'danger')
+    elif result == AdminDeactivateStaffUserResult.FORBIDDEN:
+        flash(gettext('You cannot deactivate this staff user.'), 'danger')
+    else:
+        flash(gettext('Deactivation failed.'), 'danger')
+
+    return redirect(url_for('care_provider_staff_users'))
 
 
 @app.route('/admin/<int:care_provider_id>/staff_users/<int:user_id>/reset_password', methods=['POST'])

@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _('Care provider users') }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    {# ── Page header ── #}
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <div>
+            <h1 class="h3 mb-1">
+                <i class="fas fa-users-cog me-2"></i>{{ _('Care provider users') }}
+            </h1>
+            <div class="text-muted">{{ care_provider_name }}</div>
+        </div>
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addStaffUserModal">
+            <i class="fas fa-user-plus me-2"></i>{{ _('Add staff user') }}
+        </button>
+    </div>
+
+    {# ── Staff users table ── #}
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>{% if auth_method == 'shibboleth' %}{{ _('Fiscal code') }}{% else %}{{ _('Username') }}{% endif %}</th>
+                            <th>{{ _('Full name') }}</th>
+                            <th>{{ _('Role') }}</th>
+                            <th>{{ _('Status') }}</th>
+                            <th class="text-end">{{ _('Actions') }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in staff_users %}
+                        <tr>
+                            <td>
+                                {% if auth_method == 'shibboleth' %}
+                                <span class="font-monospace">{{ row.fiscal_code_masked or '—' }}</span>
+                                {% else %}
+                                {{ row.username or '—' }}
+                                {% endif %}
+                            </td>
+                            <td>{{ row.full_name or '—' }}</td>
+                            <td>
+                                {% if row.is_care_provider_admin %}
+                                <span class="badge bg-primary">{{ _('Care provider administrator') }}</span>
+                                {% else %}
+                                <span class="badge bg-light text-dark border">{{ _('Staff') }}</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if row.is_active %}
+                                <span class="badge bg-success">{{ _('Active') }}</span>
+                                {% else %}
+                                <span class="badge bg-secondary">{{ _('Inactive') }}</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-end text-nowrap">
+                                {# Only plain staff, never themselves or other care provider administrators #}
+                                {% if not row.is_care_provider_admin and row.id != current_user_id %}
+                                <form method="post"
+                                    action="{{ url_for('care_provider_deactivate_staff_user', user_id=row.id) }}"
+                                    class="d-inline deactivate-user-form"
+                                    data-confirm="{{ _('Deactivate this user? They will no longer be able to sign in.') }}">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger"
+                                        {% if not row.is_active %}disabled{% endif %}>
+                                        <i class="fas fa-user-slash me-1"></i>{{ _('Deactivate') }}
+                                    </button>
+                                </form>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5" class="text-center text-muted py-4">{{ _('No staff users yet.') }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+{# ══════════════════════════════════════════
+   Modal — Add staff user (always a plain staff user)
+══════════════════════════════════════════ #}
+<div class="modal fade" id="addStaffUserModal" tabindex="-1"
+    aria-labelledby="addStaffUserModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form method="post" action="{{ url_for('care_provider_add_staff_user') }}" id="addStaffUserForm">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addStaffUserModalLabel">
+                        <i class="fas fa-user-plus me-2"></i>{{ _('Add staff user') }}
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                        aria-label="{{ _('Close') }}"></button>
+                </div>
+                <div class="modal-body">
+                    {% if auth_method == 'shibboleth' %}
+                    <div class="mb-3">
+                        <label class="form-label" for="add_fiscal_code">{{ _('Fiscal code') }}</label>
+                        <input type="text" class="form-control font-monospace text-uppercase" id="add_fiscal_code"
+                            name="fiscal_code" required minlength="16" maxlength="16" autocomplete="off"
+                            spellcheck="false">
+                        <div class="form-text">{{ _('The user will sign in with SPID or CIE.') }}</div>
+                    </div>
+                    <div class="mb-0">
+                        <label class="form-label" for="add_full_name">{{ _('Full name') }}</label>
+                        <input type="text" class="form-control" id="add_full_name" name="full_name"
+                            autocomplete="off">
+                        <div class="form-text">{{ _('Optional: replaced by the name from SPID/CIE at the first login.') }}</div>
+                    </div>
+                    {% else %}
+                    <div class="mb-3">
+                        <label class="form-label" for="add_username">{{ _('Username') }}</label>
+                        <input type="text" class="form-control" id="add_username" name="username"
+                            required autocomplete="username">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="add_full_name">{{ _('Full name') }}</label>
+                        <input type="text" class="form-control" id="add_full_name" name="full_name"
+                            autocomplete="name">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="add_password">{{ _('Password') }}</label>
+                        <input type="password" class="form-control" id="add_password" name="password"
+                            required minlength="8" autocomplete="new-password">
+                    </div>
+                    <div class="mb-0">
+                        <label class="form-label" for="add_confirm_password">{{ _('Confirm password') }}</label>
+                        <input type="password" class="form-control" id="add_confirm_password"
+                            name="confirm_password" required minlength="8" autocomplete="new-password">
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        {{ _('Cancel') }}
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-plus me-1"></i>{{ _('Create user') }}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Reset the add-user form when the modal is closed.
+document.getElementById('addStaffUserModal').addEventListener('hidden.bs.modal', function () {
+    document.getElementById('addStaffUserForm').reset();
+});
+
+// Ask for confirmation before submitting the deactivate form.
+document.querySelectorAll('.deactivate-user-form').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+        var msg = form.getAttribute('data-confirm') || '';
+        if (!window.confirm(msg)) {
+            e.preventDefault();
+        }
+    });
+});
+</script>
+{% endblock %}

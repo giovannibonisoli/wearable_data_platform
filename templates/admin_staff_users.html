@@ -24,6 +24,7 @@
                         <tr>
                             <th>{% if auth_method == 'shibboleth' %}{{ _('Fiscal code') }}{% else %}{{ _('Username') }}{% endif %}</th>
                             <th>{{ _('Full name') }}</th>
+                            <th>{{ _('Role') }}</th>
                             <th>{{ _('Status') }}</th>
                             <th class="text-end">{{ _('Actions') }}</th>
                         </tr>
@@ -40,6 +41,13 @@
                             </td>
                             <td>{{ row.full_name or '—' }}</td>
                             <td>
+                                {% if row.is_care_provider_admin %}
+                                <span class="badge bg-primary">{{ _('Care provider administrator') }}</span>
+                                {% else %}
+                                <span class="badge bg-light text-dark border">{{ _('Staff') }}</span>
+                                {% endif %}
+                            </td>
+                            <td>
                                 {% if row.is_active %}
                                 <span class="badge bg-success">{{ _('Active') }}</span>
                                 {% else %}
@@ -47,6 +55,25 @@
                                 {% endif %}
                             </td>
                             <td class="text-end text-nowrap">
+                                {# Role change: only the system administrator, on active users #}
+                                <form method="post"
+                                    action="{{ url_for('admin_set_staff_user_role', care_provider_id=current_care_provider_id, user_id=row.id) }}"
+                                    class="d-inline">
+                                    {% if row.is_care_provider_admin %}
+                                    <input type="hidden" name="role" value="staff">
+                                    <button type="submit" class="btn btn-sm btn-outline-secondary"
+                                        {% if not row.is_active %}disabled{% endif %}>
+                                        <i class="fas fa-user-minus me-1"></i>{{ _('Make staff') }}
+                                    </button>
+                                    {% else %}
+                                    <input type="hidden" name="role" value="care_provider_admin">
+                                    <button type="submit" class="btn btn-sm btn-outline-primary"
+                                        {% if not row.is_active %}disabled{% endif %}>
+                                        <i class="fas fa-user-shield me-1"></i>{{ _('Make care provider administrator') }}
+                                    </button>
+                                    {% endif %}
+                                </form>
+
                                 {# Reset password button — opens modal (local login only) #}
                                 {% if auth_method == 'local' %}
                                 <button type="button"
@@ -75,7 +102,7 @@
                         </tr>
                         {% else %}
                         <tr>
-                            <td colspan="4" class="text-center text-muted py-4">{{ _('No staff users yet.') }}</td>
+                            <td colspan="5" class="text-center text-muted py-4">{{ _('No staff users yet.') }}</td>
                         </tr>
                         {% endfor %}
                     </tbody>
@@ -146,6 +173,14 @@
                             name="confirm_password" required minlength="8" autocomplete="new-password">
                     </div>
                     {% endif %}
+                    <div class="mt-3">
+                        <label class="form-label" for="add_role">{{ _('Role') }}</label>
+                        <select class="form-select" id="add_role" name="role">
+                            <option value="staff" selected>{{ _('Staff') }}</option>
+                            <option value="care_provider_admin">{{ _('Care provider administrator') }}</option>
+                        </select>
+                        <div class="form-text">{{ _('A care provider administrator can also add and deactivate staff users of this care provider.') }}</div>
+                    </div>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
