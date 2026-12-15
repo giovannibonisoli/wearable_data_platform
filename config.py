@@ -97,6 +97,11 @@ EMAIL_PASSWORD = get_required_env("EMAIL_PASSWORD")
 SMTP_SERVER = get_optional_env("SMTP_SERVER", "smtp.gmail.com")
 SMTP_PORT = int(get_optional_env("SMTP_PORT", "587"))
 
+# Project contact person shown to participants in the authorization email
+CONTACT_NAME = get_required_env("CONTACT_NAME")
+CONTACT_EMAIL = get_required_env("CONTACT_EMAIL")
+CONTACT_PHONE = get_required_env("CONTACT_PHONE")
+
 
 # =============================================================================
 # Flask Configuration

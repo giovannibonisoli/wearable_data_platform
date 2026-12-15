@@ -1,6 +1,7 @@
 from typing import List, Optional
 
 from database import DeviceRepository, AuthorizationRepository
+from database.repositories.care_provider_repository import CareProviderRepository
 from database.connection import SqlalchemyConnection
 from services.integrations.oauth_provider import (
     create_api_client,
@@ -10,6 +11,7 @@ from services.integrations.oauth_provider import (
     generate_state,
     revoke_token,
 )
+from services.integrations.authorization_email import build_authorization_email
 from services.integrations.emails import send_email
 from services.result_enums import AddDeviceResult, SendAuthEmailResult, AuthGrantResult
 
@@ -33,6 +35,7 @@ class DeviceService:
         self.conn = connection_manager
         self.auth_repo = AuthorizationRepository(connection_manager)
         self.device_repo = DeviceRepository(connection_manager)
+        self.care_provider_repo = CareProviderRepository(connection_manager)
 
     def get_devices_by_care_provider(self, care_provider_id: int) -> List[dict]:
         devices = self.device_repo.get_by_care_provider(care_provider_id)
@@ -114,36 +117,10 @@ class DeviceService:
 
         auth_url = generate_auth_url(state, code_challenge)
 
-        provider_label = "Google Health"
-        email_subject = f"Autorizzazione {provider_label} - Lively Ageing"
-
-        email_html = f"""
-            <html>
-            <body>
-                <h2>Autorizzazione {provider_label}</h2>
-                <p>Ciao,</p>
-                <p>Per autorizzare l'accesso ai tuoi dati {provider_label}, clicca sul link qui sotto:</p>
-                <p><a href="{auth_url}">Autorizza {provider_label}</a></p>
-                <p>Oppure copia e incolla questo link nel tuo browser:</p>
-                <p>{auth_url}</p>
-                <br>
-                <p>Grazie,<br>Team Lively Ageing</p>
-            </body>
-            </html>
-            """
-
-        email_text = f"""
-            Autorizzazione {provider_label}
-
-            Ciao,
-
-            Per autorizzare l'accesso ai tuoi dati {provider_label}, copia e incolla questo link nel tuo browser:
-
-            {auth_url}
-
-            Grazie,
-            Team Lively Ageing
-            """
+        care_provider = self.care_provider_repo.get_by_id(device.care_provider_id)
+        email_subject, email_html, email_text = build_authorization_email(
+            care_provider.full_name, auth_url
+        )
 
         if send_email(email_address, email_subject, email_html, email_text):
             if self.auth_repo.store_pending_auth(device_id, state, code_verifier):

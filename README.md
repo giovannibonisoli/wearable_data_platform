@@ -51,6 +51,11 @@ EMAIL_PASSWORD=your-email-password
 SMTP_SERVER=smtp.gmail.com
 SMTP_PORT=587
 
+# Contact person shown in the authorization email
+CONTACT_NAME="Name Surname"
+CONTACT_EMAIL=contact@example.com
+CONTACT_PHONE="+39 000 0000000 (Mon-Fri 9-13)"
+
 # Optional
 # DB_SSLMODE=require
 ```

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-04 18:26+0100\n"
+"POT-Creation-Date: 2026-12-15 14:50+0100\n"
 "PO-Revision-Date: 2026-02-21 16:35+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: it\n"
@@ -57,7 +57,7 @@ msgstr "Modifica della password non riuscita."
 msgid "The new password must be at least 8 characters."
 msgstr "La nuova password deve contenere almeno 8 caratteri."
 
-#: app.py:588 app.py:1237 app.py:1325
+#: app.py:588 app.py:1239 app.py:1327
 msgid "Passwords do not match."
 msgstr "Le password non corrispondono."
 
@@ -69,162 +69,293 @@ msgstr "Errore durante l'aggiunta del dispositivo."
 msgid "Video not found."
 msgstr "Video non trovato."
 
-#: app.py:915
+#: app.py:917
 msgid "This device is already registered."
 msgstr "Questo dispositivo è già registrato."
 
-#: app.py:917
+#: app.py:919
 msgid "Device added successfully."
 msgstr "Dispositivo aggiunto con successo."
 
-#: app.py:919
+#: app.py:921
 msgid "Error adding device."
 msgstr "Errore durante l'aggiunta del dispositivo."
 
-#: app.py:923 app.py:1097
+#: app.py:925 app.py:1099
 msgid "An error occurred."
 msgstr "Si è verificato un errore."
 
-#: app.py:949
+#: app.py:951
 #, python-format
 msgid "Error updating device info for: %(devices)s"
 msgstr "Errore nell'aggiornamento delle informazioni per: %(devices)s"
 
-#: app.py:952
+#: app.py:954
 msgid "Device information updated successfully for all devices."
 msgstr "Informazioni dispositivo aggiornate con successo per tutti i dispositivi."
 
-#: app.py:975
+#: app.py:977
 msgid "Error sending device. Please try again."
 msgstr "Errore nell'invio del dispositivo. Riprova."
 
-#: app.py:978
+#: app.py:980
 msgid "Error storing authorization request."
 msgstr "Errore nel salvataggio della richiesta di autorizzazione."
 
-#: app.py:997 app.py:1007
+#: app.py:999 app.py:1009
 msgid "Error: Missing authorization information."
 msgstr "Errore: Informazioni di autorizzazione mancanti."
 
-#: app.py:1012
+#: app.py:1014
 msgid "Email not found."
 msgstr "Email non trovata."
 
-#: app.py:1017 app.py:1022 app.py:1027
+#: app.py:1019 app.py:1024 app.py:1029
 msgid "Error: Authorization link expired. Please request a new one."
 msgstr "Errore: Il link di autorizzazione è scaduto. Richiedine uno nuovo."
 
-#: app.py:1061
+#: app.py:1063
 msgid "Device and all its data deleted."
 msgstr "Dispositivo e tutti i suoi dati eliminati."
 
-#: app.py:1066
+#: app.py:1068
 msgid "Error while deleting the device."
 msgstr "Errore durante l'eliminazione del dispositivo."
 
-#: app.py:1080
+#: app.py:1082
 msgid "Email address is required."
 msgstr "Indirizzo mail richiesto."
 
-#: app.py:1090
+#: app.py:1092
 msgid "Email address updated successfully."
 msgstr "Dispositivo aggiunto con successo."
 
-#: app.py:1093
+#: app.py:1095
 msgid "Error updating email address."
 msgstr "Errore nella modifica dell'indirizzo mail."
 
-#: app.py:1125
+#: app.py:1127
 msgid "Care provider created."
 msgstr "ASP creata."
 
-#: app.py:1127
+#: app.py:1129
 msgid "Could not create care provider."
 msgstr "Non è stato possibile creare questa ASP."
 
-#: app.py:1140
+#: app.py:1142
 msgid "Full name is required."
 msgstr "Username richiesto."
 
-#: app.py:1148
+#: app.py:1150
 msgid "Care provider renamed."
 msgstr "ASP rinominata."
 
-#: app.py:1150
+#: app.py:1152
 msgid "A care provider with that name already exists."
 msgstr "Esiste già una ASP con questo nome."
 
-#: app.py:1152
+#: app.py:1154
 msgid "Could not rename care provider."
 msgstr "Non è stato possibile rinominare l'ASP'."
 
-#: app.py:1198
+#: app.py:1200
 msgid "Role updated."
 msgstr "Ruolo aggiornato."
 
-#: app.py:1200 app.py:1339
+#: app.py:1202 app.py:1341
 msgid "User not found."
 msgstr "Utente non trovato."
 
-#: app.py:1202
+#: app.py:1204
 msgid "Role update failed."
 msgstr "Aggiornamento del ruolo non riuscito."
 
-#: app.py:1234
+#: app.py:1236
 msgid "Username is required."
 msgstr "Username richiesto."
 
-#: app.py:1240 app.py:1328
+#: app.py:1242 app.py:1330
 msgid "The password must be at least 8 characters."
 msgstr "La nuova password deve contenere almeno 8 caratteri."
 
-#: app.py:1250
+#: app.py:1252
 msgid "Staff user created."
 msgstr "Utente staff creato"
 
-#: app.py:1252
+#: app.py:1254
 msgid "That username is already taken."
 msgstr "Questo username è già stato preso"
 
-#: app.py:1254
+#: app.py:1256
 msgid "The fiscal code is not valid."
 msgstr "Il codice fiscale non è valido."
 
-#: app.py:1256
+#: app.py:1258
 msgid "A user with that fiscal code already exists."
 msgstr "Esiste già un utente con questo codice fiscale."
 
-#: app.py:1258
+#: app.py:1260
 msgid "Could not create staff user."
 msgstr "Non è stato possibile creare l'utente staff."
 
-#: app.py:1301 app.py:1359
+#: app.py:1303 app.py:1361
 msgid "Staff user deactivated."
 msgstr "Utente staff disattivato."
 
-#: app.py:1303 app.py:1361
+#: app.py:1305 app.py:1363
 msgid "Staff user not found."
 msgstr "Utente staff non trovato."
 
-#: app.py:1305 app.py:1363
+#: app.py:1307 app.py:1365
 msgid "You cannot deactivate this staff user."
 msgstr "Non puoi disattivare questo utente staff."
 
-#: app.py:1307 app.py:1365
+#: app.py:1309 app.py:1367
 msgid "Deactivation failed."
 msgstr "Disattivazione non riuscita."
 
-#: app.py:1337
+#: app.py:1339
 msgid "Password updated."
 msgstr "Password aggiornata."
 
-#: app.py:1341
+#: app.py:1343
 msgid "You cannot change that password."
 msgstr "Non puoi modificare quella password."
 
-#: app.py:1343
+#: app.py:1345
 msgid "Password update failed."
 msgstr "Modifica della password non riuscita."
+
+#: services/integrations/authorization_email.py:18
+msgid "physical activity (for example steps and calories burned)"
+msgstr "attività fisica (per esempio passi e calorie consumate)"
+
+#: services/integrations/authorization_email.py:19
+msgid "health metrics (for example heart rate and blood oxygen)"
+msgstr ""
+"parametri di salute (per esempio battito cardiaco e ossigenazione del "
+"sangue)"
+
+#: services/integrations/authorization_email.py:20
+msgid "sleep"
+msgstr "sonno"
+
+#: services/integrations/authorization_email.py:21
+msgid "Google Health profile and settings"
+msgstr "profilo e impostazioni di Google Health"
+
+#: services/integrations/authorization_email.py:33
+#, python-format
+msgid ""
+"This email is sent as part of the %(project)s research project of the "
+"University of Modena and Reggio Emilia (UNIMORE), dedicated to active "
+"ageing."
+msgstr ""
+"L'invio di questa mail avviene nell'ambito del progetto di ricerca "
+"%(project)s dell'Università di Modena e Reggio Emilia (UNIMORE), dedicato"
+" all'invecchiamento attivo."
+
+#: services/integrations/authorization_email.py:36
+#, python-format
+msgid ""
+"You are receiving this email because %(provider)s has linked this Google "
+"account to a wearable device used in the study."
+msgstr ""
+"La ricezione di questa email è data dal fatto che %(provider)s ha "
+"associato questo account Google a un dispositivo indossabile utilizzato "
+"nello studio."
+
+#: services/integrations/authorization_email.py:39
+#, python-format
+msgid "Please contact %(provider)s or the project contact person:"
+msgstr "Contattare %(provider)s oppure il referente del progetto:"
+
+#: services/integrations/authorization_email.py:41
+msgid "Lively Ageing project (UNIMORE): connecting the wearable device"
+msgstr "Progetto Lively Ageing (UNIMORE): collegamento del dispositivo wearable"
+
+#: services/integrations/authorization_email.py:42
+msgid ""
+"To collect the data recorded by your wearable, we need authorization to "
+"access Google Health:"
+msgstr ""
+"Per poter raccogliere i dati registrati dal suo wearable è necessaria "
+"l'autorizzazione ad accedere a Google Health:"
+
+#: services/integrations/authorization_email.py:43
+msgid ""
+"The data is used only for the scientific purposes of the study. The "
+"platform can read it but not change it, and does not collect GPS "
+"location."
+msgstr ""
+"I dati servono solo per le finalità scientifiche dello studio. La "
+"piattaforma può leggerli, ma non modificarli, e non raccoglie la "
+"posizione GPS."
+
+#: services/integrations/authorization_email.py:44
+msgid "How to proceed"
+msgstr "Come procedere"
+
+#: services/integrations/authorization_email.py:45
+msgid ""
+"The button opens the Google page, where you can see the requested "
+"permissions and decide whether to grant them."
+msgstr ""
+"Il pulsante apre la pagina di Google, dove sarà possibile vedere le "
+"autorizzazioni richieste e decidere se concederle."
+
+#: services/integrations/authorization_email.py:46
+msgid ""
+"The link opens the Google page, where you can see the requested "
+"permissions and decide whether to grant them:"
+msgstr ""
+"Il link apre la pagina di Google, dove sarà possibile vedere le "
+"autorizzazioni richieste e decidere se concederle:"
+
+#: services/integrations/authorization_email.py:47
+msgid "Go to the authorization page"
+msgstr "Vai alla pagina di autorizzazione"
+
+#: services/integrations/authorization_email.py:48
+msgid ""
+"In accordance with the privacy policy, the patient can withdraw from the "
+"study at any time. This will automatically revoke the authorization to "
+"access the data and delete the data collected."
+msgstr ""
+"In accordo con la privacy policy, il paziente può revocare la propria "
+"partecipazione in qualsiasi momento, cosa che comporterà la revoca "
+"automatica dell'autorizzazione all'accesso ai dati e la cancellazione di "
+"quelli raccolti."
+
+#: services/integrations/authorization_email.py:49
+msgid "Doubts or questions?"
+msgstr "Dubbi o domande?"
+
+#: services/integrations/authorization_email.py:50
+msgid "Phone"
+msgstr "Telefono"
+
+#: services/integrations/authorization_email.py:51
+msgid "Kind regards,"
+msgstr "Cordiali saluti,"
+
+#: services/integrations/authorization_email.py:52
+msgid "The Lively Ageing team"
+msgstr "Il team Lively Ageing"
+
+#: services/integrations/authorization_email.py:53
+msgid "University of Modena and Reggio Emilia"
+msgstr "Università di Modena e Reggio Emilia"
+
+#: services/integrations/authorization_email.py:54
+msgid "Project website"
+msgstr "Sito del progetto"
+
+#: services/integrations/authorization_email.py:55 templates/base.html:188
+#: templates/base_public.html:85 templates/login.html:107
+#: templates/privacy_policy.html:3 templates/privacy_policy.html:53
+msgid "Privacy Policy"
+msgstr "Informativa sulla Privacy"
 
 #: templates/admin_care_providers.html:3 templates/admin_care_providers.html:9
 #: templates/admin_staff_users.html:117 templates/base.html:94
@@ -564,12 +695,6 @@ msgstr "Spagnolo"
 #: templates/base.html:185 templates/base_public.html:82
 msgid "All rights reserved"
 msgstr "Tutti i diritti riservati"
-
-#: templates/base.html:188 templates/base_public.html:85
-#: templates/login.html:107 templates/privacy_policy.html:3
-#: templates/privacy_policy.html:53
-msgid "Privacy Policy"
-msgstr "Informativa sulla Privacy"
 
 #: templates/base.html:191 templates/base_public.html:88
 #: templates/login.html:110 templates/terms_of_service.html:3
