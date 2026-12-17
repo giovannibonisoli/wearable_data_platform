@@ -156,9 +156,14 @@ APP_PREFIX = get_optional_env("APP_PREFIX", "").rstrip("/")
 if APP_PREFIX and not APP_PREFIX.startswith("/"):
     APP_PREFIX = f"/{APP_PREFIX}"
 
-# Lifetime of the Flask session. Users logged in through SPID/CIE are not
-# logged out when the IdP session ends (no Single Logout), so keep it short.
+# Maximum duration of the Flask session, counted from the login and not extended
+# by activity. Users logged in through SPID/CIE are not logged out when the IdP
+# session ends (no Single Logout), so keep it short.
 SESSION_LIFETIME_HOURS = int(get_optional_env("SESSION_LIFETIME_HOURS", "8"))
+
+# Send the session cookie over HTTPS only. Over plain HTTP the browser would
+# drop the cookie and login would not work: set it to false in that case.
+SESSION_COOKIE_SECURE = get_bool_env("SESSION_COOKIE_SECURE", default=IS_PRODUCTION)
 
 
 # =============================================================================

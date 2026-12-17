@@ -33,6 +33,10 @@ msgstr "Benvenuto, %(name)s!"
 msgid "Incorrect username or password."
 msgstr "Nome utente o password errati."
 
+#: app.py
+msgid "Your session has expired. Please log in again."
+msgstr "La sessione è scaduta. Effettua di nuovo l'accesso."
+
 #: app.py:407
 msgid "Your account is not authorized to access this platform."
 msgstr "Il tuo profilo non è autorizzato ad accedere a questa piattaforma."

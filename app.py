@@ -5,6 +5,7 @@ from config import (
     HOST,
     PORT,
     SECRET_KEY,
+    SESSION_COOKIE_SECURE,
     SESSION_LIFETIME_HOURS,
     SHIB_FISCAL_CODE_HEADERS,
     SHIB_GIVEN_NAME_HEADERS,
@@ -51,6 +52,7 @@ from services.result_enums import (
 import os
 import calendar
 import logging
+import time
 
 class PrefixMiddleware:
     def __init__(self, wsgi_app, prefix=''):
@@ -80,6 +82,8 @@ if AUTH_METHOD == 'shibboleth':
 
 app.secret_key = SECRET_KEY
 app.config['PERMANENT_SESSION_LIFETIME'] = timedelta(hours=SESSION_LIFETIME_HOURS)
+app.config['SESSION_COOKIE_SECURE'] = SESSION_COOKIE_SECURE
+app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
 
 app.config["SQLALCHEMY_DATABASE_URI"] = SQLALCHEMY_DATABASE_URI
 app.config["SQLALCHEMY_ENGINE_OPTIONS"] = SQLALCHEMY_ENGINE_OPTIONS
@@ -162,22 +166,77 @@ login_manager.login_view = 'login'  # Route for starting session
 
 # User Model
 class User(UserMixin):
-    def __init__(self, id):
+    def __init__(self, id, role=None):
         self.id = id
+        self.role = role
 
 # Load user
 @login_manager.user_loader
 def load_user(user_id):
     # Checked on every request: a user deactivated by the admin loses access
-    # immediately, not only when the session expires.
+    # immediately, not only when the session expires. The role is read here too,
+    # and require_login copies it into the session.
     try:
         uid = int(user_id)
     except (TypeError, ValueError):
         return None
     with ConnectionManager() as conn:
-        if not StaffUserService(conn).is_active_user(uid):
+        staff_user_service = StaffUserService(conn)
+        if not staff_user_service.is_active_user(uid):
             return None
-    return User(user_id)
+        role = staff_user_service.get_role_for_user(uid)
+    return User(user_id, role)
+
+
+def _start_session(user_data, display_name):
+    """Open a new Flask session for the user, keeping only the chosen language."""
+    language = session.get('language')
+    session.clear()
+    if language:
+        session['language'] = language
+
+    login_user(User(user_data['id'], user_data['role']))
+    session.permanent = True
+    session['login_at'] = int(time.time())  # see _session_expired
+    session['user_id'] = user_data['id']
+    session['username'] = display_name
+    session['role'] = user_data['role']
+
+
+def _session_expired():
+    """
+    True when SESSION_LIFETIME_HOURS have passed since the login. Checked here
+    because Flask renews the cookie on every request, so its own expiration
+    only covers inactivity.
+    """
+    login_at = session.get('login_at')
+    return login_at is None or time.time() - login_at >= SESSION_LIFETIME_HOURS * 3600
+
+
+def _end_session(reason):
+    """Log the logout, close the session and return the redirect to the login page."""
+    user_id = int(current_user.id)
+    with ConnectionManager() as conn:
+        AuditService(conn).log_event(
+            actor_id=user_id,
+            actor_role=session.get('role', 'UNKNOWN'),
+            action='LOGOUT',
+            resource_type='session',
+            resource_id=user_id,
+            outcome='success',
+            details={'method': reason},
+            ip_address=request.remote_addr,
+            user_agent=request.headers.get('User-Agent')
+        )
+
+    logout_user()
+    for k in ('user_id', 'username', 'role', 'login_at'):
+        session.pop(k, None)
+    if AUTH_METHOD == 'shibboleth':
+        # Also end the Shibboleth SP session, otherwise the next click on
+        # "login" would silently reopen the app with the same identity.
+        return redirect(_shib_logout_url())
+    return redirect(url_for('login'))
 
 
 def admin_required(view):
@@ -285,12 +344,7 @@ def login():
             user_data = staff_user_service.check_user(username, password)
 
             if user_data:
-                user = User(user_data['id'])
-                login_user(user)
-
-                session['user_id'] = user_data['id']
-                session['username'] = user_data['username']
-                session['role'] = user_data['role']
+                _start_session(user_data, user_data['username'])
 
                 with ConnectionManager() as conn:
                     audit_service = AuditService(conn)
@@ -410,17 +464,7 @@ def shib_login():
         # Drop the SP session so the user can retry with another identity.
         return redirect(_shib_logout_url())
 
-    # New Flask session (avoid session fixation), keeping the chosen language.
-    language = session.get('language')
-    session.clear()
-    if language:
-        session['language'] = language
-
-    login_user(User(user_data['id']))
-    session.permanent = True  # expires after SESSION_LIFETIME_HOURS
-    session['user_id'] = user_data['id']
-    session['username'] = user_data['full_name'] or user_data['username'] or ''
-    session['role'] = user_data['role']
+    _start_session(user_data, user_data['full_name'] or user_data['username'] or '')
 
     _log_login_event(user_data['id'], user_data['role'], 'success', {'method': 'shibboleth'})
 
@@ -434,31 +478,7 @@ def shib_login():
 @app.route('/logout')
 @login_required
 def logout():
-    user_id = session.get('user_id')
-    user_role = session.get('role', 'UNKNOWN')
-
-    with ConnectionManager() as conn:
-        audit_service = AuditService(conn)
-        audit_service.log_event(
-            actor_id=user_id or 0,
-            actor_role=user_role,
-            action='LOGOUT',
-            resource_type='session',
-            resource_id=user_id,
-            outcome='success',
-            details={'method': 'user_initiated'},
-            ip_address=request.remote_addr,
-            user_agent=request.headers.get('User-Agent')
-        )
-
-    logout_user()
-    for k in ('user_id', 'username', 'role'):
-        session.pop(k, None)
-    if AUTH_METHOD == 'shibboleth':
-        # Also end the Shibboleth SP session, otherwise the next click on
-        # "login" would silently reopen the app with the same identity.
-        return redirect(_shib_logout_url())
-    return redirect(url_for('login'))
+    return _end_session('user_initiated')
 
 
 @app.before_request
@@ -477,17 +497,20 @@ def require_login():
     if not current_user.is_authenticated and request.endpoint not in public_endpoints:
         return redirect(url_for('login'))
 
-    if current_user.is_authenticated and session.get('role') is None:
-        with ConnectionManager() as conn:
-            staff_user_service = StaffUserService(conn)
-            role = staff_user_service.get_role_for_user(int(current_user.id))
-        if role:
-            session['role'] = role
-        else:
-            logout_user()
-            for k in ('user_id', 'username', 'role'):
-                session.pop(k, None)
-            return redirect(url_for('login'))
+    if not current_user.is_authenticated:
+        return
+
+    # Public endpoints are skipped: the Google callback must never be
+    # interrupted, and they only lead to protected pages, checked here.
+    # Logout ends the session anyway.
+    if request.endpoint not in public_endpoints + ['logout'] and _session_expired():
+        response = _end_session('session_expired')
+        flash(gettext('Your session has expired. Please log in again.'), 'info')
+        return response
+
+    # A role changed in the database applies from the next request.
+    if session.get('role') != current_user.role:
+        session['role'] = current_user.role
 
 # Route: Public Landing Page 
 @app.route('/')
@@ -729,8 +752,6 @@ def device_list():
                 elif device_data["auth_status"] == 'AUTHORIZED':
                     data_reception_status, data_reception_details = device_stats_service.get_device_sync_data(device_data["id"])
                     device_usage_details = device_stats_service.get_last_device_usage_statistics(device_data["id"], timedelta(days=7))
-
-
 
 
                 final_devices_data.append({

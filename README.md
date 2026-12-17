@@ -58,6 +58,11 @@ CONTACT_PHONE="+39 000 0000000 (Mon-Fri 9-13)"
 
 # Optional
 # DB_SSLMODE=require
+# Maximum session duration in hours, counted from the login
+# SESSION_LIFETIME_HOURS=8
+# Session cookie over HTTPS only (default: true when FLASK_ENV=production).
+# Set it to false if the app is served over plain HTTP.
+# SESSION_COOKIE_SECURE=true
 ```
 
 ## Running
