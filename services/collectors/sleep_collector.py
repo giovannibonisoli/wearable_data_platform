@@ -227,13 +227,12 @@ class SleepCollectorService(BaseCollector):
 
     def _process_one_device(self, device: DeviceModel) -> str:
         participant_id = device.participant_id
-        email_address = device.email_address
 
-        logger.info(f"Processing sleep logs for participant {participant_id} ({email_address})")
+        logger.info(f"Processing sleep logs for participant {participant_id}")
 
         access_token, refresh_token = self.device_repo.get_tokens(participant_id)
         if not access_token or not refresh_token:
-            logger.warning(f"No tokens for participant {participant_id} ({email_address})")
+            logger.warning(f"No tokens for participant {participant_id}")
             return CollectorResult.ERROR.value
 
         last_date = device.sleep_checkpoint
@@ -249,7 +248,7 @@ class SleepCollectorService(BaseCollector):
         end_date = device.last_synch.date() - timedelta(days=1)
 
         if start_date > end_date:
-            logger.info(f"Participant {participant_id} ({email_address}) is up to date for sleep")
+            logger.info(f"Participant {participant_id} is up to date for sleep")
             return CollectorResult.SUCCESS.value
 
         client = create_api_client(
@@ -307,6 +306,6 @@ class SleepCollectorService(BaseCollector):
                 return CollectorResult.ERROR.value
 
         logger.info(
-            f"Completed sleep for participant {participant_id} ({email_address}) up to {end_date}"
+            f"Completed sleep for participant {participant_id} up to {end_date}"
         )
         return CollectorResult.SUCCESS.value

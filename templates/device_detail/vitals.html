@@ -19,7 +19,7 @@
 {% set res_labels = {'minute': _('Per minute'), 'hour': _('Per hour'), 'day': _('Per day'), 'sample': _('Per sample')} %}
 
 {% macro vitals_url(metric, start, end, res) -%}
-    {{ url_for('device_detail_section', device_id=device.id, section='vitals', metric=metric, start=start, end=end, res=res) }}
+    {{ url_for('device_detail_section', participant_id=device.participant_id, section='vitals', metric=metric, start=start, end=end, res=res) }}
 {%- endmacro %}
 
 {# Point label: date and/or time, e.g. "Tue 24 Nov", "14:00", "Tue 24 Nov 14:00" #}
@@ -89,7 +89,7 @@
                 <!-- Date range (max {{ max_range_months }} months). On Apply, the date edited
                      last is corrected if the range is invalid (static/js/date_range_form.js). -->
                 <form method="get" id="vitalsRange" data-date-range class="d-flex flex-wrap align-items-center gap-2 date-range-form"
-                      action="{{ url_for('device_detail_section', device_id=device.id, section='vitals') }}"
+                      action="{{ url_for('device_detail_section', participant_id=device.participant_id, section='vitals') }}"
                       data-today="{{ today.isoformat() }}" data-max-months="{{ max_range_months }}" novalidate>
                     <input type="hidden" name="metric" value="{{ m }}">
                     <input type="hidden" name="adjusted" value="">

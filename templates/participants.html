@@ -59,6 +59,17 @@
                                         <i class="fas fa-trash me-1"></i>{{ _('Delete') }}
                                     </button>
                                 </form>
+                                {% elif can_remove_used %}
+                                <button type="button" class="btn btn-sm btn-outline-secondary remove-btn"
+                                    data-bs-toggle="modal" data-bs-target="#removeModal"
+                                    data-code="{{ row.code }}" data-url="{{ row.anonymize_url }}" data-action="anonymize">
+                                    <i class="fas fa-user-secret me-1"></i>{{ _('Anonymize') }}
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline-danger remove-btn"
+                                    data-bs-toggle="modal" data-bs-target="#removeModal"
+                                    data-code="{{ row.code }}" data-url="{{ row.erase_url }}" data-action="erase">
+                                    <i class="fas fa-trash me-1"></i>{{ _('Delete with data') }}
+                                </button>
                                 {% endif %}
                             </td>
                         </tr>
@@ -136,10 +147,54 @@
         </div>
     </div>
 </div>
+
+{% if can_remove_used %}
+{# ── Modal: anonymize / delete with data (texts and action chosen via JS) ── #}
+<div class="modal fade" id="removeModal" tabindex="-1" aria-labelledby="removeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form method="post" id="removeForm" action="">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="removeModalLabel">
+                        <i class="fas fa-exclamation-triangle me-2"></i><span data-for="anonymize">{{ _('Anonymize participant') }}</span><span data-for="erase">{{ _('Delete participant and data') }}</span>
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ _('Close') }}"></button>
+                </div>
+                <div class="modal-body">
+                    <p data-for="anonymize">{{ _('The device, the code and the link with the care provider will be removed. The collected data will be kept, but nobody will be able to tell whose it is.') }}</p>
+                    <p data-for="erase">{{ _('The participant, the device and all the collected data will be permanently deleted.') }}</p>
+                    <p class="text-danger fw-bold">{{ _('This action cannot be undone.') }}</p>
+                    <label class="form-label" for="confirm_code">{{ _('To confirm, type the code') }} <span class="font-monospace fw-bold" id="removeCode"></span></label>
+                    <input type="text" class="form-control font-monospace" id="confirm_code" name="confirm_code"
+                        required autocomplete="off" spellcheck="false">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ _('Cancel') }}</button>
+                    <button type="submit" class="btn btn-danger">
+                        <span data-for="anonymize">{{ _('Anonymize') }}</span><span data-for="erase">{{ _('Delete with data') }}</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endif %}
 {% endblock %}
 
 {% block extra_js %}
 <script>
+document.querySelectorAll('.remove-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+        var action = this.getAttribute('data-action');
+        document.getElementById('removeForm').reset();
+        document.getElementById('removeForm').action = this.getAttribute('data-url');
+        document.getElementById('removeCode').textContent = this.getAttribute('data-code');
+        document.querySelectorAll('#removeModal [data-for]').forEach(function (el) {
+            el.hidden = el.getAttribute('data-for') !== action;
+        });
+    });
+});
+
 document.querySelectorAll('.rename-code-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
         document.getElementById('renameCodeForm').action = this.getAttribute('data-url');

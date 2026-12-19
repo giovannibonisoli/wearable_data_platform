@@ -17,7 +17,7 @@
                 </span>
                 {% if night_selected %}
                 <a class="btn btn-range"
-                   href="{{ url_for('device_detail_section', device_id=device.id, section='sleep',
+                   href="{{ url_for('device_detail_section', participant_id=device.participant_id, section='sleep',
                                     start=sleep_trend.days[0].date.isoformat(), end=sleep_trend.days[-1].date.isoformat()) }}">
                     <i class="bi bi-arrow-counterclockwise me-1"></i>{{ _('Back to last session') }}
                 </a>
@@ -133,7 +133,7 @@
                 <!-- Date range (max {{ max_range_months }} months), same behaviour as the vital
                      signs chart (static/js/date_range_form.js) -->
                 <form method="get" data-date-range class="d-flex flex-wrap align-items-center gap-2 date-range-form"
-                      action="{{ url_for('device_detail_section', device_id=device.id, section='sleep') }}"
+                      action="{{ url_for('device_detail_section', participant_id=device.participant_id, section='sleep') }}"
                       data-today="{{ today.isoformat() }}" data-max-months="{{ max_range_months }}" novalidate>
                     <input type="hidden" name="adjusted" value="">
                     <label class="date-range-label" for="sleepStart">{{ _('From') }}</label>
@@ -189,7 +189,7 @@
                                 {# Click: show this night in the card above (keeping the range).
                                    The night shown there is highlighted. #}
                                 <a class="trend-bar{% if sn and d.date == sn.night %} selected{% endif %}" style="height: {{ d.height }}%"
-                                   href="{{ url_for('device_detail_section', device_id=device.id, section='sleep', start=start_iso, end=end_iso, night=d.date.isoformat()) }}"
+                                   href="{{ url_for('device_detail_section', participant_id=device.participant_id, section='sleep', start=start_iso, end=end_iso, night=d.date.isoformat()) }}"
                                    aria-label="{{ _('Show the night of %(day)s', day=day_label) }}"
                                    data-v="{{ hm(d.minutes) }} {{ _('asleep') }}"
                                    data-t="{{ day_label }}{% if d.bed_time %} · {{ d.bed_time.strftime('%H:%M') }} → {{ d.wake_time.strftime('%H:%M') }}{% endif %}{% if d.nap_minutes %} · {{ _('naps') }} {{ hm(d.nap_minutes) }}{% endif %}"></a>

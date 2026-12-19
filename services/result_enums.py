@@ -94,3 +94,4 @@ class UpdateParticipantResult(Enum):
     INVALID_CODE = "invalid_code"
     CODE_EXISTS = "code_exists"
     IN_USE = "in_use"
+    CONFIRMATION_MISMATCH = "confirmation_mismatch"

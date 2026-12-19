@@ -297,7 +297,7 @@ def audit_log(action, resource_type):
 
             actor_id = int(current_user.id)
             actor_role = session.get('role', 'UNKNOWN')
-            resource_id = kwargs.get('participant_id') or kwargs.get('device_id') or kwargs.get('care_provider_id') or kwargs.get('user_id')
+            resource_id = kwargs.get('participant_id') or kwargs.get('care_provider_id') or kwargs.get('user_id')
 
             outcome = 'success'
             if hasattr(result, 'status_code'):
@@ -752,12 +752,13 @@ def device_list():
                    device_data["auth_status"] = "REAUTH_REQUIRED"
                     
                 elif device_data["auth_status"] == 'AUTHORIZED':
-                    data_reception_status, data_reception_details = device_stats_service.get_device_sync_data(device_data["id"])
-                    device_usage_details = device_stats_service.get_last_device_usage_statistics(device_data["id"], timedelta(days=7))
+                    data_reception_status, data_reception_details = device_stats_service.get_device_sync_data(device_data["participant_id"])
+                    device_usage_details = device_stats_service.get_last_device_usage_statistics(device_data["participant_id"], timedelta(days=7))
 
 
                 final_devices_data.append({
-                        "id": device_data["id"],
+                        "participant_id": device_data["participant_id"],
+                        "participant_code": device_data["participant_code"],
                         "email_address": device_data["email_address"],
                         "auth_status": device_data["auth_status"],
                         "device_type": device_data["device_type"],
@@ -766,7 +767,9 @@ def device_list():
                         "device_usage_details": device_usage_details
                     })
                 
-            return render_template('device_list.html', devices=final_devices_data, tutorial_videos=load_video_tutorials(get_locale(), 'device_list'))
+            return render_template('device_list.html', devices=final_devices_data,
+                                   linkable_participants=ParticipantService(conn).get_linkable_participants(user_info['care_provider_id']),
+                                   tutorial_videos=load_video_tutorials(get_locale(), 'device_list'))
                 
         except Exception as e:
             app.logger.error(f"Error retrieving devices: {e}")
@@ -817,8 +820,8 @@ def _chart_date_range(start_arg, end_arg, today):
     return start, end, adjusted
 
 
-def _render_device_detail(device_id, section):
-    """Load a device owned by the current staff user's care provider and render one detail section."""
+def _render_device_detail(participant_id, section):
+    """Load the device of a participant of the current staff user's care provider and render one detail section."""
     context = {}
 
     with ConnectionManager() as conn:
@@ -826,7 +829,7 @@ def _render_device_detail(device_id, section):
         device_service = DeviceService(conn)
 
         user_info = staff_user_service.get_user_info(int(current_user.id))
-        device = device_service.get_device_for_care_provider(device_id, user_info['care_provider_id'])
+        device = device_service.get_device_for_care_provider(participant_id, user_info['care_provider_id'])
 
         if device is None:
             abort(404)
@@ -836,10 +839,10 @@ def _render_device_detail(device_id, section):
             if days not in HEATMAP_RANGE_DAYS:
                 days = HEATMAP_RANGE_DAYS[0]
             stats_service = DeviceStatisticsService(conn)
-            context['coverage'] = stats_service.get_hourly_coverage(device_id, days)
+            context['coverage'] = stats_service.get_hourly_coverage(participant_id, days)
             # Same alerts as the device list badges; only meaningful for authorized devices
             context['collection_alerts'] = (
-                stats_service.get_collection_alerts(device_id) if device['auth_status'] == 'AUTHORIZED' else None
+                stats_service.get_collection_alerts(participant_id) if device['auth_status'] == 'AUTHORIZED' else None
             )
             context['coverage_days'] = days
             context['coverage_range_options'] = HEATMAP_RANGE_DAYS
@@ -856,7 +859,7 @@ def _render_device_detail(device_id, section):
             stats_service = DeviceStatisticsService(conn)
             # res: chart resolution (validated by the service; invalid -> default)
             context['series'] = stats_service.get_vital_series(
-                device_id, metric, start_date, end_date, resolution=request.args.get('res')
+                participant_id, metric, start_date, end_date, resolution=request.args.get('res')
             )
 
             # Summary card: fixed to the 7 days ending on the last sync day, independent
@@ -866,7 +869,7 @@ def _render_device_detail(device_id, section):
             else:
                 summary_end = today
             context['summary_series'] = stats_service.get_vital_series(
-                device_id, metric, summary_end - timedelta(days=6), summary_end
+                participant_id, metric, summary_end - timedelta(days=6), summary_end
             )
             context['vital_metrics'] = VITAL_METRICS
             context['today'] = today
@@ -885,11 +888,11 @@ def _render_device_detail(device_id, section):
                 night = None
 
             stats_service = DeviceStatisticsService(conn)
-            context['sleep_night'] = stats_service.get_sleep_night(device_id, night)
+            context['sleep_night'] = stats_service.get_sleep_night(participant_id, night)
             context['night_selected'] = night is not None
             # Trend: the From/To range chosen by the user
             context['sleep_trend'] = stats_service.get_sleep_trend(
-                device_id, (end_date - start_date).days + 1, end_day=end_date
+                participant_id, (end_date - start_date).days + 1, end_day=end_date
             )
             context['today'] = today
             context['max_range_months'] = CHART_MAX_RANGE_MONTHS
@@ -897,20 +900,20 @@ def _render_device_detail(device_id, section):
     return render_template(f'device_detail/{section}.html', device=device, active_section=section, **context)
 
 
-@app.route('/devices/<int:device_id>')
+@app.route('/devices/<int:participant_id>')
 @login_required
 @staff_user_required
-def device_detail(device_id):
-    return redirect(url_for('device_detail_section', device_id=device_id, section=DEVICE_DETAIL_SECTIONS[0]))
+def device_detail(participant_id):
+    return redirect(url_for('device_detail_section', participant_id=participant_id, section=DEVICE_DETAIL_SECTIONS[0]))
 
 
-@app.route('/devices/<int:device_id>/<section>')
+@app.route('/devices/<int:participant_id>/<section>')
 @login_required
 @staff_user_required
-def device_detail_section(device_id, section):
+def device_detail_section(participant_id, section):
     if section not in DEVICE_DETAIL_SECTIONS:
         abort(404)
-    return _render_device_detail(device_id, section)
+    return _render_device_detail(participant_id, section)
 
 
 @app.route('/add_device', methods=['POST'])
@@ -923,7 +926,8 @@ def add_device():
     """
     try:
         
-        email_address = request.form['emailAddress']
+        email_address = request.form['emailAddress'].strip()
+        participant_id = request.form.get('participant_id', type=int)
         
         with ConnectionManager() as conn:
             staff_user_service = StaffUserService(conn)
@@ -933,13 +937,17 @@ def add_device():
             user_info = staff_user_service.get_user_info(user_id)
             care_provider_id = user_info['care_provider_id']
             
-            result = device_service.add_new_device(care_provider_id, email_address)
+            result = device_service.add_new_device(care_provider_id, participant_id, email_address)
             
 
             if result == AddDeviceResult.ALREADY_EXISTS:
                 flash(gettext('This device is already registered.'), 'warning')
             elif result == AddDeviceResult.ADDED:
                 flash(gettext('Device added successfully.'), 'success')
+            elif result == AddDeviceResult.PARTICIPANT_NOT_FOUND:
+                flash(gettext('Choose a participant code from the list.'), 'danger')
+            elif result == AddDeviceResult.PARTICIPANT_HAS_DEVICE:
+                flash(gettext('This participant already has a device.'), 'warning')
             else:
                 flash(gettext('Error adding device.'), 'danger')
                 
@@ -970,7 +978,7 @@ def update_devices_info():
         errors = device_service.update_devices_info_by_care_provider(care_provider_id)
 
         if len(errors) > 0:
-            app.logger.error(f"Error while updating info for devices linked to {', '.join(errors)}")
+            app.logger.error(f"Could not update the info of {len(errors)} devices")
             flash(gettext('Error updating device info for: %(devices)s', devices=', '.join(errors)), 'danger')
         else:
             app.logger.info(f"Info regarding all the devices have been successfully updated")
@@ -984,22 +992,26 @@ def update_devices_info():
 @staff_user_required
 def send_auth_request():
     """Generate authorization url and send it by email"""
-    device_id = request.form.get('deviceIdAuth')
+    participant_id = request.form.get('participant_id', type=int)
 
     with ConnectionManager() as conn:
         device_service = DeviceService(conn)
 
-        email_address, result = device_service.send_authorization_email(device_id)
+        user_info = StaffUserService(conn).get_user_info(int(current_user.id))
+        email_address, result = device_service.send_authorization_email(participant_id, user_info['care_provider_id'])
+
+        if result == SendAuthEmailResult.DEVICE_NOT_FOUND:
+            abort(404)
 
         if result == SendAuthEmailResult.SUCCESS:
-            app.logger.info(f"Authorization request successfully sent to {email_address} linked to device {device_id}")
+            app.logger.info(f"Authorization request successfully sent for participant {participant_id}")
             return render_template('auth_email_sent_confirmation.html', email_address=email_address)
 
         elif result == SendAuthEmailResult.EMAIL_SENDING_ERROR:
-            app.logger.error(f"Error sending authorization request to {email_address} linked to device {device_id}")
+            app.logger.error(f"Error sending authorization request for participant {participant_id}")
             flash(gettext('Error sending device. Please try again.'), 'danger')
         else:
-            app.logger.error(f"Error storing authorization request in db for {email_address} linked to device {device_id}")
+            app.logger.error(f"Error storing authorization request in db for participant {participant_id}")
             flash(gettext('Error storing authorization request.'), 'danger')
 
     return redirect(url_for('device_list'))
@@ -1067,37 +1079,37 @@ def callback():
                                     link_date=datetime.now().strftime('%d/%m/%Y %H:%M'))
 
 
-@app.route('/delete_device/<int:device_id>', methods=['POST'])
+@app.route('/delete_device/<int:participant_id>', methods=['POST'])
 @login_required
 @staff_user_required
 @audit_log('DELETE', 'device')
-def delete_device(device_id):
-    """Permanently delete a device and all of its collected data."""
+def delete_device(participant_id):
+    """Delete a participant's device, keeping the data collected so far."""
     try:
         with ConnectionManager() as conn:
             staff_user_service = StaffUserService(conn)
             device_service = DeviceService(conn)
 
             user_info = staff_user_service.get_user_info(int(current_user.id))
-            if not device_service.delete_device(device_id, user_info['care_provider_id']):
+            if not device_service.delete_device(participant_id, user_info['care_provider_id']):
                 abort(404)
 
-        app.logger.info(f"Device {device_id} and its data deleted.")
-        flash(gettext('Device and all its data deleted.'), 'success')
+        app.logger.info(f"Device of participant {participant_id} deleted, data kept.")
+        flash(gettext('Device deleted. The data collected so far has been kept.'), 'success')
     except HTTPException:
         raise
     except Exception as e:
-        app.logger.error(f"Error deleting device {device_id}: {e}")
+        app.logger.error(f"Error deleting device of participant {participant_id}: {e}")
         flash(gettext('Error while deleting the device.'), 'danger')
 
     return redirect(url_for('device_list'))
 
 
-@app.route('/rename_device_email/<int:device_id>', methods=['POST'])
+@app.route('/rename_device_email/<int:participant_id>', methods=['POST'])
 @login_required
 @staff_user_required
 @audit_log('UPDATE', 'device')
-def rename_device_email(device_id):
+def rename_device_email(participant_id):
     """Rename the email address of an inserted (not yet authorized) device."""
     new_email = (request.form.get('newEmailAddress') or '').strip()
 
@@ -1108,13 +1120,14 @@ def rename_device_email(device_id):
     try:
         with ConnectionManager() as conn:
             device_service = DeviceService(conn)
-            result = device_service.rename_device_email(device_id, new_email)
+            user_info = StaffUserService(conn).get_user_info(int(current_user.id))
+            result = device_service.rename_device_email(participant_id, user_info['care_provider_id'], new_email)
 
             if result:
-                app.logger.info(f"Device {device_id} email renamed to {new_email}.")
+                app.logger.info(f"Device email renamed for participant {participant_id}.")
                 flash(gettext('Email address updated successfully.'), 'success')
             else:
-                app.logger.error(f"Failed to rename email for device {device_id}.")
+                app.logger.error(f"Failed to rename device email for participant {participant_id}.")
                 flash(gettext('Error updating email address.'), 'danger')
 
     except Exception as e:
@@ -1404,8 +1417,11 @@ def _render_participants(care_provider_id, endpoint_prefix, /, **url_args):
             abort(404)
         participants = ParticipantService(conn).get_participants(care_provider_id)
 
+    # Anonymizing and deleting collected data: system administrator only.
+    can_remove_used = endpoint_prefix == 'admin'
+    actions = ('rename', 'delete') + (('anonymize', 'erase') if can_remove_used else ())
     for row in participants:
-        for action in ('rename', 'delete'):
+        for action in actions:
             row[f'{action}_url'] = url_for(
                 f'{endpoint_prefix}_{action}_participant', participant_id=row['id'], **url_args
             )
@@ -1415,6 +1431,7 @@ def _render_participants(care_provider_id, endpoint_prefix, /, **url_args):
         participants=participants,
         care_provider_name=care_provider['full_name'],
         add_url=url_for(f'{endpoint_prefix}_add_participants', **url_args),
+        can_remove_used=can_remove_used,
     )
 
 
@@ -1452,6 +1469,8 @@ def _flash_participant_result(result, success_message):
         flash(gettext('The code is not valid.'), 'danger')
     elif result == UpdateParticipantResult.CODE_EXISTS:
         flash(gettext('This code already exists.'), 'warning')
+    elif result == UpdateParticipantResult.CONFIRMATION_MISMATCH:
+        flash(gettext('Nothing was changed: the code you typed does not match.'), 'danger')
     else:
         flash(gettext('This code is already in use: it cannot be changed or deleted.'), 'danger')
 
@@ -1501,6 +1520,34 @@ def admin_rename_participant(care_provider_id, participant_id):
 @audit_log('DELETE', 'participant')
 def admin_delete_participant(care_provider_id, participant_id):
     _delete_participant(care_provider_id, participant_id)
+    return redirect(url_for('admin_participants', care_provider_id=care_provider_id))
+
+
+@app.route('/admin/<int:care_provider_id>/participants/<int:participant_id>/anonymize', methods=['POST'])
+@login_required
+@admin_required
+@audit_log('ANONYMIZE', 'participant')
+def admin_anonymize_participant(care_provider_id, participant_id):
+    """Irreversible: drop device, code and care provider, keep the data."""
+    with ConnectionManager() as conn:
+        result = ParticipantService(conn).anonymize(
+            care_provider_id, participant_id, request.form.get('confirm_code') or ''
+        )
+    _flash_participant_result(result, gettext('Participant anonymized.'))
+    return redirect(url_for('admin_participants', care_provider_id=care_provider_id))
+
+
+@app.route('/admin/<int:care_provider_id>/participants/<int:participant_id>/erase', methods=['POST'])
+@login_required
+@admin_required
+@audit_log('DELETE_WITH_DATA', 'participant')
+def admin_erase_participant(care_provider_id, participant_id):
+    """Irreversible: delete the participant, the device and all the collected data."""
+    with ConnectionManager() as conn:
+        result = ParticipantService(conn).delete_with_data(
+            care_provider_id, participant_id, request.form.get('confirm_code') or ''
+        )
+    _flash_participant_result(result, gettext('Participant and all their data deleted.'))
     return redirect(url_for('admin_participants', care_provider_id=care_provider_id))
 
 

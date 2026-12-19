@@ -1,8 +1,9 @@
 import re
 from typing import Dict, List
 
-from database import ParticipantRepository
+from database import DeviceRepository, ParticipantRepository
 from database.connection import SqlalchemyConnection
+from services.device_service import revoke_google_access
 from services.fiscal_code import is_valid_fiscal_code, normalize_fiscal_code
 from services.result_enums import AddParticipantsResult, UpdateParticipantResult
 
@@ -28,6 +29,7 @@ class ParticipantService:
 
     def __init__(self, connection_manager: SqlalchemyConnection):
         self.participant_repo = ParticipantRepository(connection_manager)
+        self.device_repo = DeviceRepository(connection_manager)
 
     def get_participants(self, care_provider_id: int) -> List[Dict]:
         rows = self.participant_repo.get_with_devices_by_care_provider(care_provider_id)
@@ -41,6 +43,12 @@ class ParticipantService:
             # A used code says whose the data is: it can no longer be changed.
             "is_unused": device is None and participant.id not in with_data,
         } for participant, device in rows]
+
+    def get_linkable_participants(self, care_provider_id: int) -> List[Dict]:
+        """Participants without a device. has_data: they had one, since removed."""
+        rows = self.participant_repo.get_without_device_by_care_provider(care_provider_id)
+        with_data = self.participant_repo.get_ids_with_data([p.id for p in rows])
+        return [{"id": p.id, "code": p.code, "has_data": p.id in with_data} for p in rows]
 
     def add_codes(self, care_provider_id: int, text: str) -> tuple[AddParticipantsResult, Dict]:
         """
@@ -98,6 +106,25 @@ class ParticipantService:
         if self.participant_repo.delete_unused(participant_id):
             return UpdateParticipantResult.SUCCESS
         return UpdateParticipantResult.IN_USE
+
+    def anonymize(self, care_provider_id: int, participant_id: int, confirm_code: str) -> UpdateParticipantResult:
+        """
+        Irreversible. Removes device, code and care provider; the data stays,
+        under the internal id only. confirm_code must be the participant's code.
+        """
+        return self._remove(care_provider_id, participant_id, confirm_code, self.participant_repo.anonymize)
+
+    def delete_with_data(self, care_provider_id: int, participant_id: int, confirm_code: str) -> UpdateParticipantResult:
+        """Irreversible. Deletes participant, device and all the collected data."""
+        return self._remove(care_provider_id, participant_id, confirm_code, self.participant_repo.delete_with_data)
+
+    def _remove(self, care_provider_id, participant_id, confirm_code, operation) -> UpdateParticipantResult:
+        if not self._is_owned(care_provider_id, participant_id):
+            return UpdateParticipantResult.NOT_FOUND
+        if confirm_code.strip() != self.participant_repo.get_by_id(participant_id).code:
+            return UpdateParticipantResult.CONFIRMATION_MISMATCH
+        revoke_google_access(self.device_repo, participant_id)
+        return UpdateParticipantResult.SUCCESS if operation(participant_id) else UpdateParticipantResult.NOT_FOUND
 
     def _is_owned(self, care_provider_id: int, participant_id: int) -> bool:
         participant = self.participant_repo.get_by_id(participant_id)

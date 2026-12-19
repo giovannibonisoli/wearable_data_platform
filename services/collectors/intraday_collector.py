@@ -62,7 +62,7 @@ class IntradayCollectorService(BaseCollector):
             )
 
             if rate_limited:
-                logger.warning(f"Rate limit hit for {device.email_address} on {data_type}")
+                logger.warning(f"Rate limit hit for participant {device.participant_id} on {data_type}")
                 return False, True
 
             dataset = client._to_intraday_dataset(resp, gtype, value_field, scale)
@@ -120,7 +120,7 @@ class IntradayCollectorService(BaseCollector):
             self.device_repo.update_intraday_checkpoint(device.participant_id, timestamp)
 
         if total_points > 0:
-            logger.info(f"Collected {total_points} intraday points for {device.email_address} on {date_str}")
+            logger.info(f"Collected {total_points} intraday points for participant {device.participant_id} on {date_str}")
             return True, False
         else:
             # Avoid getting stuck on the same day when the provider has no points in the
@@ -128,14 +128,13 @@ class IntradayCollectorService(BaseCollector):
             # the end of the current collection window so next cycle can advance.
             self.device_repo.update_intraday_checkpoint(device.participant_id, window_end)
             logger.info(
-                f"No intraday points in remaining window for {device.email_address} on {date_str}; "
+                f"No intraday points in remaining window for participant {device.participant_id} on {date_str}; "
                 f"advanced checkpoint to {window_end}"
             )
             return True, False
 
     def _process_one_device(self, device: DeviceModel) -> str:
         participant_id = device.participant_id
-        email_address = device.email_address
 
         last_synch = device.last_synch
         if not last_synch:
@@ -159,7 +158,7 @@ class IntradayCollectorService(BaseCollector):
 
         access_token, refresh_token = self.device_repo.get_tokens(participant_id)
         if not access_token or not refresh_token:
-            logger.warning(f"No tokens for participant {participant_id} ({email_address})")
+            logger.warning(f"No tokens for participant {participant_id}")
             return CollectorResult.ERROR.value
 
         client = create_api_client(
@@ -187,10 +186,10 @@ class IntradayCollectorService(BaseCollector):
                         participant_id, new_last_synch.strftime("%Y-%m-%d %H:%M:%S")
                     )
                     last_synch = new_last_synch
-                logger.info(f"Participant {participant_id} ({email_address}) is up to date (last: {last_synch})")
+                logger.info(f"Participant {participant_id} is up to date (last: {last_synch})")
                 return CollectorResult.UP_TO_DATE.value
             except Exception as e:
-                logger.error(f"Failed to refresh last_synch for {email_address}: {e}")
+                logger.error(f"Failed to refresh last_synch for participant {participant_id}: {e}")
                 return CollectorResult.ERROR.value
 
         if current_dt >= last_synch:
@@ -206,5 +205,5 @@ class IntradayCollectorService(BaseCollector):
                 return CollectorResult.RATE_LIMITED.value
             return CollectorResult.SUCCESS.value if success else CollectorResult.ERROR.value
         except Exception as e:
-            logger.error(f"Unexpected error for {email_address}: {e}", exc_info=True)
+            logger.error(f"Unexpected error for participant {participant_id}: {e}", exc_info=True)
             return CollectorResult.ERROR.value

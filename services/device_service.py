@@ -20,6 +20,13 @@ import base64
 import json
 
 
+def revoke_google_access(device_repo: DeviceRepository, participant_id: int) -> None:
+    """Revoke the OAuth grant of a participant's device, if any (best effort)."""
+    _, refresh_token = device_repo.get_tokens(participant_id)
+    if refresh_token and not revoke_token(refresh_token):
+        print(f"Could not revoke OAuth grant for participant {participant_id}; continuing anyway.")
+
+
 class DeviceService:
     """
     Service for device authorization and basic device info management.
@@ -211,10 +218,7 @@ class DeviceService:
         if self._get_owned_device(participant_id, care_provider_id) is None:
             return False
 
-        _, refresh_token = self.device_repo.get_tokens(participant_id)
-        if refresh_token and not revoke_token(refresh_token):
-            print(f"Could not revoke OAuth grant for participant {participant_id}; deleting it anyway.")
-
+        revoke_google_access(self.device_repo, participant_id)
         return self.device_repo.delete(participant_id)
 
     def rename_device_email(self, participant_id: int, care_provider_id: int, new_email: str) -> bool:

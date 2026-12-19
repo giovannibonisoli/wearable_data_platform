@@ -46,7 +46,32 @@
                     
                     <!-- Modal Body -->
                     <div class="modal-body" style="padding: 2rem;">
+                        {% if not linkable_participants %}
+                        <div class="alert alert-warning mb-0">
+                            <i class="fas fa-exclamation-triangle me-2"></i>{{ _('There are no participant codes without a device. Ask your care provider administrator to add them.') }}
+                        </div>
+                        {% else %}
                         <form id="addEmailForm" method="POST" action="{{ url_for('add_device') }}">
+                            <div class="form-group mb-4">
+                                <label for="participantInsert" class="form-label" style="font-weight: 600; color: var(--text); margin-bottom: 0.75rem;">
+                                    <i class="fas fa-id-badge me-2"></i>{{ _('Participant code') }}
+                                </label>
+                                <select class="form-select" id="participantInsert" name="participant_id" required
+                                    style="border: 2px solid var(--border); border-radius: 0.75rem; padding: 1rem 1.25rem; font-size: 1rem;">
+                                    <option value="" selected disabled>{{ _('Choose a code') }}</option>
+                                    {% for p in linkable_participants if not p.has_data %}
+                                    <option value="{{ p.id }}">{{ p.code }}</option>
+                                    {% endfor %}
+                                    {% for p in linkable_participants if p.has_data %}
+                                    {% if loop.first %}<optgroup label="{{ _('Already have data from a removed device') }}">{% endif %}
+                                    <option value="{{ p.id }}">{{ p.code }}</option>
+                                    {% if loop.last %}</optgroup>{% endif %}
+                                    {% endfor %}
+                                </select>
+                                <small class="form-text text-muted mt-2 d-block">
+                                    <i class="fas fa-info-circle me-1"></i>{{ _('The data collected by the device will be attributed to this participant') }}
+                                </small>
+                            </div>
                             <div class="form-group">
                                 <label for="addressNameInsert" class="form-label" style="font-weight: 600; color: var(--text); margin-bottom: 0.75rem;">
                                     <i class="fas fa-envelope me-2"></i>{{ _('Email Address') }}
@@ -59,6 +84,7 @@
                                 </small>
                             </div>
                         </form>
+                        {% endif %}
                     </div>
                     
                     <!-- Modal Footer -->
@@ -66,7 +92,7 @@
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" style="border-radius: 0.5rem; padding: 0.75rem 1.5rem;">
                             <i class="fas fa-times me-2"></i>{{ _('Cancel') }}
                         </button>
-                        <button type="submit" form="addEmailForm" class="btn btn-success" style="border-radius: 0.5rem; padding: 0.75rem 1.5rem; font-weight: 600;">
+                        <button type="submit" form="addEmailForm" {% if not linkable_participants %}disabled{% endif %} class="btn btn-success" style="border-radius: 0.5rem; padding: 0.75rem 1.5rem; font-weight: 600;">
                             <i class="fas fa-plus me-2"></i>{{ _('Add Device') }}
                         </button>
                     </div>
@@ -82,7 +108,9 @@
                     <table class="table table-hover devices-table mb-0">
                         <thead>
                             <tr>
-                                
+                                <th class="table-header">
+                                    <i class="fas fa-id-badge me-2"></i>{{ _('Participant code') }}
+                                </th>
                                 <th class="table-header">
                                     <i class="fas fa-envelope me-2"></i>{{ _('Email Address') }}
                                 </th>
@@ -106,6 +134,7 @@
                         <tbody>
                             {% for device in devices %}
                             <tr class="device-row">
+                                <td class="font-monospace">{{ device.participant_code }}</td>
                                 <td>
                                     <div class="d-flex align-items-center">
 
@@ -271,7 +300,7 @@
                                     {% if device.auth_status in ['INSERTED', 'REAUTH_REQUIRED'] %}
                                         <div class="actions-container">
                                             <form action="{{ url_for('send_auth_request') }}" method="POST" class="d-inline">
-                                                <input type="hidden" name="deviceIdAuth" value="{{ device.id }}">
+                                                <input type="hidden" name="participant_id" value="{{ device.participant_id }}">
                                                 <button type="submit" 
                                                         class="btn btn-primary btn-sm action-btn" 
                                                         data-bs-toggle="tooltip"
@@ -283,7 +312,7 @@
                                             <button type="button"
                                                     class="btn btn-warning btn-sm action-btn"
                                                     data-bs-toggle="modal"
-                                                    data-bs-target="#renameEmailModal{{ device.id }}"
+                                                    data-bs-target="#renameEmailModal{{ device.participant_id }}"
                                                     data-bs-toggle="tooltip"
                                                     title="{{ _('Rename the email address associated with this device') }}">
                                                 <i class="fas fa-pencil-alt me-2"></i>{{ _('Rename Email') }}
@@ -291,7 +320,7 @@
                                             {% endif %}
                                             <button type="button" class="btn btn-danger btn-sm action-btn"
                                                     data-bs-toggle="modal"
-                                                    data-bs-target="#deleteModal{{ device.id }}">
+                                                    data-bs-target="#deleteModal{{ device.participant_id }}">
                                                 <i class="fas fa-trash-alt me-2"></i>{{ _('Delete') }}
                                             </button>
                                             {% if tutorial_videos and tutorial_videos.get('get_device_auth') %}
@@ -305,7 +334,7 @@
                                         </div>
                                     {% elif device.auth_status == 'AUTHORIZED' %}
                        
-                                        <a href="{{ url_for('device_detail', device_id=device.id) }}"
+                                        <a href="{{ url_for('device_detail', participant_id=device.participant_id) }}"
                                             class="btn btn-info btn-sm action-btn"
                                             data-bs-toggle="tooltip"
                                             title="{{ _('View detailed device information') }}">
@@ -313,7 +342,7 @@
                                         </a>                         
                                         <button type="button" class="btn btn-danger btn-sm action-btn"
                                                 data-bs-toggle="modal"
-                                                data-bs-target="#deleteModal{{ device.id }}">
+                                                data-bs-target="#deleteModal{{ device.participant_id }}">
                                             <i class="fas fa-trash-alt me-2"></i>{{ _('Delete') }}
                                         </button>
 
@@ -329,7 +358,7 @@
                                     {% else %}
                                         <button type="button" class="btn btn-danger btn-sm action-btn"
                                                 data-bs-toggle="modal"
-                                                data-bs-target="#deleteModal{{ device.id }}">
+                                                data-bs-target="#deleteModal{{ device.participant_id }}">
                                             <i class="fas fa-trash-alt me-2"></i>{{ _('Delete') }}
                                         </button>
                                     {% endif %}
@@ -362,12 +391,12 @@
 
 <!-- Delete Confirmation Modals -->
 {% for device in devices %}
-<div class="modal fade" id="deleteModal{{ device.id }}" tabindex="-1" aria-labelledby="deleteModalLabel{{ device.id }}" aria-hidden="true">
+<div class="modal fade" id="deleteModal{{ device.participant_id }}" tabindex="-1" aria-labelledby="deleteModalLabel{{ device.participant_id }}" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content" style="border-radius: 1rem; overflow: hidden; border: none;">
             <!-- Modal Header -->
             <div class="modal-header" style="background: linear-gradient(135deg, #dc3545 0%, #c82333 100%); color: white; border: none; padding: 1.5rem;">
-                <h5 class="modal-title" id="deleteModalLabel{{ device.id }}" style="font-weight: 600;">
+                <h5 class="modal-title" id="deleteModalLabel{{ device.participant_id }}" style="font-weight: 600;">
                     <i class="fas fa-exclamation-triangle me-2"></i>{{ _('Confirm Deletion') }}
                 </h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -386,12 +415,14 @@
                 </h6>
                 
                 <div class="alert alert-warning" style="border-radius: 0.75rem; border-left: 4px solid #ffc107; background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);">
+                    <strong><i class="fas fa-id-badge me-2"></i>{{ _('Participant code') }}:</strong><br>
+                    <span style="font-size: 1.1rem; color: #856404;">{{ device.participant_code }}</span><br>
                     <strong><i class="fas fa-info-circle me-2"></i>{{ _('Email Address:') }}</strong><br>
                     <span style="font-size: 1.1rem; color: #856404;">{{ device.email_address }}</span>
                 </div>
                 
                 <p class="text-muted text-center mb-0" style="font-size: 0.9rem;">
-                    {{ _('The device and all the data collected from it will be permanently deleted. This action cannot be undone.') }}
+                    {{ _('Data collection will stop and the link with the Google account will be removed. The data collected so far will be kept, associated with the participant code.') }}
                 </p>
             </div>
             
@@ -400,7 +431,7 @@
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" style="border-radius: 0.5rem; padding: 0.75rem 1.5rem;">
                     <i class="fas fa-times me-2"></i>{{ _('Cancel') }}
                 </button>
-                <form action="{{ url_for('delete_device', device_id=device.id) }}" method="POST" class="d-inline">
+                <form action="{{ url_for('delete_device', participant_id=device.participant_id) }}" method="POST" class="d-inline">
                     <button type="submit" class="btn btn-danger" style="border-radius: 0.5rem; padding: 0.75rem 1.5rem; background: linear-gradient(135deg, #dc3545 0%, #c82333 100%); border: none;">
                         <i class="fas fa-check me-2"></i>{{ _('confirm') }}
                     </button>
@@ -414,12 +445,12 @@
 <!-- Rename Email Modals -->
 {% for device in devices %}
 {% if device.auth_status == 'INSERTED' %}
-<div class="modal fade" id="renameEmailModal{{ device.id }}" tabindex="-1" aria-labelledby="renameEmailModalLabel{{ device.id }}" aria-hidden="true">
+<div class="modal fade" id="renameEmailModal{{ device.participant_id }}" tabindex="-1" aria-labelledby="renameEmailModalLabel{{ device.participant_id }}" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content modal-card">
             <!-- Modal Header -->
             <div class="modal-header modal-header-warning">
-                <h5 class="modal-title" id="renameEmailModalLabel{{ device.id }}">
+                <h5 class="modal-title" id="renameEmailModalLabel{{ device.participant_id }}">
                     <i class="fas fa-pencil-alt me-2"></i>{{ _('Rename Email Address') }}
                 </h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -427,12 +458,12 @@
 
             <!-- Modal Body -->
             <div class="modal-body modal-body-padded">
-                <form id="renameEmailForm{{ device.id }}" method="POST" action="{{ url_for('rename_device_email', device_id=device.id) }}">
+                <form id="renameEmailForm{{ device.participant_id }}" method="POST" action="{{ url_for('rename_device_email', participant_id=device.participant_id) }}">
                     <div class="form-group">
-                        <label for="newEmailAddress{{ device.id }}" class="form-label">
+                        <label for="newEmailAddress{{ device.participant_id }}" class="form-label">
                             <i class="fas fa-envelope me-2"></i>{{ _('New Email Address') }}
                         </label>
-                        <input type="email" class="form-control" id="newEmailAddress{{ device.id }}"
+                        <input type="email" class="form-control" id="newEmailAddress{{ device.participant_id }}"
                             name="newEmailAddress" required placeholder="{{ _('Enter new email address') }}" value="{{ device.email_address }}">
                         <small class="form-text text-muted mt-2 d-block">
                             <i class="fas fa-info-circle me-1"></i>{{ _('Enter a valid email address to replace the current one') }}
@@ -446,7 +477,7 @@
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
                     <i class="fas fa-times me-2"></i>{{ _('Cancel') }}
                 </button>
-                <button type="submit" form="renameEmailForm{{ device.id }}" class="btn btn-warning">
+                <button type="submit" form="renameEmailForm{{ device.participant_id }}" class="btn btn-warning">
                     <i class="fas fa-save me-2"></i>{{ _('Save') }}
                 </button>
             </div>

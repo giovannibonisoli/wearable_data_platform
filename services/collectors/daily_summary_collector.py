@@ -28,7 +28,7 @@ class DailySummaryCollectorService(BaseCollector):
         self.metrics_repo = MetricsRepository(conn)
 
     def _fetch_and_store_daily_summary(
-        self, client, participant_id: int, email_address: str, date_obj
+        self, client, participant_id: int, date_obj
     ) -> tuple[bool, bool]:
         """Fetch and store one day's summary. Returns (success, rate_limited)."""
         date_str = date_obj.strftime("%Y-%m-%d")
@@ -126,13 +126,13 @@ class DailySummaryCollectorService(BaseCollector):
                 not value or (key == "sedentary_minutes" and value == 1440)
                 for key, value in data.items()
             ):
-                logger.info(f"No daily summary data for participant {participant_id} ({email_address}) on {date_str}; skipped")
+                logger.info(f"No daily summary data for participant {participant_id} on {date_str}; skipped")
                 return True, False
 
             self.metrics_repo.insert_daily_summary(
                 participant_id=participant_id, date_value=date_str, **data
             )
-            logger.info(f"Daily summary collected for participant {participant_id} ({email_address}) on {date_str}")
+            logger.info(f"Daily summary collected for participant {participant_id} on {date_str}")
             return True, False
 
         except RefreshTokenRevokedError:
@@ -143,13 +143,12 @@ class DailySummaryCollectorService(BaseCollector):
 
     def _process_one_device(self, device: DeviceModel) -> str:
         participant_id = device.participant_id
-        email_address = device.email_address
 
-        logger.info(f"Processing daily summary for participant {participant_id} ({email_address})")
+        logger.info(f"Processing daily summary for participant {participant_id}")
 
         access_token, refresh_token = self.device_repo.get_tokens(participant_id)
         if not access_token or not refresh_token:
-            logger.warning(f"No tokens for participant {participant_id} ({email_address})")
+            logger.warning(f"No tokens for participant {participant_id}")
             return CollectorResult.ERROR.value
 
         last_date = device.daily_summaries_checkpoint
@@ -165,7 +164,7 @@ class DailySummaryCollectorService(BaseCollector):
         end_date = device.last_synch.date() - timedelta(days=1)
 
         if start_date > end_date:
-            logger.info(f"Participant {participant_id} ({email_address}) is up to date for summaries")
+            logger.info(f"Participant {participant_id} is up to date for summaries")
             return CollectorResult.SUCCESS.value
 
         client = create_api_client(
@@ -180,7 +179,7 @@ class DailySummaryCollectorService(BaseCollector):
         while current_date <= end_date:
             try:
                 success, rate_limited = self._fetch_and_store_daily_summary(
-                    client, participant_id, email_address, current_date
+                    client, participant_id, current_date
                 )
 
                 if rate_limited:
@@ -202,5 +201,5 @@ class DailySummaryCollectorService(BaseCollector):
                 logger.error(f"Unexpected error for participant {participant_id} on {current_date}: {e}")
                 return CollectorResult.ERROR.value
 
-        logger.info(f"Completed summaries for participant {participant_id} ({email_address}) up to {end_date}")
+        logger.info(f"Completed summaries for participant {participant_id} up to {end_date}")
         return CollectorResult.SUCCESS.value

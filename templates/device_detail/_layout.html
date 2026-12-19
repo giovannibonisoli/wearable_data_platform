@@ -12,7 +12,8 @@
                 <i class="bi bi-arrow-left me-1"></i>{{ _('Back to devices') }}
             </a>
             <span class="text-muted text-break">
-                <i class="bi bi-smartwatch me-1"></i>{{ device.email_address }}
+                <i class="fas fa-id-badge me-1"></i>{{ device.participant_code }}
+                <i class="bi bi-smartwatch ms-3 me-1"></i>{{ device.email_address }}
             </span>
         </div>
 
@@ -27,7 +28,7 @@
             <li class="nav-item">
                 <a class="nav-link {% if active_section == key %}active{% endif %}"
                    {% if active_section == key %}aria-current="page"{% endif %}
-                   href="{{ url_for('device_detail_section', device_id=device.id, section=key) }}">
+                   href="{{ url_for('device_detail_section', participant_id=device.participant_id, section=key) }}">
                     <i class="bi {{ icon }} me-2"></i>{{ label }}
                 </a>
             </li>
