@@ -189,6 +189,26 @@ def upgrade():
     sa.ForeignKeyConstraint(['sleep_session_id'], ['sleep_sessions.id'], ),
     sa.PrimaryKeyConstraint('sleep_session_id', 'time')
     )
+
+    for table, time_column in (
+        ('daily_summaries', 'date'),
+        ('intraday_metrics', 'time'),
+        ('breathing_rate_intraday', 'time'),
+        ('hrv_intraday', 'time'),
+        ('sleep_levels', 'time'),
+        ('sleep_logs', 'start_time'),
+        ('sleep_short_levels', 'time'),
+        ('spo2_intraday', 'time'),
+    ):
+        op.execute(f"""
+            SELECT create_hypertable(
+                '{table}',
+                '{time_column}',
+                chunk_time_interval => INTERVAL '1 month',
+                create_default_indexes => FALSE,
+                if_not_exists => TRUE
+            );
+        """)
     # ### end Alembic commands ###
 
 
