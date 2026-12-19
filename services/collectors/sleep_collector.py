@@ -40,7 +40,7 @@ class SleepCollectorService(BaseCollector):
     # ------------------------------------------------------------------
 
     def _fetch_and_store_sleep_logs(
-        self, client, device_id: int, date_obj
+        self, client, participant_id: int, date_obj
     ) -> tuple[bool, bool, list[dict]]:
         """Fetch and store sleep logs for one date.
 
@@ -68,7 +68,11 @@ class SleepCollectorService(BaseCollector):
         sessions_for_date = []
 
         for sleep_log in data["sleep"]:
-            sleep_session_id = self.sleep_repo.create_session(device_id)
+            # Reuse the session if this log was already stored: a date is fetched
+            # again after a rate limit, or when a participant's device is re-linked.
+            sleep_session_id = self.sleep_repo.get_session_id(
+                participant_id, sleep_log["startTime"]
+            ) or self.sleep_repo.create_session(participant_id)
             if not sleep_session_id:
                 continue
 
@@ -101,7 +105,7 @@ class SleepCollectorService(BaseCollector):
             )
 
         if not data["sleep"]:
-            logger.info(f"No sleep logs found for device {device_id} on {date_obj}")
+            logger.info(f"No sleep logs found for participant {participant_id} on {date_obj}")
 
         return True, False, sessions_for_date
 
@@ -130,7 +134,7 @@ class SleepCollectorService(BaseCollector):
     def _fetch_and_store_sleep_physio(
         self,
         client,
-        device_id: int,
+        participant_id: int,
         date_obj,
         sessions_for_date: list[dict],
     ) -> tuple[bool, bool]:
@@ -178,7 +182,7 @@ class SleepCollectorService(BaseCollector):
                 matched += 1
 
             logger.debug(
-                f"[spo2] device {device_id} on {date_str}: "
+                f"[spo2] participant {participant_id} on {date_str}: "
                 f"{matched} matched, {skipped} skipped"
             )
 
@@ -209,7 +213,7 @@ class SleepCollectorService(BaseCollector):
                 matched += 1
 
             logger.debug(
-                f"[hrv] device {device_id} on {date_str}: "
+                f"[hrv] participant {participant_id} on {date_str}: "
                 f"{matched} matched, {skipped} skipped"
             )
 
@@ -222,14 +226,14 @@ class SleepCollectorService(BaseCollector):
     # ------------------------------------------------------------------
 
     def _process_one_device(self, device: DeviceModel) -> str:
-        device_id = device.id
+        participant_id = device.participant_id
         email_address = device.email_address
 
-        logger.info(f"Processing sleep logs for device {device_id} ({email_address})")
+        logger.info(f"Processing sleep logs for participant {participant_id} ({email_address})")
 
-        access_token, refresh_token = self.device_repo.get_tokens(device_id)
+        access_token, refresh_token = self.device_repo.get_tokens(participant_id)
         if not access_token or not refresh_token:
-            logger.warning(f"No tokens for device {device_id} ({email_address})")
+            logger.warning(f"No tokens for participant {participant_id} ({email_address})")
             return CollectorResult.ERROR.value
 
         last_date = device.sleep_checkpoint
@@ -239,20 +243,20 @@ class SleepCollectorService(BaseCollector):
             start_date = COLLECTION_START_DATE
 
         if not device.last_synch:
-            logger.warning(f"No last_synch for device {device_id}")
+            logger.warning(f"No last_synch for participant {participant_id}")
             return CollectorResult.ERROR.value
 
         end_date = device.last_synch.date() - timedelta(days=1)
 
         if start_date > end_date:
-            logger.info(f"Device {device_id} ({email_address}) is up to date for sleep")
+            logger.info(f"Participant {participant_id} ({email_address}) is up to date for sleep")
             return CollectorResult.SUCCESS.value
 
         client = create_api_client(
             access_token=access_token,
             refresh_token=refresh_token,
-            on_tokens_updated=lambda a, r: self.device_repo.update_tokens(device_id, a, r),
-            on_tokens_revoked=lambda: self.device_repo.mark_reauthorization_required(device_id),
+            on_tokens_updated=lambda a, r: self.device_repo.update_tokens(participant_id, a, r),
+            on_tokens_revoked=lambda: self.device_repo.mark_reauthorization_required(participant_id),
         )
 
         current_date = start_date
@@ -261,48 +265,48 @@ class SleepCollectorService(BaseCollector):
             try:
                 # --- Sleep logs ---
                 success, rate_limited, sessions_for_date = self._fetch_and_store_sleep_logs(
-                    client, device_id, current_date
+                    client, participant_id, current_date
                 )
 
                 if rate_limited:
-                    logger.info(f"Rate limit reached for device {device_id} on {current_date}")
+                    logger.info(f"Rate limit reached for participant {participant_id} on {current_date}")
                     return CollectorResult.RATE_LIMITED.value
 
                 if not success:
                     logger.warning(
-                        f"Failed to fetch sleep logs for device {device_id} on {current_date}, continuing..."
+                        f"Failed to fetch sleep logs for participant {participant_id} on {current_date}, continuing..."
                     )
                     current_date += timedelta(days=1)
                     continue
 
                 # --- Physiological metrics (non-fatal) ---
                 physio_success, physio_rate_limited = self._fetch_and_store_sleep_physio(
-                    client, device_id, current_date, sessions_for_date
+                    client, participant_id, current_date, sessions_for_date
                 )
 
                 if physio_rate_limited:
                     logger.info(
-                        f"Rate limit on physio metrics for device {device_id} on {current_date}"
+                        f"Rate limit on physio metrics for participant {participant_id} on {current_date}"
                     )
                     return CollectorResult.RATE_LIMITED.value
 
                 if not physio_success:
                     logger.warning(
-                        f"Physio metrics incomplete for device {device_id} on {current_date}, continuing..."
+                        f"Physio metrics incomplete for participant {participant_id} on {current_date}, continuing..."
                     )
 
-                self.device_repo.update_sleep_checkpoint(device_id, current_date)
+                self.device_repo.update_sleep_checkpoint(participant_id, current_date)
                 current_date += timedelta(days=1)
                 time.sleep(1)
 
             except Exception as e:
                 logger.error(
-                    f"Unexpected error for device {device_id} on {current_date}: {e}",
+                    f"Unexpected error for participant {participant_id} on {current_date}: {e}",
                     exc_info=True,
                 )
                 return CollectorResult.ERROR.value
 
         logger.info(
-            f"Completed sleep for device {device_id} ({email_address}) up to {end_date}"
+            f"Completed sleep for participant {participant_id} ({email_address}) up to {end_date}"
         )
         return CollectorResult.SUCCESS.value

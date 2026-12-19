@@ -25,6 +25,19 @@ class SleepRepository:
         print(f"Sleep session {session.id} inserted for participant {participant_id}")
         return session.id
 
+    def get_session_id(self, participant_id: int, start_time: datetime) -> Optional[int]:
+        """Session of the participant's sleep log that starts at start_time, if stored."""
+        row = (
+            self.db.session.query(SleepLogModel.sleep_session_id)
+            .join(SleepSessionModel, SleepLogModel.sleep_session_id == SleepSessionModel.id)
+            .filter(
+                SleepSessionModel.participant_id == participant_id,
+                SleepLogModel.start_time == start_time,
+            )
+            .first()
+        )
+        return row[0] if row else None
+
     def get_sleep_logs(
         self,
         participant_id: int,
@@ -227,7 +240,7 @@ class SleepRepository:
             time=datetime.fromisoformat(data['minute']),
             spo2_value=float(data['value'])
         )
-        self.db.session.add(spo2)
+        self.db.session.merge(spo2)  # insert or update
         self.db.session.commit()
         return True
 
@@ -241,7 +254,7 @@ class SleepRepository:
             hf=float(value.get('hf')) if value.get('hf') else None,
             coverage=float(value.get('coverage')) if value.get('coverage') else None,
         )
-        self.db.session.add(hrv)
+        self.db.session.merge(hrv)  # insert or update
         self.db.session.commit()
         return True
 
@@ -251,6 +264,6 @@ class SleepRepository:
             time=datetime.fromisoformat(data['dateTime']),
             breathing_rate=float(data['value']['breathingRate'])
         )
-        self.db.session.add(br)
+        self.db.session.merge(br)  # insert or update
         self.db.session.commit()
         return True

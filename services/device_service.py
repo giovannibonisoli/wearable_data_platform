@@ -1,8 +1,9 @@
 from typing import List, Optional
 
-from database import DeviceRepository, AuthorizationRepository
+from database import DeviceRepository, AuthorizationRepository, ParticipantRepository
 from database.repositories.care_provider_repository import CareProviderRepository
 from database.connection import SqlalchemyConnection
+from database.orm_models import DeviceModel
 from services.integrations.oauth_provider import (
     create_api_client,
     exchange_code,
@@ -35,15 +36,26 @@ class DeviceService:
         self.conn = connection_manager
         self.auth_repo = AuthorizationRepository(connection_manager)
         self.device_repo = DeviceRepository(connection_manager)
+        self.participant_repo = ParticipantRepository(connection_manager)
         self.care_provider_repo = CareProviderRepository(connection_manager)
 
+    def _get_owned_device(self, participant_id: int, care_provider_id: int) -> Optional[DeviceModel]:
+        """The participant's device, or None if it does not belong to the care provider."""
+        participant = self.participant_repo.get_by_id(participant_id)
+        if participant is None or participant.care_provider_id != care_provider_id:
+            return None
+        return self.device_repo.get_by_id(participant_id)
+
     def get_devices_by_care_provider(self, care_provider_id: int) -> List[dict]:
-        devices = self.device_repo.get_by_care_provider(care_provider_id)
+        rows = self.participant_repo.get_with_devices_by_care_provider(care_provider_id)
 
         devices_data = []
-        for device in devices:
+        for participant, device in rows:
+            if device is None:
+                continue
             devices_data.append({
-                "id": device.id,
+                "participant_id": participant.id,
+                "participant_code": participant.code,
                 "email_address": device.email_address,
                 "device_type": device.device_type if device.device_type else "",
                 "auth_status": device.authorization_status.value,
@@ -57,23 +69,25 @@ class DeviceService:
                         device.sleep_checkpoint,
                     ])
                 ),
-                "is_pending_auth": self.auth_repo.check_exists(device.id),
+                "is_pending_auth": self.auth_repo.check_exists(device.participant_id),
             })
 
         return devices_data
 
-    def add_new_device(self, care_provider_id: int, email_address: str) -> AddDeviceResult:
-        existing = self.device_repo.get_by_email(email_address)
+    def add_new_device(
+        self, care_provider_id: int, participant_id: int, email_address: str
+    ) -> AddDeviceResult:
+        """Link a new device to one of the care provider's participants."""
+        participant = self.participant_repo.get_by_id(participant_id)
+        if participant is None or participant.care_provider_id != care_provider_id:
+            return AddDeviceResult.PARTICIPANT_NOT_FOUND
 
-        if existing:
+        if self.device_repo.get_by_email(email_address):
             return AddDeviceResult.ALREADY_EXISTS
 
-        device_id = self.device_repo.create(
-            care_provider_id=care_provider_id,
-            email_address=email_address,
-        )
-
-        return AddDeviceResult.ADDED if device_id else AddDeviceResult.ERROR
+        if self.device_repo.create(participant_id=participant_id, email_address=email_address) is None:
+            return AddDeviceResult.PARTICIPANT_HAS_DEVICE
+        return AddDeviceResult.ADDED
 
     def update_devices_info_by_care_provider(self, care_provider_id: int) -> List[str]:
         devices = self.device_repo.get_all_authorized_by_care_provider(care_provider_id)
@@ -81,19 +95,19 @@ class DeviceService:
         errors = []
         for device in devices:
             try:
-                access_token, refresh_token = self.device_repo.get_tokens(device.id)
+                access_token, refresh_token = self.device_repo.get_tokens(device.participant_id)
 
                 client = create_api_client(
                     access_token=access_token,
                     refresh_token=refresh_token,
-                    on_tokens_updated=lambda a, r: self.device_repo.update_tokens(device.id, a, r),
-                    on_tokens_revoked=lambda: self.device_repo.mark_reauthorization_required(device.id),
+                    on_tokens_updated=lambda a, r: self.device_repo.update_tokens(device.participant_id, a, r),
+                    on_tokens_revoked=lambda: self.device_repo.mark_reauthorization_required(device.participant_id),
                 )
 
                 device_data = client.get_device_info()
 
-                device_result = self.device_repo.update_device_type(device.id, device_data["deviceVersion"])
-                last_sync_result = self.device_repo.update_last_synch(device.id, device_data["lastSyncTime"])
+                device_result = self.device_repo.update_device_type(device.participant_id, device_data["deviceVersion"])
+                last_sync_result = self.device_repo.update_last_synch(device.participant_id, device_data["lastSyncTime"])
 
                 if not device_result or not last_sync_result:
                     errors.append(device.email_address)
@@ -104,8 +118,12 @@ class DeviceService:
 
         return errors
 
-    def send_authorization_email(self, device_id: int) -> tuple[str, SendAuthEmailResult]:
-        device = self.device_repo.get_by_id(device_id)
+    def send_authorization_email(
+        self, participant_id: int, care_provider_id: int
+    ) -> tuple[Optional[str], SendAuthEmailResult]:
+        device = self._get_owned_device(participant_id, care_provider_id)
+        if device is None:
+            return None, SendAuthEmailResult.DEVICE_NOT_FOUND
         email_address = device.email_address
 
         state_data = {
@@ -117,13 +135,13 @@ class DeviceService:
 
         auth_url = generate_auth_url(state, code_challenge)
 
-        care_provider = self.care_provider_repo.get_by_id(device.care_provider_id)
+        care_provider = self.care_provider_repo.get_by_id(care_provider_id)
         email_subject, email_html, email_text = build_authorization_email(
             care_provider.full_name, auth_url
         )
 
         if send_email(email_address, email_subject, email_html, email_text):
-            if self.auth_repo.store_pending_auth(device_id, state, code_verifier):
+            if self.auth_repo.store_pending_auth(participant_id, state, code_verifier):
                 return email_address, SendAuthEmailResult.SUCCESS
             else:
                 return email_address, SendAuthEmailResult.ERROR_STORING_PENDING_AUTH
@@ -155,24 +173,25 @@ class DeviceService:
         if not access_token or not refresh_token:
             return AuthGrantResult.ERROR_RETRIEVE_TOKENS, email_address
 
-        device = self.device_repo.get_by_email(email_address)
+        participant_id = pending_auth["participant_id"]
 
         results = [
-            self.device_repo.update_tokens(device.id, access_token, refresh_token),
-            self.device_repo.update_status(device.id, "AUTHORIZED"),
+            self.device_repo.update_tokens(participant_id, access_token, refresh_token),
+            self.device_repo.update_status(participant_id, "AUTHORIZED"),
             self.auth_repo.delete_by_state(state),
         ]
 
         return (AuthGrantResult.SUCCESS, email_address) if all(results) else (AuthGrantResult.ERROR_STATE_UPDATE, email_address)
 
-    def get_device_for_care_provider(self, device_id: int, care_provider_id: int) -> Optional[dict]:
+    def get_device_for_care_provider(self, participant_id: int, care_provider_id: int) -> Optional[dict]:
         """Return basic info for a device, or None if it does not belong to the care provider."""
-        device = self.device_repo.get_by_id(device_id)
-        if device is None or device.care_provider_id != care_provider_id:
+        device = self._get_owned_device(participant_id, care_provider_id)
+        if device is None:
             return None
 
         return {
-            "id": device.id,
+            "participant_id": participant_id,
+            "participant_code": self.participant_repo.get_by_id(participant_id).code,
             "email_address": device.email_address,
             "device_type": device.device_type or "",
             "auth_status": device.authorization_status.value,
@@ -182,26 +201,31 @@ class DeviceService:
             "sleep_checkpoint": device.sleep_checkpoint,
         }
 
-    def delete_device(self, device_id: int, care_provider_id: int) -> bool:
-        """Permanently delete a device and all of its collected data.
+    def delete_device(self, participant_id: int, care_provider_id: int) -> bool:
+        """Delete a participant's device, keeping the data collected so far.
 
         Returns False when the device does not exist or belongs to another
         care provider. The OAuth grant is revoked at the provider first (best
         effort), so the participant's account no longer lists the app.
         """
-        device = self.device_repo.get_by_id(device_id)
-        if device is None or device.care_provider_id != care_provider_id:
+        if self._get_owned_device(participant_id, care_provider_id) is None:
             return False
 
-        _, refresh_token = self.device_repo.get_tokens(device_id)
+        _, refresh_token = self.device_repo.get_tokens(participant_id)
         if refresh_token and not revoke_token(refresh_token):
-            print(f"Could not revoke OAuth grant for device {device_id}; deleting it anyway.")
+            print(f"Could not revoke OAuth grant for participant {participant_id}; deleting it anyway.")
 
-        return self.device_repo.delete_with_data(device_id)
+        return self.device_repo.delete(participant_id)
 
-    def rename_device_email(self, device_id: int, new_email: str) -> bool:
+    def rename_device_email(self, participant_id: int, care_provider_id: int, new_email: str) -> bool:
         """Rename device email when status is still 'inserted'."""
-        existing = self.device_repo.get_by_email(new_email)
-        if existing and existing.id != device_id:
+        if self._get_owned_device(participant_id, care_provider_id) is None:
             return False
-        return self.device_repo.update_email_address(device_id, new_email)
+        existing = self.device_repo.get_by_email(new_email)
+        if existing and existing.participant_id != participant_id:
+            return False
+        if not self.device_repo.update_email_address(participant_id, new_email):
+            return False
+        # Links already sent to the old address must not authorize this device.
+        self.auth_repo.delete_by_participant(participant_id)
+        return True

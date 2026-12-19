@@ -146,7 +146,7 @@ class DeviceStatisticsService:
     
     def get_last_device_usage_statistics(
         self, 
-        device_id: int, 
+        participant_id: int, 
         temporal_range: timedelta
     ) -> Dict[str, float]:
         """
@@ -156,14 +156,14 @@ class DeviceStatisticsService:
         the specified time range by analyzing intraday data timestamps.
         
         Args:
-            device_id: The device identifier
+            participant_id: The participant identifier
             temporal_range: How far back to look (e.g., timedelta(days=7))
             
         Returns:
             Dictionary with 'total_hours', 'average_hours_per_day', 'num_days'
         """
         # Get last sync time from repository
-        last_sync = self.device_repo.get_last_synch(device_id)
+        last_sync = self.device_repo.get_last_synch(participant_id)
         
         if not last_sync:
             return {
@@ -187,7 +187,7 @@ class DeviceStatisticsService:
         
         # Get timestamps from metrics repository
         timestamps = self.metrics_repo.get_intraday_timestamps_by_range(
-            device_id, 
+            participant_id, 
             start_date, 
             end_date
         )
@@ -211,7 +211,7 @@ class DeviceStatisticsService:
     
     def get_hourly_coverage(
         self,
-        device_id: int,
+        participant_id: int,
         num_days: int,
         now: Optional[datetime] = None
     ) -> List[Dict[str, Any]]:
@@ -235,7 +235,7 @@ class DeviceStatisticsService:
 
         # Query bounds are exclusive: widen by one second so 00:00 of the first day is included
         timestamps = self.metrics_repo.get_intraday_timestamps_by_range(
-            device_id, start - timedelta(seconds=1), end
+            participant_id, start - timedelta(seconds=1), end
         )
 
         minutes_by_hour = defaultdict(set)
@@ -265,7 +265,7 @@ class DeviceStatisticsService:
     SYNC_CRITICAL_DAYS = 7         # red: last sync more than 7 days ago
     USAGE_ALERT_HOURS = 8          # yellow: 7-day average usage not above 8 h/day
 
-    def get_collection_alerts(self, device_id: int) -> List[Dict[str, Any]]:
+    def get_collection_alerts(self, participant_id: int) -> List[Dict[str, Any]]:
         """
         Alerts for the data collection page, consistent with the badges of the
         device list (same functions and thresholds):
@@ -279,7 +279,7 @@ class DeviceStatisticsService:
         """
         alerts = []
 
-        status, details = self.get_device_sync_data(device_id)
+        status, details = self.get_device_sync_data(participant_id)
         sync_days = details.get('sync_days')
         if status != 'no_data' and sync_days is not None:
             if sync_days > self.SYNC_CRITICAL_DAYS:
@@ -287,14 +287,14 @@ class DeviceStatisticsService:
             elif sync_days > self.SYNC_ALERT_DAYS:
                 alerts.append({'kind': 'sync', 'level': 'warning', 'days': sync_days})
 
-        usage = self.get_last_device_usage_statistics(device_id, timedelta(days=7))
+        usage = self.get_last_device_usage_statistics(participant_id, timedelta(days=7))
         average = usage.get('average_hours_per_day') or 0
         if average <= self.USAGE_ALERT_HOURS:
             alerts.append({'kind': 'usage', 'level': 'warning', 'hours': round(average, 1)})
 
         return alerts
 
-    def get_device_sync_data(self, device_id: int) -> tuple:
+    def get_device_sync_data(self, participant_id: int) -> tuple:
         """
         Get device synchronization status and data gap information.
         
@@ -302,7 +302,7 @@ class DeviceStatisticsService:
         between the last sync and the last received data.
         
         Args:
-            device_id: The device identifier
+            participant_id: The participant identifier
             
         Returns:
             Tuple of (status, details) where:
@@ -313,7 +313,7 @@ class DeviceStatisticsService:
         data_reception_status = 'no_data'
         
         # Get sync information from repository
-        last_sync = self.device_repo.get_last_synch(device_id)
+        last_sync = self.device_repo.get_last_synch(participant_id)
         
         if not last_sync:
             return data_reception_status, data_reception_details
@@ -328,7 +328,7 @@ class DeviceStatisticsService:
         data_reception_details['sync_minutes'] = time_diff.seconds // 60
         
         # Check for data gap
-        intraday_checkpoint = self.device_repo.get_intraday_checkpoint(device_id)
+        intraday_checkpoint = self.device_repo.get_intraday_checkpoint(participant_id)
         
         if intraday_checkpoint:
             intraday_checkpoint = intraday_checkpoint.replace(tzinfo=last_sync.tzinfo)
@@ -380,7 +380,7 @@ class DeviceStatisticsService:
         
         print("=" * 50)
 
-    def get_sleep_night(self, device_id: int, night: Optional[date] = None) -> Optional[Dict[str, Any]]:
+    def get_sleep_night(self, participant_id: int, night: Optional[date] = None) -> Optional[Dict[str, Any]]:
         """
         Sleep of one night, shaped for the hypnogram, with links to the
         neighbouring nights.
@@ -401,8 +401,8 @@ class DeviceStatisticsService:
         """
         if night is None:
             latest = (
-                self.sleep_repo.get_nearest_sleep_log(device_id, with_levels=True)
-                or self.sleep_repo.get_nearest_sleep_log(device_id)
+                self.sleep_repo.get_nearest_sleep_log(participant_id, with_levels=True)
+                or self.sleep_repo.get_nearest_sleep_log(participant_id)
             )
             if not latest:
                 return None
@@ -413,7 +413,7 @@ class DeviceStatisticsService:
 
         # Logs sharing a start time are duplicates: keep the first of each.
         logs, seen_starts = [], set()
-        for log in self.sleep_repo.get_sleep_logs_ending_between(device_id, day_start, day_end):
+        for log in self.sleep_repo.get_sleep_logs_ending_between(participant_id, day_start, day_end):
             if log.start_time not in seen_starts:
                 seen_starts.add(log.start_time)
                 logs.append(log)
@@ -421,8 +421,8 @@ class DeviceStatisticsService:
         mains = [log for log in logs if log.is_main_sleep]
         shown = max(mains or logs, key=lambda log: log.minutes_asleep or 0, default=None)
 
-        prev_log = self.sleep_repo.get_nearest_sleep_log(device_id, ending_before=day_start)
-        next_log = self.sleep_repo.get_nearest_sleep_log(device_id, ending_from=day_end)
+        prev_log = self.sleep_repo.get_nearest_sleep_log(participant_id, ending_before=day_start)
+        next_log = self.sleep_repo.get_nearest_sleep_log(participant_id, ending_from=day_end)
 
         return {
             "night": night,
@@ -519,7 +519,7 @@ class DeviceStatisticsService:
 
     def get_sleep_trend(
         self,
-        device_id: int,
+        participant_id: int,
         num_days: int,
         now: Optional[datetime] = None,
         end_day: Optional[date] = None,
@@ -550,7 +550,7 @@ class DeviceStatisticsService:
         # day after the last one; end dates are checked again below).
         query_start = datetime.combine(first_day - timedelta(days=1), datetime.min.time())
         query_end = datetime.combine(today + timedelta(days=1), datetime.min.time())
-        logs = self.sleep_repo.get_sleep_logs(device_id, start_date=query_start, end_date=query_end)
+        logs = self.sleep_repo.get_sleep_logs(participant_id, start_date=query_start, end_date=query_end)
 
         per_day = defaultdict(lambda: {"main": [], "naps": []})
         seen_starts = set()
@@ -609,7 +609,7 @@ class DeviceStatisticsService:
 
     def get_vital_series(
         self,
-        device_id: int,
+        participant_id: int,
         metric: str,
         start_date: date,
         end_date: date,
@@ -645,9 +645,9 @@ class DeviceStatisticsService:
         granularity = resolution if resolution in resolutions else resolutions[0]
 
         if metric == "spo2":
-            points, summary = self._spo2_series(device_id, start, end, granularity, num_days)
+            points, summary = self._spo2_series(participant_id, start, end, granularity, num_days)
         else:
-            points, summary = self._intraday_series(device_id, metric, start, end, num_days, granularity)
+            points, summary = self._intraday_series(participant_id, metric, start, end, num_days, granularity)
 
         return {
             "metric": metric,
@@ -677,8 +677,8 @@ class DeviceStatisticsService:
             "high": None,
         }
 
-    def _intraday_series(self, device_id, metric, start, end, num_days, granularity):
-        rows = self.metrics_repo.get_intraday_buckets(device_id, metric, start, end, granularity)
+    def _intraday_series(self, participant_id, metric, start, end, num_days, granularity):
+        rows = self.metrics_repo.get_intraday_buckets(participant_id, metric, start, end, granularity)
         # Intraday times are the wearer's wall-clock time: drop any tzinfo
         by_bucket = {r[0].replace(tzinfo=None): r for r in rows}
 
@@ -718,11 +718,11 @@ class DeviceStatisticsService:
             }
         return points, summary
 
-    def _spo2_series(self, device_id, start, end, granularity, num_days):
+    def _spo2_series(self, participant_id, start, end, granularity, num_days):
         samples = []
         seen = set()
         for time_utc, value in self.sleep_repo.get_spo2_samples(
-            device_id, self._display_to_utc(start), self._display_to_utc(end)
+            participant_id, self._display_to_utc(start), self._display_to_utc(end)
         ):
             if time_utc in seen:  # sessions duplicated by the old collector bug
                 continue

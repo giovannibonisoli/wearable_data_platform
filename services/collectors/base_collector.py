@@ -33,19 +33,19 @@ class BaseCollector(ABC):
         """
         raise NotImplementedError
 
-    def collect_for_device(self, device_id: int) -> str:
+    def collect_for_participant(self, participant_id: int) -> str:
         """
-        Collect data for a single device by ID.
+        Collect data for a single participant's device.
 
         Returns:
             'success', 'rate_limited', or 'error'
         """
-        device = self.device_repo.get_by_id(device_id)
+        device = self.device_repo.get_by_id(participant_id)
         if not device:
-            logger.warning(f"Device {device_id} not found")
+            logger.warning(f"No device for participant {participant_id}")
             return CollectorResult.ERROR.value
         if device.authorization_status != StatusType.AUTHORIZED:
-            logger.warning(f"Device {device_id} is not authorized")
+            logger.warning(f"Device of participant {participant_id} is not authorized")
             return CollectorResult.ERROR.value
         return self._process_one_device(device)
 

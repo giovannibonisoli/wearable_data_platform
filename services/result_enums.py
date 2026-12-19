@@ -14,11 +14,14 @@ class ChangePasswordResult(Enum):
 class AddDeviceResult(Enum):
     ADDED = "added"
     ALREADY_EXISTS = "already_exists"
+    PARTICIPANT_NOT_FOUND = "participant_not_found"
+    PARTICIPANT_HAS_DEVICE = "participant_has_device"
     ERROR = "error"
 
 
 class SendAuthEmailResult(Enum):
     SUCCESS = "success"
+    DEVICE_NOT_FOUND = "device_not_found"
     EMAIL_SENDING_ERROR = "email_sending_error"
     ERROR_STORING_PENDING_AUTH = "error_storing_pending_auth"
 

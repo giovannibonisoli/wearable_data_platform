@@ -17,7 +17,7 @@ Example:
 
     with ConnectionManager() as conn:
         stats_service = DeviceStatisticsService(conn)
-        usage = stats_service.get_last_device_usage_statistics(device_id, timedelta(days=7))
+        usage = stats_service.get_last_device_usage_statistics(participant_id, timedelta(days=7))
 """
 
 from services.care_provider_service import CareProviderService

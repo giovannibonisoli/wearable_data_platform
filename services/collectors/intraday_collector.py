@@ -98,26 +98,26 @@ class IntradayCollectorService(BaseCollector):
             is_empty = heart_rate is None and steps == 0 and distance == 0
             if not is_empty:
                 self.metrics_repo.insert_intraday_metric(
-                    device.id, timestamp, data_type="heart_rate", value=heart_rate
+                    device.participant_id, timestamp, data_type="heart_rate", value=heart_rate
                 )
                 self.metrics_repo.insert_intraday_metric(
-                    device.id, timestamp, data_type="steps", value=steps
+                    device.participant_id, timestamp, data_type="steps", value=steps
                 )
                 self.metrics_repo.insert_intraday_metric(
-                    device.id, timestamp, data_type="distance", value=distance
+                    device.participant_id, timestamp, data_type="distance", value=distance
                 )
                 self.metrics_repo.insert_intraday_metric(
-                    device.id, timestamp, data_type="calories", value=values.get("calories")
+                    device.participant_id, timestamp, data_type="calories", value=values.get("calories")
                 )
                 self.metrics_repo.insert_intraday_metric(
-                    device.id, timestamp, data_type="floors", value=values.get("floors")
+                    device.participant_id, timestamp, data_type="floors", value=values.get("floors")
                 )
                 self.metrics_repo.insert_intraday_metric(
-                    device.id, timestamp, data_type="elevation", value=values.get("elevation")
+                    device.participant_id, timestamp, data_type="elevation", value=values.get("elevation")
                 )
                 total_points += 1
 
-            self.device_repo.update_intraday_checkpoint(device.id, timestamp)
+            self.device_repo.update_intraday_checkpoint(device.participant_id, timestamp)
 
         if total_points > 0:
             logger.info(f"Collected {total_points} intraday points for {device.email_address} on {date_str}")
@@ -126,7 +126,7 @@ class IntradayCollectorService(BaseCollector):
             # Avoid getting stuck on the same day when the provider has no points in the
             # remaining time window (e.g., last value at 22:59). Move checkpoint to
             # the end of the current collection window so next cycle can advance.
-            self.device_repo.update_intraday_checkpoint(device.id, window_end)
+            self.device_repo.update_intraday_checkpoint(device.participant_id, window_end)
             logger.info(
                 f"No intraday points in remaining window for {device.email_address} on {date_str}; "
                 f"advanced checkpoint to {window_end}"
@@ -134,12 +134,12 @@ class IntradayCollectorService(BaseCollector):
             return True, False
 
     def _process_one_device(self, device: DeviceModel) -> str:
-        device_id = device.id
+        participant_id = device.participant_id
         email_address = device.email_address
 
         last_synch = device.last_synch
         if not last_synch:
-            logger.warning(f"No last_synch for device {device_id}")
+            logger.warning(f"No last_synch for participant {participant_id}")
             return CollectorResult.ERROR.value
 
         intraday_checkpoint = device.intraday_checkpoint
@@ -155,18 +155,18 @@ class IntradayCollectorService(BaseCollector):
             current_dt = datetime.combine(COLLECTION_START_DATE, datetime.min.time())
             if last_synch.tzinfo:
                 current_dt = current_dt.replace(tzinfo=last_synch.tzinfo)
-            self.device_repo.update_intraday_checkpoint(device_id, current_dt)
+            self.device_repo.update_intraday_checkpoint(participant_id, current_dt)
 
-        access_token, refresh_token = self.device_repo.get_tokens(device_id)
+        access_token, refresh_token = self.device_repo.get_tokens(participant_id)
         if not access_token or not refresh_token:
-            logger.warning(f"No tokens for device {device_id} ({email_address})")
+            logger.warning(f"No tokens for participant {participant_id} ({email_address})")
             return CollectorResult.ERROR.value
 
         client = create_api_client(
             access_token=access_token,
             refresh_token=refresh_token,
-            on_tokens_updated=lambda a, r: self.device_repo.update_tokens(device_id, a, r),
-            on_tokens_revoked=lambda: self.device_repo.mark_reauthorization_required(device_id),
+            on_tokens_updated=lambda a, r: self.device_repo.update_tokens(participant_id, a, r),
+            on_tokens_revoked=lambda: self.device_repo.mark_reauthorization_required(participant_id),
         )
 
         # Refresh last_synch from API if we're caught up
@@ -184,10 +184,10 @@ class IntradayCollectorService(BaseCollector):
                 # Never move last_synch backwards if provider returns stale metadata.
                 if new_last_synch > last_synch:
                     self.device_repo.update_last_synch(
-                        device_id, new_last_synch.strftime("%Y-%m-%d %H:%M:%S")
+                        participant_id, new_last_synch.strftime("%Y-%m-%d %H:%M:%S")
                     )
                     last_synch = new_last_synch
-                logger.info(f"Device {device_id} ({email_address}) is up to date (last: {last_synch})")
+                logger.info(f"Participant {participant_id} ({email_address}) is up to date (last: {last_synch})")
                 return CollectorResult.UP_TO_DATE.value
             except Exception as e:
                 logger.error(f"Failed to refresh last_synch for {email_address}: {e}")

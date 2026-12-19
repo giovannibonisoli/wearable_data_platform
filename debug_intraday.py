@@ -10,7 +10,7 @@ Uses the real Google Health API endpoint template:
     GET https://health.googleapis.com/v4/users/me/dataTypes/{dataType}/dataPoints
 
 Usage:
-    python debug_intraday.py --device-id <device_id> --date YYYY-MM-DD
+    python debug_intraday.py --participant-id <participant_id> --date YYYY-MM-DD
 """
 
 import argparse
@@ -38,7 +38,7 @@ INTRADAY_METRICS = [
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Debug Google Health intraday data")
-    parser.add_argument("--device-id", type=int, required=True, help="Device ID")
+    parser.add_argument("--participant-id", type=int, required=True, help="Participant ID")
     parser.add_argument("--date", type=str, default=datetime.now().strftime("%Y-%m-%d"), help="Date in YYYY-MM-DD")
     args = parser.parse_args()
 
@@ -46,21 +46,21 @@ def main() -> None:
 
     with ConnectionManager() as conn:
         device_repo = DeviceRepository(conn)
-        device = device_repo.get_by_id(args.device_id)
+        device = device_repo.get_by_id(args.participant_id)
         if not device:
-            raise SystemExit(f"Device {args.device_id} not found")
+            raise SystemExit(f"Participant {args.participant_id} not found")
 
-        access_token, refresh_token = device_repo.get_tokens(args.device_id)
+        access_token, refresh_token = device_repo.get_tokens(args.participant_id)
         if not access_token or not refresh_token:
-            raise SystemExit(f"No tokens found for device {args.device_id}")
+            raise SystemExit(f"No tokens found for participant {args.participant_id}")
 
         client = create_api_client(
             access_token=access_token,
             refresh_token=refresh_token,
-            on_tokens_updated=lambda a, r: device_repo.update_tokens(args.device_id, a, r),
+            on_tokens_updated=lambda a, r: device_repo.update_tokens(args.participant_id, a, r),
         )
 
-        print(f"Device {args.device_id} ({device.email_address}) - date {date_str}")
+        print(f"Participant {args.participant_id} ({device.email_address}) - date {date_str}")
         device_info = client.get_device_info()
         print(f"Device info: {device_info}")
 
