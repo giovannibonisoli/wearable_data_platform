@@ -5,6 +5,7 @@ Database package with repository pattern implementation.
 from database.connection import ConnectionManager, SqlalchemyConnection
 from database.repositories.staff_user_repository import StaffUserRepository
 from database.repositories.device_repository import DeviceRepository
+from database.repositories.participant_repository import ParticipantRepository
 from database.repositories.metrics_repository import MetricsRepository
 from database.repositories.sleep_repository import SleepRepository
 from database.repositories.authorization_repository import AuthorizationRepository
@@ -14,6 +15,7 @@ from database.orm_models import (
     UserModel,
     StaffProfileModel,
     CareProviderModel,
+    ParticipantModel,
     DeviceModel,
     PendingAuthorizationModel,
     DailySummaryModel,
@@ -32,6 +34,7 @@ __all__ = [
     'SqlalchemyConnection',
     'StaffUserRepository',
     'DeviceRepository',
+    'ParticipantRepository',
     'MetricsRepository',
     'SleepRepository',
     'AuthorizationRepository',
@@ -39,6 +42,7 @@ __all__ = [
     'UserModel',
     'StaffProfileModel',
     'CareProviderModel',
+    'ParticipantModel',
     'DeviceModel',
     'PendingAuthorizationModel',
     'DailySummaryModel',

@@ -17,23 +17,23 @@ class SleepRepository:
     def __init__(self, connection_manager: SqlalchemyConnection):
         self.db = connection_manager
 
-    def create_session(self, device_id: int) -> Optional[int]:
-        session = SleepSessionModel(device_id=device_id)
+    def create_session(self, participant_id: int) -> Optional[int]:
+        session = SleepSessionModel(participant_id=participant_id)
         self.db.session.add(session)
         self.db.session.flush()
         self.db.session.commit()
-        print(f"Sleep session {session.id} inserted for device {device_id}")
+        print(f"Sleep session {session.id} inserted for participant {participant_id}")
         return session.id
 
     def get_sleep_logs(
         self,
-        device_id: int,
+        participant_id: int,
         start_date: Optional[datetime] = None,
         end_date: Optional[datetime] = None,
     ) -> List[SleepLogModel]:
         query = self.db.session.query(SleepLogModel).join(
             SleepSessionModel, SleepLogModel.sleep_session_id == SleepSessionModel.id
-        ).filter(SleepSessionModel.device_id == device_id)
+        ).filter(SleepSessionModel.participant_id == participant_id)
 
         if start_date:
             query = query.filter(SleepLogModel.start_time >= start_date)
@@ -42,11 +42,11 @@ class SleepRepository:
 
         return query.order_by(SleepLogModel.start_time.desc()).all()
 
-    def get_last_sleep_log(self, device_id: int, main_only: bool = False) -> Optional[SleepLogModel]:
-        """Most recent sleep log of a device (optionally only main sleeps, i.e. no naps)."""
+    def get_last_sleep_log(self, participant_id: int, main_only: bool = False) -> Optional[SleepLogModel]:
+        """Most recent sleep log of a participant (optionally only main sleeps, i.e. no naps)."""
         query = self.db.session.query(SleepLogModel).join(
             SleepSessionModel, SleepLogModel.sleep_session_id == SleepSessionModel.id
-        ).filter(SleepSessionModel.device_id == device_id)
+        ).filter(SleepSessionModel.participant_id == participant_id)
 
         if main_only:
             query = query.filter(SleepLogModel.is_main_sleep.is_(True))
@@ -54,14 +54,14 @@ class SleepRepository:
         return query.order_by(SleepLogModel.start_time.desc()).first()
 
     def get_sleep_logs_ending_between(
-        self, device_id: int, start_time: datetime, end_time: datetime
+        self, participant_id: int, start_time: datetime, end_time: datetime
     ) -> List[SleepLogModel]:
-        """Sleep logs of a device that end within [start_time, end_time) (UTC), oldest first."""
+        """Sleep logs of a participant that end within [start_time, end_time) (UTC), oldest first."""
         return (
             self.db.session.query(SleepLogModel)
             .join(SleepSessionModel, SleepLogModel.sleep_session_id == SleepSessionModel.id)
             .filter(
-                SleepSessionModel.device_id == device_id,
+                SleepSessionModel.participant_id == participant_id,
                 SleepLogModel.end_time >= start_time,
                 SleepLogModel.end_time < end_time,
             )
@@ -71,7 +71,7 @@ class SleepRepository:
 
     def get_nearest_sleep_log(
         self,
-        device_id: int,
+        participant_id: int,
         ending_before: Optional[datetime] = None,
         ending_from: Optional[datetime] = None,
         with_levels: bool = False,
@@ -85,7 +85,7 @@ class SleepRepository:
         """
         query = self.db.session.query(SleepLogModel).join(
             SleepSessionModel, SleepLogModel.sleep_session_id == SleepSessionModel.id
-        ).filter(SleepSessionModel.device_id == device_id)
+        ).filter(SleepSessionModel.participant_id == participant_id)
 
         if with_levels:
             query = query.filter(
@@ -186,8 +186,8 @@ class SleepRepository:
         print(f"Sleep short level record upserted for sleep session {sleep_session_id}")
         return True
 
-    def insert_complete_sleep_data(self, device_id: int, sleep_data: Dict[str, Any]) -> Optional[int]:
-        session_id = self.create_session(device_id)
+    def insert_complete_sleep_data(self, participant_id: int, sleep_data: Dict[str, Any]) -> Optional[int]:
+        session_id = self.create_session(participant_id)
         if not session_id:
             return None
 
@@ -205,14 +205,14 @@ class SleepRepository:
         return session_id
 
     def get_spo2_samples(
-        self, device_id: int, start_time: datetime, end_time: datetime
+        self, participant_id: int, start_time: datetime, end_time: datetime
     ) -> List[Tuple[datetime, float]]:
-        """SpO2 samples of a device within [start_time, end_time) (UTC), oldest first."""
+        """SpO2 samples of a participant within [start_time, end_time) (UTC), oldest first."""
         rows = (
             self.db.session.query(SpO2IntradayModel.time, SpO2IntradayModel.spo2_value)
             .join(SleepSessionModel, SpO2IntradayModel.sleep_session_id == SleepSessionModel.id)
             .filter(
-                SleepSessionModel.device_id == device_id,
+                SleepSessionModel.participant_id == participant_id,
                 SpO2IntradayModel.time >= start_time,
                 SpO2IntradayModel.time < end_time,
             )

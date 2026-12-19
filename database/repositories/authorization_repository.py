@@ -21,7 +21,7 @@ class AuthorizationRepository:
 
     def store_pending_auth(
         self, 
-        device_id: int, 
+        participant_id: int, 
         state: str, 
         code_verifier: str
     ) -> bool:
@@ -29,7 +29,7 @@ class AuthorizationRepository:
         Save a new authorization attempt awaiting completion.
 
         Args:
-            device_id: The device requesting OAuth/consent.
+            participant_id: The participant whose device requests OAuth/consent.
             state: A unique state value for callback correlation.
             code_verifier: OAuth code verifier.
 
@@ -37,10 +37,10 @@ class AuthorizationRepository:
             bool: True on success.
         """
         query = """
-            INSERT INTO pending_authorizations (device_id, state, code_verifier, expires_at)
+            INSERT INTO pending_authorizations (participant_id, state, code_verifier, expires_at)
             VALUES (%s, %s, %s, NOW() + INTERVAL '10 minutes')
         """
-        result = self.db.execute_query(query, (device_id, state, code_verifier))
+        result = self.db.execute_query(query, (participant_id, state, code_verifier))
         return bool(result)
 
     def get_by_state(self, state: str) -> Optional[Dict[str, Any]]:
@@ -51,10 +51,10 @@ class AuthorizationRepository:
             state: The callback state.
 
         Returns:
-            dict with 'code_verifier' and 'device_id', or None if not found/expired.
+            dict with 'code_verifier' and 'participant_id', or None if not found/expired.
         """
         query = """
-            SELECT code_verifier, device_id
+            SELECT code_verifier, participant_id
             FROM pending_authorizations
             WHERE state = %s AND expires_at > NOW()
         """
@@ -63,16 +63,16 @@ class AuthorizationRepository:
         if result:
             return {
                 'code_verifier': result[0][0], 
-                'device_id': result[0][1]
+                'participant_id': result[0][1]
             }
         return None
 
-    def check_exists(self, device_id: int) -> bool:
+    def check_exists(self, participant_id: int) -> bool:
         """
-        Check existence of an unexpired pending authorization for a device.
+        Check existence of an unexpired pending authorization for a participant's device.
 
         Args:
-            device_id: Device with pending authorization.
+            participant_id: Participant whose device has a pending authorization.
 
         Returns:
             bool: True if a pending auth exists and hasn't expired.
@@ -80,10 +80,10 @@ class AuthorizationRepository:
         query = """
             SELECT *
             FROM pending_authorizations
-            WHERE device_id = %s AND expires_at > NOW()
+            WHERE participant_id = %s AND expires_at > NOW()
         """
 
-        result = self.db.execute_query(query, (device_id,))
+        result = self.db.execute_query(query, (participant_id,))
         return bool(result)
 
     def delete_by_state(self, state: str) -> bool:
@@ -100,18 +100,18 @@ class AuthorizationRepository:
         result = self.db.execute_query(query, (state,))
         return bool(result)
 
-    def delete_by_device(self, device_id: int) -> bool:
+    def delete_by_participant(self, participant_id: int) -> bool:
         """
-        Remove all pending authorizations for a device.
+        Remove all pending authorizations for a participant's device.
 
         Args:
-            device_id: The device identifier
+            participant_id: The participant identifier
 
         Returns:
             bool: True on success
         """
-        query = "DELETE FROM pending_authorizations WHERE device_id = %s"
-        result = self.db.execute_query(query, (device_id,))
+        query = "DELETE FROM pending_authorizations WHERE participant_id = %s"
+        result = self.db.execute_query(query, (participant_id,))
         return bool(result)
 
     def cleanup_expired(self) -> int:
@@ -133,31 +133,31 @@ class AuthorizationRepository:
             self.db.session.rollback()
             return 0
 
-    def get_all_for_device(self, device_id: int) -> list:
+    def get_all_for_participant(self, participant_id: int) -> list:
         """
-        Get all pending authorizations for a device (including expired).
+        Get all pending authorizations for a participant's device (including expired).
 
         Useful for debugging.
 
         Args:
-            device_id: The device identifier
+            participant_id: The participant identifier
 
         Returns:
             List of dicts with pending auth details
         """
         query = """
-            SELECT id, device_id, state, expires_at, created_at
+            SELECT id, participant_id, state, expires_at, created_at
             FROM pending_authorizations
-            WHERE device_id = %s
+            WHERE participant_id = %s
             ORDER BY created_at DESC
         """
-        result = self.db.execute_query(query, (device_id,))
+        result = self.db.execute_query(query, (participant_id,))
         
         if result:
             return [
                 {
                     'id': row[0],
-                    'device_id': row[1],
+                    'participant_id': row[1],
                     'state': row[2],
                     'expires_at': row[3],
                     'created_at': row[4],

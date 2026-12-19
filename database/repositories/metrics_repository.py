@@ -13,12 +13,12 @@ class MetricsRepository:
 
     def get_daily_summaries(
         self,
-        device_id: int,
+        participant_id: int,
         start_date: Optional[date] = None,
         end_date: Optional[date] = None,
     ) -> List[DailySummaryModel]:
         query = self.db.session.query(DailySummaryModel).filter(
-            DailySummaryModel.device_id == device_id
+            DailySummaryModel.participant_id == participant_id
         )
         if start_date:
             query = query.filter(DailySummaryModel.date >= start_date)
@@ -28,12 +28,12 @@ class MetricsRepository:
 
     def insert_daily_summary(
         self,
-        device_id: int,
+        participant_id: int,
         date_value: date,
         **data
     ) -> bool:
         summary = self.db.session.query(DailySummaryModel).filter(
-            DailySummaryModel.device_id == device_id,
+            DailySummaryModel.participant_id == participant_id,
             DailySummaryModel.date == date_value
         ).first()
 
@@ -42,18 +42,18 @@ class MetricsRepository:
                 if hasattr(summary, key):
                     setattr(summary, key, value)
         else:
-            summary = DailySummaryModel(device_id=device_id, date=date_value, **data)
+            summary = DailySummaryModel(participant_id=participant_id, date=date_value, **data)
             self.db.session.add(summary)
 
         self.db.session.commit()
         return True
 
-    def get_device_history(self, device_id: int) -> List[DailySummaryModel]:
-        return self.get_daily_summaries(device_id)
+    def get_participant_history(self, participant_id: int) -> List[DailySummaryModel]:
+        return self.get_daily_summaries(participant_id)
 
     def get_intraday_metrics(
         self,
-        device_id: int,
+        participant_id: int,
         metric_type: str,
         start_time: Optional[datetime] = None,
         end_time: Optional[datetime] = None,
@@ -62,7 +62,7 @@ class MetricsRepository:
             return []
 
         query = self.db.session.query(IntradayMetricModel).filter(
-            IntradayMetricModel.device_id == device_id
+            IntradayMetricModel.participant_id == participant_id
         )
         if start_time:
             query = query.filter(IntradayMetricModel.time >= start_time)
@@ -72,15 +72,15 @@ class MetricsRepository:
         results = query.order_by(IntradayMetricModel.time.asc()).all()
         return [(r.time, getattr(r, metric_type)) for r in results if getattr(r, metric_type) is not None]
 
-    def check_intraday_timestamp_exists(self, device_id: int, timestamp: datetime) -> bool:
+    def check_intraday_timestamp_exists(self, participant_id: int, timestamp: datetime) -> bool:
         return self.db.session.query(IntradayMetricModel).filter(
-            IntradayMetricModel.device_id == device_id,
+            IntradayMetricModel.participant_id == participant_id,
             IntradayMetricModel.time == timestamp
         ).first() is not None
 
     def insert_intraday_metric(
         self,
-        device_id: int,
+        participant_id: int,
         timestamp: datetime,
         data_type: str = "heart_rate",
         value: Optional[float] = None,
@@ -89,28 +89,28 @@ class MetricsRepository:
             return False
 
         is_update = self.db.session.query(IntradayMetricModel).filter(
-            IntradayMetricModel.device_id == device_id,
+            IntradayMetricModel.participant_id == participant_id,
             IntradayMetricModel.time == timestamp
         ).first() is not None
 
         metric = self.db.session.query(IntradayMetricModel).filter(
-            IntradayMetricModel.device_id == device_id,
+            IntradayMetricModel.participant_id == participant_id,
             IntradayMetricModel.time == timestamp
         ).first()
 
         if metric:
             setattr(metric, data_type, value)
         else:
-            metric = IntradayMetricModel(device_id=device_id, time=timestamp, **{data_type: value})
+            metric = IntradayMetricModel(participant_id=participant_id, time=timestamp, **{data_type: value})
             self.db.session.add(metric)
 
         self.db.session.commit()
-        print(f"Intraday {data_type} data for device {device_id} successfully {'updated' if is_update else 'inserted'}.")
+        print(f"Intraday {data_type} data for participant {participant_id} successfully {'updated' if is_update else 'inserted'}.")
         return True
 
     def get_intraday_buckets(
         self,
-        device_id: int,
+        participant_id: int,
         metric_type: str,
         start_time: datetime,
         end_time: datetime,
@@ -140,7 +140,7 @@ class MetricsRepository:
                 func.count(column),
             )
             .filter(
-                IntradayMetricModel.device_id == device_id,
+                IntradayMetricModel.participant_id == participant_id,
                 IntradayMetricModel.time >= start_time,
                 IntradayMetricModel.time < end_time,
                 column.isnot(None),
@@ -156,12 +156,12 @@ class MetricsRepository:
 
     def get_intraday_timestamps_by_range(
         self,
-        device_id: int,
+        participant_id: int,
         start_date: datetime,
         end_date: datetime
     ) -> List[datetime]:
         results = self.db.session.query(IntradayMetricModel.time).filter(
-            IntradayMetricModel.device_id == device_id,
+            IntradayMetricModel.participant_id == participant_id,
             IntradayMetricModel.time > start_date,
             IntradayMetricModel.time < end_date
         ).order_by(IntradayMetricModel.time.asc()).all()
