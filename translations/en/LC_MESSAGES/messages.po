@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-15 14:50+0100\n"
+"POT-Creation-Date: 2026-12-19 15:51+0100\n"
 "PO-Revision-Date: 2026-02-21 16:35+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -16,219 +16,286 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: app.py:189 app.py:221
+#: app.py:250 app.py:282
 msgid "Access denied."
 msgstr "Access denied."
 
-#: app.py:201
+#: app.py:262
 msgid "This area is only available to staff user accounts."
 msgstr "This area is only available to staff user accounts."
 
-#: app.py:310 app.py:427 templates/home.html:195
+#: app.py:366 app.py:473 templates/home.html:195
 #, python-format
 msgid "Welcome, %(name)s!"
 msgstr "Welcome, %(name)s!"
 
-#: app.py:327
+#: app.py:383
 msgid "Incorrect username or password."
 msgstr "Incorrect username or password."
 
-#: app.py
-msgid "Your session has expired. Please log in again."
-msgstr "Your session has expired. Please log in again."
-
-#: app.py:407
+#: app.py:463
 msgid "Your account is not authorized to access this platform."
 msgstr "Your account is not authorized to access this platform."
 
-#: app.py:409
+#: app.py:465
 msgid "The identity provider did not send your fiscal code."
 msgstr "The identity provider did not send your fiscal code."
 
-#: app.py:565
+#: app.py:510
+msgid "Your session has expired. Please log in again."
+msgstr "Your session has expired. Please log in again."
+
+#: app.py:590
 msgid "Password changed successfully."
 msgstr "Password changed successfully."
 
-#: app.py:568
+#: app.py:593
 msgid "The current password is wrong."
 msgstr "The current password is wrong."
 
-#: app.py:571
+#: app.py:596
 msgid "Password change failed."
 msgstr "Password change failed."
 
-#: app.py:586
+#: app.py:611
 msgid "The new password must be at least 8 characters."
 msgstr "The new password must be at least 8 characters."
 
-#: app.py:588 app.py:1239 app.py:1327
+#: app.py:613 app.py:1275 app.py:1363
 msgid "Passwords do not match."
 msgstr "Passwords do not match."
 
-#: app.py:620
+#: app.py:645
 msgid "Error loading the home page."
 msgstr "Error loading the home page."
 
-#: app.py:688
+#: app.py:713
 msgid "Video not found."
 msgstr "Video not found."
 
-#: app.py:917
+#: app.py:944
 msgid "This device is already registered."
 msgstr "This device is already registered."
 
-#: app.py:919
+#: app.py:946
 msgid "Device added successfully."
 msgstr "Device added successfully."
 
-#: app.py:921
+#: app.py:948
+msgid "Choose a participant code from the list."
+msgstr "Choose a participant code from the list."
+
+#: app.py:950
+msgid "This participant already has a device."
+msgstr "This participant already has a device."
+
+#: app.py:952
 msgid "Error adding device."
 msgstr "Error adding device."
 
-#: app.py:925 app.py:1099
+#: app.py:956 app.py:1135
 msgid "An error occurred."
 msgstr "An error occurred."
 
-#: app.py:951
+#: app.py:982
 #, python-format
 msgid "Error updating device info for: %(devices)s"
 msgstr "Error updating device info for: %(devices)s"
 
-#: app.py:954
+#: app.py:985
 msgid "Device information updated successfully for all devices."
 msgstr "Device information updated successfully for all devices."
 
-#: app.py:977
+#: app.py:1012
 msgid "Error sending device. Please try again."
 msgstr "Error sending device. Please try again."
 
-#: app.py:980
+#: app.py:1015
 msgid "Error storing authorization request."
 msgstr "Error storing authorization request."
 
-#: app.py:999 app.py:1009
+#: app.py:1034 app.py:1044
 msgid "Error: Missing authorization information."
 msgstr "Error: Missing authorization information."
 
-#: app.py:1014
+#: app.py:1049
 msgid "Email not found."
 msgstr "Email not found."
 
-#: app.py:1019 app.py:1024 app.py:1029
+#: app.py:1054 app.py:1059 app.py:1064
 msgid "Error: Authorization link expired. Please request a new one."
 msgstr "Error: Authorization link expired. Please request a new one."
 
-#: app.py:1063
-msgid "Device and all its data deleted."
-msgstr "Device and all its data deleted."
+#: app.py:1098
+msgid "Device deleted. The data collected so far has been kept."
+msgstr "Device deleted. The data collected so far has been kept."
 
-#: app.py:1068
+#: app.py:1103
 msgid "Error while deleting the device."
 msgstr "Error while deleting the device."
 
-#: app.py:1082
+#: app.py:1117
 msgid "Email address is required."
 msgstr "Email address is required."
 
-#: app.py:1092
+#: app.py:1128
 msgid "Email address updated successfully."
 msgstr "Email address updated successfully."
 
-#: app.py:1095
+#: app.py:1131
 msgid "Error updating email address."
 msgstr "Error updating email address."
 
-#: app.py:1127
+#: app.py:1163
 msgid "Care provider created."
 msgstr "Care provider created."
 
-#: app.py:1129
+#: app.py:1165
 msgid "Could not create care provider."
 msgstr "Could not create care provider."
 
-#: app.py:1142
+#: app.py:1178
 msgid "Full name is required."
 msgstr "Full name is required."
 
-#: app.py:1150
+#: app.py:1186
 msgid "Care provider renamed."
 msgstr "Care provider renamed."
 
-#: app.py:1152
+#: app.py:1188
 msgid "A care provider with that name already exists."
 msgstr "A care provider with that name already exists."
 
-#: app.py:1154
+#: app.py:1190
 msgid "Could not rename care provider."
 msgstr "Could not rename care provider."
 
-#: app.py:1200
+#: app.py:1236
 msgid "Role updated."
 msgstr "Role updated."
 
-#: app.py:1202 app.py:1341
+#: app.py:1238 app.py:1377
 msgid "User not found."
 msgstr "User not found."
 
-#: app.py:1204
+#: app.py:1240
 msgid "Role update failed."
 msgstr "Role update failed."
 
-#: app.py:1236
+#: app.py:1272
 msgid "Username is required."
 msgstr "Username is required."
 
-#: app.py:1242 app.py:1330
+#: app.py:1278 app.py:1366
 msgid "The password must be at least 8 characters."
 msgstr "The password must be at least 8 characters."
 
-#: app.py:1252
+#: app.py:1288
 msgid "Staff user created."
 msgstr "Staff user created."
 
-#: app.py:1254
+#: app.py:1290
 msgid "That username is already taken."
 msgstr "That username is already taken."
 
-#: app.py:1256
+#: app.py:1292
 msgid "The fiscal code is not valid."
 msgstr "The fiscal code is not valid."
 
-#: app.py:1258
+#: app.py:1294
 msgid "A user with that fiscal code already exists."
 msgstr "A user with that fiscal code already exists."
 
-#: app.py:1260
+#: app.py:1296
 msgid "Could not create staff user."
 msgstr "Could not create staff user."
 
-#: app.py:1303 app.py:1361
+#: app.py:1339 app.py:1397
 msgid "Staff user deactivated."
 msgstr "Staff user deactivated."
 
-#: app.py:1305 app.py:1363
+#: app.py:1341 app.py:1399
 msgid "Staff user not found."
 msgstr "Staff user not found."
 
-#: app.py:1307 app.py:1365
+#: app.py:1343 app.py:1401
 msgid "You cannot deactivate this staff user."
 msgstr "You cannot deactivate this staff user."
 
-#: app.py:1309 app.py:1367
+#: app.py:1345 app.py:1403
 msgid "Deactivation failed."
 msgstr "Deactivation failed."
 
-#: app.py:1339
+#: app.py:1375
 msgid "Password updated."
 msgstr "Password updated."
 
-#: app.py:1343
+#: app.py:1379
 msgid "You cannot change that password."
 msgstr "You cannot change that password."
 
-#: app.py:1345
+#: app.py:1381
 msgid "Password update failed."
 msgstr "Password update failed."
+
+#: app.py:1449
+#, python-format
+msgid "Codes added: %(count)s."
+msgstr "Codes added: %(count)s."
+
+#: app.py:1451
+#, python-format
+msgid "Codes already present, not added again: %(codes)s"
+msgstr "Codes already present, not added again: %(codes)s"
+
+#: app.py:1454
+msgid "Enter at least one code."
+msgstr "Enter at least one code."
+
+#: app.py:1457
+#, python-format
+msgid "No code was added. These lines are not valid codes: %(lines)s"
+msgstr "No code was added. These lines are not valid codes: %(lines)s"
+
+#: app.py:1460
+msgid "Could not add the codes."
+msgstr "Could not add the codes."
+
+#: app.py:1467
+msgid "Code not found."
+msgstr "Code not found."
+
+#: app.py:1469
+msgid "The code is not valid."
+msgstr "The code is not valid."
+
+#: app.py:1471
+msgid "This code already exists."
+msgstr "This code already exists."
+
+#: app.py:1473
+msgid "Nothing was changed: the code you typed does not match."
+msgstr "Nothing was changed: the code you typed does not match."
+
+#: app.py:1475
+msgid "This code is already in use: it cannot be changed or deleted."
+msgstr "This code is already in use: it cannot be changed or deleted."
+
+#: app.py:1483
+msgid "Code updated."
+msgstr "Code updated."
+
+#: app.py:1489
+msgid "Code deleted."
+msgstr "Code deleted."
+
+#: app.py:1536
+msgid "Participant anonymized."
+msgstr "Participant anonymized."
+
+#: app.py:1550
+msgid "Participant and all their data deleted."
+msgstr "Participant and all their data deleted."
 
 #: services/integrations/authorization_email.py:18
 msgid "physical activity (for example steps and calories burned)"
@@ -320,12 +387,14 @@ msgstr "Go to the authorization page"
 #: services/integrations/authorization_email.py:48
 msgid ""
 "In accordance with the privacy policy, the patient can withdraw from the "
-"study at any time. This will automatically revoke the authorization to "
-"access the data and delete the data collected."
+"study at any time. The authorization to access the data will be revoked "
+"and no new data will be collected. On request, the data already collected"
+" will be deleted or irreversibly anonymized."
 msgstr ""
 "In accordance with the privacy policy, the patient can withdraw from the "
-"study at any time. This will automatically revoke the authorization to "
-"access the data and delete the data collected."
+"study at any time. The authorization to access the data will be revoked "
+"and no new data will be collected. On request, the data already collected"
+" will be deleted or irreversibly anonymized."
 
 #: services/integrations/authorization_email.py:49
 msgid "Doubts or questions?"
@@ -351,25 +420,26 @@ msgstr "University of Modena and Reggio Emilia"
 msgid "Project website"
 msgstr "Project website"
 
-#: services/integrations/authorization_email.py:55 templates/base.html:188
+#: services/integrations/authorization_email.py:55 templates/base.html:193
 #: templates/base_public.html:85 templates/login.html:107
 #: templates/privacy_policy.html:3 templates/privacy_policy.html:53
 msgid "Privacy Policy"
 msgstr "Privacy Policy"
 
 #: templates/admin_care_providers.html:3 templates/admin_care_providers.html:9
-#: templates/admin_staff_users.html:117 templates/base.html:94
+#: templates/admin_staff_users.html:117 templates/base.html:99
+#: templates/participants.html:90
 msgid "Care providers"
 msgstr "Care providers"
 
 #: templates/admin_care_providers.html:12
-#: templates/admin_care_providers.html:72
+#: templates/admin_care_providers.html:78
 msgid "Add care provider"
 msgstr "Add care provider"
 
 #: templates/admin_care_providers.html:22
-#: templates/admin_care_providers.html:78
-#: templates/admin_care_providers.html:109 templates/admin_staff_users.html:26
+#: templates/admin_care_providers.html:84
+#: templates/admin_care_providers.html:115 templates/admin_staff_users.html:26
 #: templates/admin_staff_users.html:149 templates/admin_staff_users.html:161
 #: templates/care_provider_staff_users.html:29
 #: templates/care_provider_staff_users.html:112
@@ -378,60 +448,74 @@ msgid "Full name"
 msgstr "Full name"
 
 #: templates/admin_care_providers.html:23
-#: templates/admin_care_providers.html:47 templates/admin_staff_users.html:3
+#: templates/admin_care_providers.html:49 templates/admin_staff_users.html:3
 #: templates/admin_staff_users.html:11
 msgid "Staff users"
 msgstr "Staff users"
 
-#: templates/admin_care_providers.html:24 templates/device_list.html:12
+#: templates/admin_care_providers.html:24
+msgid "Participants"
+msgstr "Participants"
+
+#: templates/admin_care_providers.html:25 templates/device_list.html:12
 msgid "Devices"
 msgstr "Devices"
 
-#: templates/admin_care_providers.html:25 templates/admin_staff_users.html:29
-#: templates/care_provider_staff_users.html:32 templates/device_list.html:102
+#: templates/admin_care_providers.html:26 templates/admin_staff_users.html:29
+#: templates/care_provider_staff_users.html:32 templates/device_list.html:130
+#: templates/participants.html:31
 msgid "Actions"
 msgstr "Actions"
 
-#: templates/admin_care_providers.html:41
+#: templates/admin_care_providers.html:43
 msgid "Rename this care provider"
 msgstr "Rename this care provider"
 
-#: templates/admin_care_providers.html:42
+#: templates/admin_care_providers.html:44
 msgid "Rename"
 msgstr "Rename"
 
-#: templates/admin_care_providers.html:46
+#: templates/admin_care_providers.html:48
 msgid "Manage staff users for this facility"
 msgstr "Manage staff users for this facility"
 
-#: templates/admin_care_providers.html:53
+#: templates/admin_care_providers.html:53 templates/base.html:89
+#: templates/participants.html:3 templates/participants.html:12
+msgid "Participant codes"
+msgstr "Participant codes"
+
+#: templates/admin_care_providers.html:59
 msgid "No care providers yet."
 msgstr "No care providers yet."
 
-#: templates/admin_care_providers.html:74
-#: templates/admin_care_providers.html:105 templates/admin_staff_users.html:137
-#: templates/admin_staff_users.html:213 templates/base.html:172
-#: templates/care_provider_staff_users.html:100
+#: templates/admin_care_providers.html:80
+#: templates/admin_care_providers.html:111 templates/admin_staff_users.html:137
+#: templates/admin_staff_users.html:213 templates/base.html:177
+#: templates/care_provider_staff_users.html:100 templates/participants.html:105
+#: templates/participants.html:133 templates/participants.html:161
 msgid "Close"
 msgstr "Close"
 
-#: templates/admin_care_providers.html:83
-#: templates/admin_care_providers.html:115 templates/admin_staff_users.html:187
+#: templates/admin_care_providers.html:89
+#: templates/admin_care_providers.html:121 templates/admin_staff_users.html:187
 #: templates/admin_staff_users.html:230
-#: templates/care_provider_staff_users.html:142 templates/device_list.html:67
-#: templates/device_list.html:401 templates/device_list.html:447
+#: templates/care_provider_staff_users.html:142 templates/device_list.html:93
+#: templates/device_list.html:432 templates/device_list.html:478
+#: templates/participants.html:114 templates/participants.html:141
+#: templates/participants.html:172
 msgid "Cancel"
 msgstr "Cancel"
 
-#: templates/admin_care_providers.html:85
+#: templates/admin_care_providers.html:91
 msgid "Create care provider"
 msgstr "Create care provider"
 
-#: templates/admin_care_providers.html:103
+#: templates/admin_care_providers.html:109
 msgid "Rename care provider"
 msgstr "Rename care provider"
 
-#: templates/admin_care_providers.html:117 templates/device_list.html:450
+#: templates/admin_care_providers.html:123 templates/device_list.html:481
+#: templates/participants.html:143
 msgid "Save"
 msgstr "Save"
 
@@ -459,7 +543,7 @@ msgid "Role"
 msgstr "Role"
 
 #: templates/admin_staff_users.html:28
-#: templates/care_provider_staff_users.html:31
+#: templates/care_provider_staff_users.html:31 templates/participants.html:29
 msgid "Status"
 msgstr "Status"
 
@@ -657,44 +741,44 @@ msgstr "Tutorials"
 msgid "Care provider users"
 msgstr "Care provider users"
 
-#: templates/base.html:104
+#: templates/base.html:109
 msgid "Account"
 msgstr "Account"
 
-#: templates/base.html:108
+#: templates/base.html:113
 msgid "User Menu"
 msgstr "User Menu"
 
-#: templates/base.html:113
+#: templates/base.html:118
 msgid "Profile"
 msgstr "Profile"
 
-#: templates/base.html:119 templates/user_settings.html:3
+#: templates/base.html:124 templates/user_settings.html:3
 #: templates/user_settings.html:9
 msgid "Settings"
 msgstr "Settings"
 
-#: templates/base.html:126
+#: templates/base.html:131
 msgid "Logout"
 msgstr "Logout"
 
-#: templates/base.html:142 templates/base_public.html:46
+#: templates/base.html:147 templates/base_public.html:46
 msgid "Italian"
 msgstr "Italian"
 
-#: templates/base.html:148 templates/base_public.html:52
+#: templates/base.html:153 templates/base_public.html:52
 msgid "English"
 msgstr "English"
 
-#: templates/base.html:154 templates/base_public.html:58
+#: templates/base.html:159 templates/base_public.html:58
 msgid "Spanish"
 msgstr "Spanish"
 
-#: templates/base.html:185 templates/base_public.html:82
+#: templates/base.html:190 templates/base_public.html:82
 msgid "All rights reserved"
 msgstr "All rights reserved"
 
-#: templates/base.html:191 templates/base_public.html:88
+#: templates/base.html:196 templates/base_public.html:88
 #: templates/login.html:110 templates/terms_of_service.html:3
 #: templates/terms_of_service.html:32
 msgid "Terms of Service"
@@ -705,7 +789,7 @@ msgid "Sign In"
 msgstr "Sign In"
 
 #: templates/device_detail/_layout.html:3 templates/device_details.html:4
-#: templates/device_list.html:312
+#: templates/device_list.html:341
 msgid "Device Details"
 msgstr "Device Details"
 
@@ -730,44 +814,69 @@ msgid "Update Devices"
 msgstr "Update Devices"
 
 #: templates/device_list.html:30 templates/device_list.html:42
-#: templates/device_list.html:70
+#: templates/device_list.html:96
 msgid "Add Device"
 msgstr "Add Device"
 
-#: templates/device_list.html:52 templates/device_list.html:87
+#: templates/device_list.html:51
+msgid ""
+"There are no participant codes without a device. Ask your care provider "
+"administrator to add them."
+msgstr ""
+"There are no participant codes without a device. Ask your care provider "
+"administrator to add them."
+
+#: templates/device_list.html:57 templates/device_list.html:112
+#: templates/device_list.html:418
+msgid "Participant code"
+msgstr "Participant code"
+
+#: templates/device_list.html:61
+msgid "Choose a code"
+msgstr "Choose a code"
+
+#: templates/device_list.html:66
+msgid "Already have data from a removed device"
+msgstr "Already have data from a removed device"
+
+#: templates/device_list.html:72
+msgid "The data collected by the device will be attributed to this participant"
+msgstr "The data collected by the device will be attributed to this participant"
+
+#: templates/device_list.html:77 templates/device_list.html:115
 msgid "Email Address"
 msgstr "Email Address"
 
-#: templates/device_list.html:55
+#: templates/device_list.html:80
 msgid "Enter email address"
 msgstr "Enter email address"
 
-#: templates/device_list.html:58
+#: templates/device_list.html:83
 msgid "Enter a valid email address linked to a device"
 msgstr "Enter a valid email address linked to a device"
 
-#: templates/device_list.html:90
+#: templates/device_list.html:118
 msgid "Device Type"
 msgstr "Device Type"
 
-#: templates/device_list.html:93
+#: templates/device_list.html:121
 msgid "Authorization"
 msgstr "Authorization"
 
-#: templates/device_list.html:96
+#: templates/device_list.html:124
 msgid "Cloud Synchronization"
 msgstr "Cloud Synchronization"
 
-#: templates/device_list.html:99
+#: templates/device_list.html:127
 msgid "Usage"
 msgstr "Usage"
 
-#: templates/device_list.html:127 templates/device_list.html:242
-#: templates/device_list.html:266
+#: templates/device_list.html:156 templates/device_list.html:271
+#: templates/device_list.html:295
 msgid "Not available"
 msgstr "Not available"
 
-#: templates/device_list.html:135
+#: templates/device_list.html:164
 msgid ""
 "Authorization must be requested and granted before downloading data from "
 "the cloud"
@@ -775,11 +884,11 @@ msgstr ""
 "Authorization must be requested and granted before downloading data from "
 "the cloud"
 
-#: templates/device_list.html:137
+#: templates/device_list.html:166
 msgid "Not Authorized"
 msgstr "Not Authorized"
 
-#: templates/device_list.html:142
+#: templates/device_list.html:171
 msgid ""
 "The authorization has expired or was revoked. Request a new authorization"
 " to resume data collection"
@@ -787,88 +896,88 @@ msgstr ""
 "The authorization has expired or was revoked. Request a new authorization"
 " to resume data collection"
 
-#: templates/device_list.html:144
+#: templates/device_list.html:173
 msgid "Authorization expired"
 msgstr "Authorization expired"
 
-#: templates/device_list.html:149
+#: templates/device_list.html:178
 msgid "The authorization request has been sent and is awaiting approval"
 msgstr "The authorization request has been sent and is awaiting approval"
 
-#: templates/device_list.html:151
+#: templates/device_list.html:180
 msgid "Pending Request"
 msgstr "Pending Request"
 
-#: templates/device_list.html:156
+#: templates/device_list.html:185
 msgid "Access authorization for data collected by this device has been obtained"
 msgstr "Access authorization for data collected by this device has been obtained"
 
-#: templates/device_list.html:158
+#: templates/device_list.html:187
 msgid "Authorized"
 msgstr "Authorized"
 
-#: templates/device_list.html:163
+#: templates/device_list.html:192
 msgid "Not Active"
 msgstr "Not Active"
 
-#: templates/device_list.html:174 templates/device_list.html:181
-#: templates/device_list.html:189 templates/device_list.html:196
+#: templates/device_list.html:203 templates/device_list.html:210
+#: templates/device_list.html:218 templates/device_list.html:225
 msgid "Data are updated to the last synchronization"
 msgstr "Data are updated to the last synchronization"
 
-#: templates/device_list.html:176 templates/device_list.html:183
-#: templates/device_list.html:191 templates/device_list.html:198
-#: templates/device_list.html:213
+#: templates/device_list.html:205 templates/device_list.html:212
+#: templates/device_list.html:220 templates/device_list.html:227
+#: templates/device_list.html:242
 msgid "last_sync"
 msgstr "Last sync"
 
-#: templates/device_list.html:176 templates/device_list.html:183
-#: templates/device_list.html:213
+#: templates/device_list.html:205 templates/device_list.html:212
+#: templates/device_list.html:242
 msgid "days ago"
 msgstr "days ago"
 
-#: templates/device_list.html:181
+#: templates/device_list.html:210
 msgid "more than 4 days ago"
 msgstr "more than 4 days ago"
 
-#: templates/device_list.html:191
+#: templates/device_list.html:220
 msgid "hours ago"
 msgstr "hours ago"
 
-#: templates/device_list.html:198
+#: templates/device_list.html:227
 msgid "minutes ago"
 msgstr "minutes ago"
 
-#: templates/device_list.html:203 templates/device_list.html:236
+#: templates/device_list.html:232 templates/device_list.html:265
 msgid "Checking..."
 msgstr "Checking..."
 
 #: templates/device_detail/data_collection.html:68
-#: templates/device_list.html:210
+#: templates/device_list.html:239
 msgid "Resync with the cloud to avoid data loss"
 msgstr "Resync with the cloud to avoid data loss"
 
-#: templates/device_list.html:215
+#: templates/device_list.html:244
 msgid "Sync warning"
 msgstr "Sync warning"
 
-#: templates/device_list.html:222
+#: templates/device_list.html:251
 msgid "Updating data to the last synchronization"
 msgstr "Updating data to the last synchronization"
 
-#: templates/device_list.html:222
+#: templates/device_list.html:251
 msgid "days"
 msgstr "days"
 
-#: templates/device_list.html:224
+#: templates/device_list.html:253
 msgid "Updating data..."
 msgstr "Updating data..."
 
-#: templates/device_list.html:230
+#: templates/device_list.html:259
 msgid "No data yet"
 msgstr "No data yet"
 
-#: templates/device_list.html:251
+#: templates/device_list.html:280
 msgid ""
 "The patient has used the device for more than 8 hours a day over the past"
 " week"
@@ -876,11 +985,11 @@ msgstr ""
 "The patient has used the device for more than 8 hours a day over the past"
 " week"
 
-#: templates/device_list.html:253 templates/device_list.html:260
+#: templates/device_list.html:282 templates/device_list.html:289
 msgid "8 hours a day"
 msgstr "8 hours a day"
 
-#: templates/device_list.html:258
+#: templates/device_list.html:287
 msgid ""
 "The patient has used the device for less than 8 hours a day over the past"
 " week"
@@ -888,7 +997,7 @@ msgstr ""
 "The patient has used the device for less than 8 hours a day over the past"
 " week"
 
-#: templates/device_list.html:278
+#: templates/device_list.html:307
 msgid ""
 "Send an email to request authorization to download the data collected by "
 "the wearable device"
@@ -896,40 +1005,40 @@ msgstr ""
 "Send an email to request authorization to download the data collected by "
 "the wearable device"
 
-#: templates/device_list.html:279
+#: templates/device_list.html:308
 msgid "Request Authorization"
 msgstr "Request Authorization"
 
-#: templates/device_list.html:288
+#: templates/device_list.html:317
 msgid "Rename the email address associated with this device"
 msgstr "Rename the email address associated with this device"
 
-#: templates/device_list.html:289
+#: templates/device_list.html:318
 msgid "Rename Email"
 msgstr "Rename Email"
 
-#: templates/device_list.html:295 templates/device_list.html:317
-#: templates/device_list.html:333
+#: templates/device_list.html:324 templates/device_list.html:346
+#: templates/device_list.html:362 templates/participants.html:59
 msgid "Delete"
 msgstr "Delete"
 
-#: templates/device_list.html:311
+#: templates/device_list.html:340
 msgid "View detailed device information"
 msgstr "View detailed device information"
 
-#: templates/device_list.html:351
+#: templates/device_list.html:380
 msgid "No devices inserted"
 msgstr "No devices inserted"
 
-#: templates/device_list.html:352
+#: templates/device_list.html:381
 msgid "Add devices and start monitoring"
 msgstr "Add devices and start monitoring"
 
-#: templates/device_list.html:355
+#: templates/device_list.html:384
 msgid "Getting Started:"
 msgstr "Getting Started:"
 
-#: templates/device_list.html:355
+#: templates/device_list.html:384
 msgid ""
 "Use the form above to add a new email address and begin monitoring the "
 "associated wearable."
@@ -937,43 +1046,45 @@ msgstr ""
 "Use the form above to add a new email address and begin monitoring the "
 "associated wearable."
 
-#: templates/device_list.html:371
+#: templates/device_list.html:400
 msgid "Confirm Deletion"
 msgstr "Confirm Deletion"
 
-#: templates/device_list.html:385
+#: templates/device_list.html:414
 msgid "Are you sure you want to delete this device?"
 msgstr "Are you sure you want to delete this device?"
 
-#: templates/device_list.html:389
+#: templates/device_list.html:420
 msgid "Email Address:"
 msgstr "Email Address:"
 
-#: templates/device_list.html:394
+#: templates/device_list.html:425
 msgid ""
-"The device and all the data collected from it will be permanently "
-"deleted. This action cannot be undone."
+"Data collection will stop and the link with the Google account will be "
+"removed. The data collected so far will be kept, associated with the "
+"participant code."
 msgstr ""
-"The device and all the data collected from it will be permanently "
-"deleted. This action cannot be undone."
+"Data collection will stop and the link with the Google account will be "
+"removed. The data collected so far will be kept, associated with the "
+"participant code."
 
-#: templates/device_list.html:405
+#: templates/device_list.html:436
 msgid "confirm"
 msgstr "Confirm"
 
-#: templates/device_list.html:423
+#: templates/device_list.html:454
 msgid "Rename Email Address"
 msgstr "Rename Email Address"
 
-#: templates/device_list.html:433
+#: templates/device_list.html:464
 msgid "New Email Address"
 msgstr "New Email Address"
 
-#: templates/device_list.html:436
+#: templates/device_list.html:467
 msgid "Enter new email address"
 msgstr "Enter new email address"
 
-#: templates/device_list.html:438
+#: templates/device_list.html:469
 msgid "Enter a valid email address to replace the current one"
 msgstr "Enter a valid email address to replace the current one"
 
@@ -1082,6 +1193,101 @@ msgstr "Enter your password"
 #: templates/login.html:104
 msgid "Overview"
 msgstr "Overview"
+
+#: templates/participants.html:17 templates/participants.html:103
+#: templates/participants.html:116
+msgid "Add codes"
+msgstr "Add codes"
+
+#: templates/participants.html:28 templates/participants.html:136
+msgid "Code"
+msgstr "Code"
+
+#: templates/participants.html:30
+msgid "Added on"
+msgstr "Added on"
+
+#: templates/participants.html:40
+msgid "Device linked"
+msgstr "Device linked"
+
+#: templates/participants.html:42
+msgid "Device removed, data kept"
+msgstr "Device removed, data kept"
+
+#: templates/participants.html:44
+msgid "Available"
+msgstr "Available"
+
+#: templates/participants.html:54
+msgid "Edit"
+msgstr "Edit"
+
+#: templates/participants.html:57
+msgid "Delete this code?"
+msgstr "Delete this code?"
+
+#: templates/participants.html:66 templates/participants.html:174
+msgid "Anonymize"
+msgstr "Anonymize"
+
+#: templates/participants.html:71 templates/participants.html:174
+msgid "Delete with data"
+msgstr "Delete with data"
+
+#: templates/participants.html:78
+msgid "No participant codes yet."
+msgstr "No participant codes yet."
+
+#: templates/participants.html:108
+msgid "Codes, one per line"
+msgstr "Codes, one per line"
+
+#: templates/participants.html:111
+msgid ""
+"Enter only the internal codes of the care provider, never names, fiscal "
+"codes or other personal data."
+msgstr ""
+"Enter only the internal codes of the care provider, never names, fiscal "
+"codes or other personal data."
+
+#: templates/participants.html:131
+msgid "Edit code"
+msgstr "Edit code"
+
+#: templates/participants.html:159
+msgid "Anonymize participant"
+msgstr "Anonymize participant"
+
+#: templates/participants.html:159
+msgid "Delete participant and data"
+msgstr "Delete participant and data"
+
+#: templates/participants.html:164
+msgid ""
+"The device, the code and the link with the care provider will be removed."
+" The collected data will be kept, but nobody will be able to tell whose "
+"it is."
+msgstr ""
+"The device, the code and the link with the care provider will be removed."
+" The collected data will be kept, but nobody will be able to tell whose "
+"it is."
+
+#: templates/participants.html:165
+msgid ""
+"The participant, the device and all the collected data will be "
+"permanently deleted."
+msgstr ""
+"The participant, the device and all the collected data will be "
+"permanently deleted."
+
+#: templates/participants.html:166
+msgid "This action cannot be undone."
+msgstr "This action cannot be undone."
+
+#: templates/participants.html:167
+msgid "To confirm, type the code"
+msgstr "To confirm, type the code"
 
 #: templates/privacy_policy.html:55
 msgid ""
@@ -1950,19 +2156,19 @@ msgstr "Back to home"
 msgid "Back to devices"
 msgstr "Back to devices"
 
-#: templates/device_detail/_layout.html:21
+#: templates/device_detail/_layout.html:22
 msgid "Data collection"
 msgstr "Data collection"
 
-#: templates/device_detail/_layout.html:22
+#: templates/device_detail/_layout.html:23
 msgid "Vital signs"
 msgstr "Vital signs"
 
-#: templates/device_detail/_layout.html:23
+#: templates/device_detail/_layout.html:24
 msgid "Sleep"
 msgstr "Sleep"
 
-#: templates/device_detail/_layout.html:40
+#: templates/device_detail/_layout.html:41
 msgid ""
 "This device is not currently authorized: data may be missing or out of "
 "date."
@@ -2523,4 +2729,33 @@ msgstr "Range"
 
 #~ msgid "Change Avatar"
 #~ msgstr "Change Avatar"
+
+#~ msgid "Device and all its data deleted."
+#~ msgstr "Device and all its data deleted."
+
+#~ msgid ""
+#~ "In accordance with the privacy policy,"
+#~ " the patient can withdraw from the"
+#~ " study at any time. This will "
+#~ "automatically revoke the authorization to "
+#~ "access the data and delete the "
+#~ "data collected."
+#~ msgstr ""
+#~ "In accordance with the privacy policy,"
+#~ " the patient can withdraw from the"
+#~ " study at any time. This will "
+#~ "automatically revoke the authorization to "
+#~ "access the data and delete the "
+#~ "data collected."
+
+#~ msgid ""
+#~ "The device and all the data "
+#~ "collected from it will be permanently"
+#~ " deleted. This action cannot be "
+#~ "undone."
+#~ msgstr ""
+#~ "The device and all the data "
+#~ "collected from it will be permanently"
+#~ " deleted. This action cannot be "
+#~ "undone."
 

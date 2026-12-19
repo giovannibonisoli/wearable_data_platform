@@ -45,7 +45,7 @@ def build_authorization_email(care_provider_name: str, auth_url: str) -> tuple[s
     button_info = _("The button opens the Google page, where you can see the requested permissions and decide whether to grant them.")
     link_info = _("The link opens the Google page, where you can see the requested permissions and decide whether to grant them:")
     button = _("Go to the authorization page")
-    withdrawal = _("In accordance with the privacy policy, the patient can withdraw from the study at any time. This will automatically revoke the authorization to access the data and delete the data collected.")
+    withdrawal = _("In accordance with the privacy policy, the patient can withdraw from the study at any time. The authorization to access the data will be revoked and no new data will be collected. On request, the data already collected will be deleted or irreversibly anonymized.")
     questions = _("Doubts or questions?")
     phone = _("Phone")
     regards = _("Kind regards,")
