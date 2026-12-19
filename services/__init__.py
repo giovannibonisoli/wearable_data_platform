@@ -23,6 +23,7 @@ Example:
 from services.care_provider_service import CareProviderService
 from services.device_service import DeviceService
 from services.device_statistics_service import DeviceStatisticsService
+from services.participant_service import ParticipantService
 from services.staff_user_service import StaffUserService
 from services.collectors import (
     DailySummaryCollectorService,
@@ -34,6 +35,7 @@ __all__ = [
     'CareProviderService',
     'DeviceService',
     'DeviceStatisticsService',
+    'ParticipantService',
     'StaffUserService',
     'DailySummaryCollectorService',
     'SleepCollectorService',

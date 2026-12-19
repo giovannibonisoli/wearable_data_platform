@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _('Participant codes') }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    {# ── Page header ── #}
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <div>
+            <h1 class="h3 mb-1">
+                <i class="fas fa-id-badge me-2"></i>{{ _('Participant codes') }}
+            </h1>
+            <div class="text-muted">{{ care_provider_name }}</div>
+        </div>
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addCodesModal">
+            <i class="fas fa-plus me-2"></i>{{ _('Add codes') }}
+        </button>
+    </div>
+
+    {# ── Codes table ── #}
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>{{ _('Code') }}</th>
+                            <th>{{ _('Status') }}</th>
+                            <th>{{ _('Added on') }}</th>
+                            <th class="text-end">{{ _('Actions') }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in participants %}
+                        <tr>
+                            <td class="font-monospace">{{ row.code }}</td>
+                            <td>
+                                {% if row.has_device %}
+                                <span class="badge bg-success">{{ _('Device linked') }}</span>
+                                {% elif row.has_data %}
+                                <span class="badge bg-secondary">{{ _('Device removed, data kept') }}</span>
+                                {% else %}
+                                <span class="badge bg-light text-dark border">{{ _('Available') }}</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ row.created_at.strftime('%d/%m/%Y') if row.created_at else '—' }}</td>
+                            <td class="text-end text-nowrap">
+                                {# A code in use says whose the data is: only unused ones can change #}
+                                {% if row.is_unused %}
+                                <button type="button" class="btn btn-sm btn-outline-primary rename-code-btn"
+                                    data-bs-toggle="modal" data-bs-target="#renameCodeModal"
+                                    data-code="{{ row.code }}" data-url="{{ row.rename_url }}">
+                                    <i class="fas fa-pen me-1"></i>{{ _('Edit') }}
+                                </button>
+                                <form method="post" action="{{ row.delete_url }}" class="d-inline delete-code-form"
+                                    data-confirm="{{ _('Delete this code?') }} {{ row.code }}">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                                        <i class="fas fa-trash me-1"></i>{{ _('Delete') }}
+                                    </button>
+                                </form>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="4" class="text-center text-muted py-4">{{ _('No participant codes yet.') }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    {% if session.get('role') == 'ADMIN' %}
+    <div class="mt-3">
+        <a href="{{ url_for('admin_care_providers') }}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left me-2"></i>{{ _('Care providers') }}
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+{# ── Modal: add codes ── #}
+<div class="modal fade" id="addCodesModal" tabindex="-1" aria-labelledby="addCodesModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form method="post" action="{{ add_url }}">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addCodesModalLabel">
+                        <i class="fas fa-plus me-2"></i>{{ _('Add codes') }}
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ _('Close') }}"></button>
+                </div>
+                <div class="modal-body">
+                    <label class="form-label" for="add_codes">{{ _('Codes, one per line') }}</label>
+                    <textarea class="form-control font-monospace" id="add_codes" name="codes" rows="8"
+                        required autocomplete="off" spellcheck="false"></textarea>
+                    <div class="form-text">{{ _('Enter only the internal codes of the care provider, never names, fiscal codes or other personal data.') }}</div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ _('Cancel') }}</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-plus me-1"></i>{{ _('Add codes') }}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{# ── Modal: edit a code (action and value set via JS) ── #}
+<div class="modal fade" id="renameCodeModal" tabindex="-1" aria-labelledby="renameCodeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form method="post" id="renameCodeForm" action="">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="renameCodeModalLabel">
+                        <i class="fas fa-pen me-2"></i>{{ _('Edit code') }}
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ _('Close') }}"></button>
+                </div>
+                <div class="modal-body">
+                    <label class="form-label" for="rename_code">{{ _('Code') }}</label>
+                    <input type="text" class="form-control font-monospace" id="rename_code" name="code"
+                        required maxlength="64" autocomplete="off" spellcheck="false">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ _('Cancel') }}</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save me-1"></i>{{ _('Save') }}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.querySelectorAll('.rename-code-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+        document.getElementById('renameCodeForm').action = this.getAttribute('data-url');
+        document.getElementById('rename_code').value = this.getAttribute('data-code');
+    });
+});
+
+document.querySelectorAll('.delete-code-form').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+        if (!window.confirm(form.getAttribute('data-confirm'))) {
+            e.preventDefault();
+        }
+    });
+});
+</script>
+{% endblock %}

@@ -79,3 +79,18 @@ class AdminDeactivateStaffUserResult(Enum):
     NOT_FOUND = "not_found"
     FORBIDDEN = "forbidden"
     ERROR = "error"
+
+
+class AddParticipantsResult(Enum):
+    SUCCESS = "success"
+    NO_CODES = "no_codes"
+    INVALID_CODES = "invalid_codes"
+    ERROR = "error"
+
+
+class UpdateParticipantResult(Enum):
+    SUCCESS = "success"
+    NOT_FOUND = "not_found"
+    INVALID_CODE = "invalid_code"
+    CODE_EXISTS = "code_exists"
+    IN_USE = "in_use"

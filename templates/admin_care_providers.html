@@ -21,6 +21,7 @@
                         <tr>
                             <th><i class="fas fa-building me-2 text-white"></i>{{ _('Full name') }}</th>
                             <th class="text-end"><i class="fas fa-hospital-user me-2 text-white"></i>{{ _('Staff users') }}</th>
+                            <th class="text-end"><i class="fas fa-id-badge me-2 text-white"></i>{{ _('Participants') }}</th>
                             <th class="text-end"><i class="fas fa-tablet-alt me-2 text-white"></i>{{ _('Devices') }}</th>
                             <th class="text-end"><i class="fas fa-sliders-h me-2 text-white"></i>{{ _('Actions') }}</th>
                         </tr>
@@ -30,6 +31,7 @@
                         <tr>
                             <td>{{ row.full_name or '—' }}</td>
                             <td class="text-end">{{ row.staff_users_count | number }}</td>
+                            <td class="text-end">{{ row.participant_count | number }}</td>
                             <td class="text-end">{{ row.device_count | number }}</td>
                             <td class="text-end text-nowrap">
                                 <button type="button"
@@ -46,11 +48,15 @@
                                     title="{{ _('Manage staff users for this facility') }}">
                                     <i class="fas fa-hospital-user me-1"></i>{{ _('Staff users') }}
                                 </a>
+                                <a href="{{ url_for('admin_participants', care_provider_id=row.id) }}"
+                                    class="btn btn-outline-primary btn-sm">
+                                    <i class="fas fa-id-badge me-1"></i>{{ _('Participant codes') }}
+                                </a>
                             </td>
                         </tr>
                         {% else %}
                         <tr>
-                            <td colspan="4" class="text-center text-muted py-4">{{ _('No care providers yet.') }}</td>
+                            <td colspan="5" class="text-center text-muted py-4">{{ _('No care providers yet.') }}</td>
                         </tr>
                         {% endfor %}
                     </tbody>

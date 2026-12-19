@@ -1,6 +1,6 @@
-from typing import Dict, List
+from typing import Dict, List, Optional
 
-from database import CareProviderRepository, DeviceRepository, StaffUserRepository
+from database import CareProviderRepository, DeviceRepository, ParticipantRepository, StaffUserRepository
 from database.connection import SqlalchemyConnection
 
 from services.result_enums import (
@@ -26,6 +26,7 @@ class CareProviderService:
         self.care_provider_repo = CareProviderRepository(connection_manager)
         self.device_repo = DeviceRepository(connection_manager)
         self.staff_user_repo = StaffUserRepository(connection_manager)
+        self.participant_repo = ParticipantRepository(connection_manager)
 
     
     def get_all_care_providers(self) -> List[Dict]:
@@ -43,13 +44,16 @@ class CareProviderService:
                 "full_name": care_provider.full_name,
                 "created_at": care_provider.created_at,
                 "staff_users_count": staff_users_count,
-                "device_count": device_count
+                "device_count": device_count,
+                "participant_count": self.participant_repo.count_by_care_provider(care_provider.id),
             })
 
         return care_providers_data
 
-    def get_care_provider_by_id(self, care_provider_id: int) -> Dict:
+    def get_care_provider_by_id(self, care_provider_id: int) -> Optional[Dict]:
         care_provider = self.care_provider_repo.get_by_id(care_provider_id)
+        if care_provider is None:
+            return None
 
         return {
             "id": care_provider.id,

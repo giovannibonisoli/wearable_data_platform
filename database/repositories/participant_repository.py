@@ -1,5 +1,6 @@
-from typing import List, Optional, Tuple
+from typing import List, Optional, Set, Tuple
 
+from sqlalchemy import exists, func, or_
 from sqlalchemy.exc import IntegrityError
 
 from database.connection import SqlalchemyConnection
@@ -71,17 +72,24 @@ class ParticipantRepository:
             .all()
         )
 
-    def get_existing_codes(self, care_provider_id: int, codes: List[str]) -> List[str]:
-        """Which of these codes the care provider already has."""
-        rows = (
-            self.db.session.query(ParticipantModel.code)
-            .filter(
-                ParticipantModel.care_provider_id == care_provider_id,
-                ParticipantModel.code.in_(codes),
-            )
-            .all()
+    def count_by_care_provider(self, care_provider_id: int) -> int:
+        return (
+            self.db.session.query(ParticipantModel)
+            .filter(ParticipantModel.care_provider_id == care_provider_id)
+            .count()
         )
-        return [row[0] for row in rows]
+
+    def get_existing_codes(
+        self, care_provider_id: int, codes: List[str], exclude_id: Optional[int] = None
+    ) -> List[str]:
+        """Codes of the care provider equal to one of these, ignoring case."""
+        query = self.db.session.query(ParticipantModel.code).filter(
+            ParticipantModel.care_provider_id == care_provider_id,
+            func.lower(ParticipantModel.code).in_([code.lower() for code in codes]),
+        )
+        if exclude_id is not None:
+            query = query.filter(ParticipantModel.id != exclude_id)
+        return [row[0] for row in query.all()]
 
     def create_many(self, care_provider_id: int, codes: List[str]) -> bool:
         """Add participants, all or none. False if a code already exists."""
@@ -98,14 +106,45 @@ class ParticipantRepository:
         participant.code = code
         return self._commit_unique()
 
+    def has_device(self, participant_id: int) -> bool:
+        return self.db.session.query(DeviceModel).get(participant_id) is not None
+
     def has_data(self, participant_id: int) -> bool:
         """Whether any data was ever collected for this participant."""
-        return any(
-            self.db.session.query(model.participant_id)
-            .filter(model.participant_id == participant_id)
-            .first() is not None
-            for model in _DATA_MODELS
+        return bool(self.get_ids_with_data([participant_id]))
+
+    def get_ids_with_data(self, participant_ids: List[int]) -> Set[int]:
+        """Which of these participants have collected data."""
+        rows = (
+            self.db.session.query(ParticipantModel.id)
+            .filter(
+                ParticipantModel.id.in_(participant_ids),
+                or_(*[
+                    exists().where(model.participant_id == ParticipantModel.id)
+                    for model in _DATA_MODELS
+                ]),
+            )
+            .all()
         )
+        return {row[0] for row in rows}
+
+    def delete_unused(self, participant_id: int) -> bool:
+        """Delete a participant who has no device and no data.
+
+        Nothing else is deleted: if anything still references the participant,
+        the foreign keys refuse the deletion and False is returned.
+        """
+        try:
+            deleted = (
+                self.db.session.query(ParticipantModel)
+                .filter(ParticipantModel.id == participant_id)
+                .delete(synchronize_session=False)
+            )
+            self.db.session.commit()
+            return deleted > 0
+        except IntegrityError:
+            self.db.session.rollback()
+            return False
 
     def anonymize(self, participant_id: int) -> bool:
         """Irreversibly cut the link between the collected data and the person.

@@ -33,7 +33,7 @@ from werkzeug.exceptions import HTTPException
 
 from database import ConnectionManager
 from extensions import db, migrate
-from services import DeviceService, DeviceStatisticsService, StaffUserService, CareProviderService
+from services import DeviceService, DeviceStatisticsService, ParticipantService, StaffUserService, CareProviderService
 from services.audit_service import AuditService
 from services.device_statistics_service import VITAL_METRICS
 from services.result_enums import (
@@ -46,7 +46,9 @@ from services.result_enums import (
     AdminDeactivateStaffUserResult,
     AdminSetCareProviderAdminResult,
     AdminCreateCareProviderResult,
-    AdminRenameCareProviderResult
+    AdminRenameCareProviderResult,
+    AddParticipantsResult,
+    UpdateParticipantResult,
 )
 
 import os
@@ -295,7 +297,7 @@ def audit_log(action, resource_type):
 
             actor_id = int(current_user.id)
             actor_role = session.get('role', 'UNKNOWN')
-            resource_id = kwargs.get('device_id') or kwargs.get('care_provider_id') or kwargs.get('user_id')
+            resource_id = kwargs.get('participant_id') or kwargs.get('device_id') or kwargs.get('care_provider_id') or kwargs.get('user_id')
 
             outcome = 'success'
             if hasattr(result, 'status_code'):
@@ -1388,6 +1390,152 @@ def admin_deactivate_staff_user(care_provider_id, user_id):
         flash(gettext('Deactivation failed.'), 'danger')
  
     return redirect(url_for('admin_staff_users', care_provider_id=care_provider_id))
+
+
+# -----------------------------------------------------------------------------
+# Participant codes, managed by the system administrator (any care provider) and
+# by care provider administrators (their own only). Same page and same actions:
+# the two sets of routes differ only in who decides the care provider.
+# -----------------------------------------------------------------------------
+def _render_participants(care_provider_id, endpoint_prefix, /, **url_args):
+    with ConnectionManager() as conn:
+        care_provider = CareProviderService(conn).get_care_provider_by_id(care_provider_id)
+        if care_provider is None:
+            abort(404)
+        participants = ParticipantService(conn).get_participants(care_provider_id)
+
+    for row in participants:
+        for action in ('rename', 'delete'):
+            row[f'{action}_url'] = url_for(
+                f'{endpoint_prefix}_{action}_participant', participant_id=row['id'], **url_args
+            )
+
+    return render_template(
+        'participants.html',
+        participants=participants,
+        care_provider_name=care_provider['full_name'],
+        add_url=url_for(f'{endpoint_prefix}_add_participants', **url_args),
+    )
+
+
+def _add_participants_from_form(care_provider_id):
+    def shorten(values):
+        return ', '.join(str(v) for v in values[:10]) + (', …' if len(values) > 10 else '')
+
+    with ConnectionManager() as conn:
+        if CareProviderService(conn).get_care_provider_by_id(care_provider_id) is None:
+            abort(404)
+        result, report = ParticipantService(conn).add_codes(care_provider_id, request.form.get('codes') or '')
+
+    if result == AddParticipantsResult.SUCCESS:
+        if report['added']:
+            flash(gettext('Codes added: %(count)s.', count=report['added']), 'success')
+        if report['existing']:
+            flash(gettext('Codes already present, not added again: %(codes)s',
+                          codes=shorten(report['existing'])), 'warning')
+    elif result == AddParticipantsResult.NO_CODES:
+        flash(gettext('Enter at least one code.'), 'danger')
+    elif result == AddParticipantsResult.INVALID_CODES:
+        # Line numbers only: an invalid line may contain personal data.
+        flash(gettext('No code was added. These lines are not valid codes: %(lines)s',
+                      lines=shorten(report['invalid_lines'])), 'danger')
+    else:
+        flash(gettext('Could not add the codes.'), 'danger')
+
+
+def _flash_participant_result(result, success_message):
+    if result == UpdateParticipantResult.SUCCESS:
+        flash(success_message, 'success')
+    elif result == UpdateParticipantResult.NOT_FOUND:
+        flash(gettext('Code not found.'), 'danger')
+    elif result == UpdateParticipantResult.INVALID_CODE:
+        flash(gettext('The code is not valid.'), 'danger')
+    elif result == UpdateParticipantResult.CODE_EXISTS:
+        flash(gettext('This code already exists.'), 'warning')
+    else:
+        flash(gettext('This code is already in use: it cannot be changed or deleted.'), 'danger')
+
+
+def _rename_participant_from_form(care_provider_id, participant_id):
+    with ConnectionManager() as conn:
+        result = ParticipantService(conn).rename_code(
+            care_provider_id, participant_id, request.form.get('code') or ''
+        )
+    _flash_participant_result(result, gettext('Code updated.'))
+
+
+def _delete_participant(care_provider_id, participant_id):
+    with ConnectionManager() as conn:
+        result = ParticipantService(conn).delete_code(care_provider_id, participant_id)
+    _flash_participant_result(result, gettext('Code deleted.'))
+
+
+@app.route('/admin/<int:care_provider_id>/participants', methods=['GET'])
+@login_required
+@admin_required
+def admin_participants(care_provider_id):
+    return _render_participants(care_provider_id, 'admin', care_provider_id=care_provider_id)
+
+
+@app.route('/admin/<int:care_provider_id>/participants/add', methods=['POST'])
+@login_required
+@admin_required
+@audit_log('CREATE', 'participant')
+def admin_add_participants(care_provider_id):
+    _add_participants_from_form(care_provider_id)
+    return redirect(url_for('admin_participants', care_provider_id=care_provider_id))
+
+
+@app.route('/admin/<int:care_provider_id>/participants/<int:participant_id>/rename', methods=['POST'])
+@login_required
+@admin_required
+@audit_log('UPDATE', 'participant')
+def admin_rename_participant(care_provider_id, participant_id):
+    _rename_participant_from_form(care_provider_id, participant_id)
+    return redirect(url_for('admin_participants', care_provider_id=care_provider_id))
+
+
+@app.route('/admin/<int:care_provider_id>/participants/<int:participant_id>/delete', methods=['POST'])
+@login_required
+@admin_required
+@audit_log('DELETE', 'participant')
+def admin_delete_participant(care_provider_id, participant_id):
+    _delete_participant(care_provider_id, participant_id)
+    return redirect(url_for('admin_participants', care_provider_id=care_provider_id))
+
+
+@app.route('/care_provider/participants', methods=['GET'])
+@login_required
+@care_provider_admin_required
+def care_provider_participants():
+    return _render_participants(g.care_provider_admin_scope, 'care_provider')
+
+
+@app.route('/care_provider/participants/add', methods=['POST'])
+@login_required
+@care_provider_admin_required
+@audit_log('CREATE', 'participant')
+def care_provider_add_participants():
+    _add_participants_from_form(g.care_provider_admin_scope)
+    return redirect(url_for('care_provider_participants'))
+
+
+@app.route('/care_provider/participants/<int:participant_id>/rename', methods=['POST'])
+@login_required
+@care_provider_admin_required
+@audit_log('UPDATE', 'participant')
+def care_provider_rename_participant(participant_id):
+    _rename_participant_from_form(g.care_provider_admin_scope, participant_id)
+    return redirect(url_for('care_provider_participants'))
+
+
+@app.route('/care_provider/participants/<int:participant_id>/delete', methods=['POST'])
+@login_required
+@care_provider_admin_required
+@audit_log('DELETE', 'participant')
+def care_provider_delete_participant(participant_id):
+    _delete_participant(g.care_provider_admin_scope, participant_id)
+    return redirect(url_for('care_provider_participants'))
 
 
 # Template filters
