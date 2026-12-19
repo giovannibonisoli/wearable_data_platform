@@ -77,11 +77,41 @@ class CareProviderModel(db.Model):
     created_at = db.Column(db.DateTime, nullable=True, server_default=db.func.now())
 
 
-class DeviceModel(db.Model):
-    __tablename__ = "devices"
+class ParticipantModel(db.Model):
+    """
+    Study participant, identified only by the code assigned internally by
+    their care provider. No personal data is stored here.
+
+    Every collected measurement references participants.id, so the data of
+    one person stays together even after the device is deleted. Anonymizing
+    a participant (on withdrawal or at the end of the study) clears both
+    care_provider_id and code: only the internal id remains.
+    """
+    __tablename__ = "participants"
+    __table_args__ = (
+        db.UniqueConstraint("care_provider_id", "code", name="uq_participants_care_provider_code"),
+        # Either both are set (pseudonymized) or both are cleared (anonymized).
+        db.CheckConstraint(
+            "(care_provider_id IS NULL) = (code IS NULL)",
+            name="ck_participants_code_and_care_provider",
+        ),
+    )
 
     id = db.Column(db.Integer, primary_key=True)
-    care_provider_id = db.Column(db.Integer, db.ForeignKey("care_providers.id"), nullable=False)
+    care_provider_id = db.Column(db.Integer, db.ForeignKey("care_providers.id"), nullable=True)
+    code = db.Column(db.String(64), nullable=True)
+    created_at = db.Column(db.DateTime, nullable=True, server_default=db.func.now())
+
+
+class DeviceModel(db.Model):
+    """
+    Wearable of a participant (one per participant, never replaced).
+    Deleting it removes the Google account link and tokens only:
+    the collected data stays attached to the participant.
+    """
+    __tablename__ = "devices"
+
+    participant_id = db.Column(db.Integer, db.ForeignKey("participants.id"), primary_key=True)
     email_address = db.Column(db.String(255), nullable=False)
     authorization_status = db.Column(
         db.Enum(StatusType, name='status_type'),
@@ -102,7 +132,8 @@ class PendingAuthorizationModel(db.Model):
     __tablename__ = "pending_authorizations"
 
     id = db.Column(db.Integer, primary_key=True)
-    device_id = db.Column(db.Integer, db.ForeignKey("devices.id"), nullable=False)
+    # Authorization of the participant's device: deleted together with the device.
+    participant_id = db.Column(db.Integer, db.ForeignKey("devices.participant_id"), nullable=False)
     state = db.Column(db.Text, nullable=False)
     code_verifier = db.Column(db.Text, nullable=False)
     expires_at = db.Column(db.DateTime, nullable=False)
@@ -112,7 +143,7 @@ class PendingAuthorizationModel(db.Model):
 class DailySummaryModel(db.Model):
     __tablename__ = "daily_summaries"
 
-    device_id = db.Column(db.Integer, db.ForeignKey("devices.id"), primary_key=True)
+    participant_id = db.Column(db.Integer, db.ForeignKey("participants.id"), primary_key=True)
     date = db.Column(db.Date, primary_key=True)
     
     steps = db.Column(db.Integer, nullable=True)
@@ -138,7 +169,7 @@ class DailySummaryModel(db.Model):
 class IntradayMetricModel(db.Model):
     __tablename__ = "intraday_metrics"
 
-    device_id = db.Column(db.Integer, db.ForeignKey("devices.id"), primary_key=True)
+    participant_id = db.Column(db.Integer, db.ForeignKey("participants.id"), primary_key=True)
     time = db.Column(TIMESTAMP(timezone=True), primary_key=True) 
     heart_rate = db.Column(db.Float, nullable=True)
     steps = db.Column(db.Integer, nullable=True)
@@ -150,7 +181,7 @@ class SleepSessionModel(db.Model):
     __tablename__ = "sleep_sessions"
 
     id = db.Column(db.Integer, primary_key=True)
-    device_id = db.Column(db.Integer, db.ForeignKey("devices.id"), nullable=False)
+    participant_id = db.Column(db.Integer, db.ForeignKey("participants.id"), nullable=False)
 
 
 class SleepLogModel(db.Model):
